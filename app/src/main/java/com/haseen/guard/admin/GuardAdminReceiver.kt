@@ -22,6 +22,8 @@ class GuardAdminReceiver : DeviceAdminReceiver() {
         val app = context.applicationContext as? HaseenApp
         val state = app?.store?.state?.value
         if (state != null && state.committed && !state.tamperShieldOff && state.policy.tamperProtection) {
+            // Cover the screen before the confirmation dialog is even drawn, then lock it.
+            com.haseen.guard.monitor.GuardAccessibilityService.instance?.onAdminDisableRequested()
             runCatching { context.getSystemService(DevicePolicyManager::class.java).lockNow() }
             app.blockLog.add(BlockKind.SETTINGS, context.getString(R.string.app_name),
                 reason = "محاولة إلغاء حماية الحذف أثناء القفل")

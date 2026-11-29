@@ -19,3 +19,4 @@ dependencyResolutionManagement {
 rootProject.name = "Haseen"
 include(":app")
 include(":installer")
+include(":adb")

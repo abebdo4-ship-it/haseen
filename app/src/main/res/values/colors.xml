@@ -5,4 +5,9 @@
     <color name="shield_text">#FF171D19</color>
     <color name="gaze_mask">#FF2B3A33</color>
     <color name="gaze_text">#FFE9E2C8</color>
+    <color name="banner_bg">#F2201E1B</color>
+    <color name="banner_text">#FFEDE8DD</color>
+    <color name="banner_muted">#FFA69F90</color>
+    <color name="banner_accent">#FFD4B26A</color>
+    <color name="banner_on_accent">#FF2A1F05</color>
 </resources>

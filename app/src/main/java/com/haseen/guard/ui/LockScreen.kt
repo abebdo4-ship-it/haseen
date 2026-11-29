@@ -1,5 +1,19 @@
 package com.haseen.guard.ui
 
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.OutlinedButton
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.haseen.guard.adb.FortressSetup
+import com.haseen.guard.monitor.GuardAccessibilityService
+import com.haseen.guard.monitor.TamperGuard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -121,12 +135,11 @@ fun FortressCard(actions: PolicyActions) {
         StatusLine(active, if (active) "وضع الحصن مفعّل" else "وضع الحصن غير مفعّل")
         StatusLine(repair, if (repair) "الإصلاح التلقائي مفعّل (يعيد تشغيل الحماية وDNS بنفسه)" else "الإصلاح التلقائي غير مفعّل")
         if (!active || !repair) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WirelessFortressSetup()
+            Text(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) "أو من كمبيوتر" else "من كمبيوتر", style = MaterialTheme.typography.titleSmall)
             Hint(
-                "يُفعَّل مرة واحدة من كمبيوتر عليه adb، والهاتف موصول بكابل USB وخيار «تصحيح USB» مفعّل:\n" +
-                    "١. احذف كل الحسابات من الهاتف مؤقتًا (الإعدادات ← الحسابات: Google وSamsung وواتساب…)، " +
-                    "واحذف المجلد الآمن أو التطبيقات المزدوجة إن وُجدت. أندرويد يرفض التفعيل مع وجود حسابات.\n" +
-                    "٢. نفّذ الأمرين التاليين على الكمبيوتر.\n" +
-                    "٣. أعد إضافة حساباتك، ثم ارجع هنا."
+                "مرة واحدة من كمبيوتر عليه adb، والهاتف موصول بكابل USB و«تصحيح USB» مفعّل: احذف الحسابات مؤقتًا " +
+                    "(أندرويد يرفض التفعيل مع وجود حسابات)، ونفّذ الأمرين، ثم أعد إضافة حساباتك."
             )
             if (!active) CommandLine(Fortress.setupCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
             if (!repair) CommandLine(Fortress.grantCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
@@ -219,4 +232,76 @@ private fun PinCard(actions: PolicyActions) {
             }
         }
     }
+}
+
+/**
+ * Fortress mode from the phone itself (Android 11+): Haseen pairs with its own Wireless debugging and runs the
+ * setup commands. The guard reads the pairing code off the screen, so nothing has to be typed.
+ */
+@Composable
+private fun WirelessFortressSetup() {
+    val ctx = LocalContext.current
+    val activity = ctx as? MainActivity
+    val status by FortressSetup.status.collectAsStateWithLifecycle()
+    val guardOn = GuardAccessibilityService.isRunning
+    val devOptions = remember(status) {
+        Settings.Global.getInt(ctx.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+    }
+    val wifi = remember(status) { onWifi(ctx) }
+    val oplus = Build.MANUFACTURER.lowercase().let { it.contains("oppo") || it.contains("realme") || it.contains("oneplus") }
+    fun open(intent: Intent) = activity?.openSetupScreen(intent, TamperGuard.Grace.FULL)
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("بدون كمبيوتر (من الهاتف نفسه)", style = MaterialTheme.typography.titleMedium)
+            StatusLine(guardOn, if (guardOn) "خدمة الحماية تعمل (مطلوبة لقراءة رمز الإقران)" else "شغّل خدمة الحماية أولًا")
+            StatusLine(devOptions, "١. «خيارات المطوّر»: الإعدادات ← حول الهاتف ← الإصدار ← اضغط «رقم الإصدار» ٧ مرات")
+            if (!devOptions) {
+                OutlinedButton(onClick = { open(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }) { Text("فتح «حول الهاتف»") }
+            }
+            if (oplus) {
+                Hint("٢. في أوبو وريلمي ووان بلس: من «خيارات المطوّر» فعّل «تعطيل مراقبة الأذونات» (Disable permission monitoring).")
+            }
+            StatusLine(wifi, "٣. اتصل بأي شبكة Wi-Fi (لا يلزم إنترنت). تصحيح الأخطاء اللاسلكي يحتاجها.")
+            Hint("٤. احذف كل الحسابات مؤقتًا (جوجل، OPPO/HeyTap، واتساب، تيليجرام…) وأوقف «استنساخ التطبيقات». " +
+                "أندرويد يرفض وضع الحصن مع وجودها. لا تُحذف بياناتك، وترجعها بعد دقيقة.")
+            OutlinedButton(onClick = { open(Intent(Settings.ACTION_SYNC_SETTINGS)) }) { Text("فتح الحسابات") }
+            Text("٥. اضغط «ابدأ»، ثم في «خيارات المطوّر» فعّل «تصحيح الأخطاء اللاسلكي»، وادخل عليه واضغط " +
+                "«إقران الجهاز باستخدام رمز الإقران». حَصين سيقرأ الرمز وحده ويكمل كل شيء.",
+                style = MaterialTheme.typography.bodyMedium)
+            Button(enabled = guardOn && status.phase !in BUSY, onClick = {
+                FortressSetup.start()
+                open(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+            }) { Text(if (status.phase == FortressSetup.Phase.IDLE) "ابدأ" else "ابدأ من جديد") }
+
+            if (status.phase != FortressSetup.Phase.IDLE) {
+                HorizontalDivider()
+                Text(status.message, style = MaterialTheme.typography.bodyMedium,
+                    color = if (status.phase == FortressSetup.Phase.DONE) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer)
+                status.items.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                if (status.detail.isNotBlank() && status.phase != FortressSetup.Phase.DONE) {
+                    Text(status.detail.take(400), style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (status.phase in RETRYABLE) {
+                    FilledTonalButton(onClick = { FortressSetup.retry(ctx) }) { Text("حاول مرة أخرى") }
+                }
+            }
+        }
+    }
+}
+
+private val BUSY = setOf(FortressSetup.Phase.PAIRING, FortressSetup.Phase.CONNECTING, FortressSetup.Phase.RUNNING)
+private val RETRYABLE = setOf(
+    FortressSetup.Phase.NEEDS_ACCOUNTS_REMOVED, FortressSetup.Phase.NEEDS_USERS_REMOVED, FortressSetup.Phase.FAILED,
+)
+
+/** Connected to any Wi-Fi network, even one without internet (mobile data may still be the default). */
+@Suppress("DEPRECATION")
+private fun onWifi(context: android.content.Context): Boolean {
+    val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return false
+    return cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true }
 }

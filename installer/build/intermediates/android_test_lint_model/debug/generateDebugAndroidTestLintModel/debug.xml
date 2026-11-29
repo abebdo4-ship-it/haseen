@@ -25,6 +25,6 @@
       type="INSTRUMENTATION_TEST"
       applicationId="com.haseen.setup.test"
       generatedResourceFolders="build/generated/res/resValues/androidTest/debug"
-      desugaredMethodsFiles="/root/.gradle/caches/8.13/transforms/736dd89df9be6aef95708dd3224de7b4/transformed/D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="/root/.gradle/caches/8.13/transforms/f89e65921cdd62c1edc9230104fa2113/transformed/D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

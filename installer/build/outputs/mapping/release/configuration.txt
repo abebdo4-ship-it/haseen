@@ -97,7 +97,7 @@
 -dontnote java.lang.invoke.**
 
 # End of content from /home/user/benbone21/noxxx/installer/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.13.2
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/20671e1d554a3a9f9b44e338ccc370ae/transformed/core-1.15.0/proguard.txt
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/09fb6d43e892c4dd50ce323e4e37bc85/transformed/core-1.15.0/proguard.txt
 # Never inline methods, but allow shrinking and obfuscation.
 -keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {
   <methods>;
@@ -115,8 +115,8 @@
   <methods>;
 }
 
-# End of content from /root/.gradle/caches/8.13/transforms/20671e1d554a3a9f9b44e338ccc370ae/transformed/core-1.15.0/proguard.txt
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/8d5be17db0d72379f373a501b4b4b7f1/transformed/lifecycle-runtime-2.6.2/proguard.txt
+# End of content from /root/.gradle/caches/8.13/transforms/09fb6d43e892c4dd50ce323e4e37bc85/transformed/core-1.15.0/proguard.txt
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/fee1dc6a2b01ecd2c6e3e0c8f2ce4f49/transformed/lifecycle-runtime-2.6.2/proguard.txt
 -keepattributes AnnotationDefault,
                 RuntimeVisibleAnnotations,
                 RuntimeVisibleParameterAnnotations,
@@ -140,8 +140,8 @@
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 # Also this rule prevents registerIn from being inlined.
 -keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }
-# End of content from /root/.gradle/caches/8.13/transforms/8d5be17db0d72379f373a501b4b4b7f1/transformed/lifecycle-runtime-2.6.2/proguard.txt
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/dd8c8d43ab72a655cbb983aeaf280d56/transformed/startup-runtime-1.1.1/proguard.txt
+# End of content from /root/.gradle/caches/8.13/transforms/fee1dc6a2b01ecd2c6e3e0c8f2ce4f49/transformed/lifecycle-runtime-2.6.2/proguard.txt
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/47b1cd5ce48d69f457f03724ba026d9b/transformed/startup-runtime-1.1.1/proguard.txt
 # It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
 -keepnames class * extends androidx.startup.Initializer
 
@@ -155,15 +155,15 @@
 
 -assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
 
-# End of content from /root/.gradle/caches/8.13/transforms/dd8c8d43ab72a655cbb983aeaf280d56/transformed/startup-runtime-1.1.1/proguard.txt
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/1cc33756bb097136e805e5d5aa2244e0/transformed/versionedparcelable-1.1.1/proguard.txt
+# End of content from /root/.gradle/caches/8.13/transforms/47b1cd5ce48d69f457f03724ba026d9b/transformed/startup-runtime-1.1.1/proguard.txt
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/5efcfdb510c766e300a3d054283cf765/transformed/versionedparcelable-1.1.1/proguard.txt
 -keep class * implements androidx.versionedparcelable.VersionedParcelable
 -keep public class android.support.**Parcelizer { *; }
 -keep public class androidx.**Parcelizer { *; }
 -keep public class androidx.versionedparcelable.ParcelImpl
 
-# End of content from /root/.gradle/caches/8.13/transforms/1cc33756bb097136e805e5d5aa2244e0/transformed/versionedparcelable-1.1.1/proguard.txt
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/b8594263e221543707fd5d257d22fd86/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro
+# End of content from /root/.gradle/caches/8.13/transforms/5efcfdb510c766e300a3d054283cf765/transformed/versionedparcelable-1.1.1/proguard.txt
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/cb73e20ae87df764fa032feb3896312c/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro
 -keep,allowobfuscation @interface androidx.annotation.Keep
 -keep @androidx.annotation.Keep class * {*;}
 
@@ -183,8 +183,8 @@
   @androidx.annotation.DoNotInline <methods>;
 }
 
-# End of content from /root/.gradle/caches/8.13/transforms/b8594263e221543707fd5d257d22fd86/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/6559c4e807a0d980888681049233e7be/transformed/shrink-rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+# End of content from /root/.gradle/caches/8.13/transforms/cb73e20ae87df764fa032feb3896312c/transformed/shrink-rules/lib/META-INF/proguard/androidx-annotations.pro
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/25cec454bb10bf2ac8114a6384864941/transformed/shrink-rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
 # Allow R8 to optimize away the FastServiceLoader.
 # Together with ServiceLoader optimization in R8
 # this results in direct instantiation when loading Dispatchers.Main
@@ -208,8 +208,8 @@
     boolean getRECOVER_STACK_TRACES() return false;
 }
 
-# End of content from /root/.gradle/caches/8.13/transforms/6559c4e807a0d980888681049233e7be/transformed/shrink-rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
-# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/4c6155fd8a9f86b4a2817c8230b16af6/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/coroutines.pro
+# End of content from /root/.gradle/caches/8.13/transforms/25cec454bb10bf2ac8114a6384864941/transformed/shrink-rules/lib/META-INF/com.android.tools/r8-from-1.6.0/coroutines.pro
+# The proguard configuration file for the following section is /root/.gradle/caches/8.13/transforms/f232a16964d557bb1a95646cc6e12ffb/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/coroutines.pro
 # When editing this file, update the following files as well:
 # - META-INF/proguard/coroutines.pro
 # - META-INF/com.android.tools/proguard/coroutines.pro
@@ -237,7 +237,7 @@
 
 # An annotation used for build tooling, won't be directly accessed.
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-# End of content from /root/.gradle/caches/8.13/transforms/4c6155fd8a9f86b4a2817c8230b16af6/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/coroutines.pro
+# End of content from /root/.gradle/caches/8.13/transforms/f232a16964d557bb1a95646cc6e12ffb/transformed/shrink-rules/lib/META-INF/com.android.tools/r8/coroutines.pro
 # The proguard configuration file for the following section is <unknown>
 
 # End of content from <unknown>

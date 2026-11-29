@@ -19,8 +19,8 @@ android {
         applicationId = "com.haseen.guard"
         minSdk = 28
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
 
         ndk {
             // Phones plus 64-bit emulators; drops rarely used 32-bit x86 to keep the APK smaller.
@@ -89,6 +89,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.litert)
+    implementation(project(":adb"))
+    // TLS 1.3 with exported keying material for ADB pairing, without reaching into hidden platform APIs.
+    implementation(libs.conscrypt.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

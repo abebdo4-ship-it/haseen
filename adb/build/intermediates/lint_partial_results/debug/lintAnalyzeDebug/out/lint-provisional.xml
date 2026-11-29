@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="conditional_incidents">
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 16">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="6305"
+                endOffset="6349"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="185"
+            column="5"
+            startOffset="6305"
+            endLine="185"
+            endColumn="49"
+            endOffset="6349"/>
+        <map>
+            <condition minGE="16-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 16">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="7721"
+                endOffset="7765"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="207"
+            column="5"
+            startOffset="7721"
+            endLine="207"
+            endColumn="49"
+            endOffset="7765"/>
+        <map>
+            <condition minGE="16-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 16">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="9125"
+                endOffset="9169"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="229"
+            column="5"
+            startOffset="9125"
+            endLine="229"
+            endColumn="49"
+            endOffset="9169"/>
+        <map>
+            <condition minGE="16-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 16">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="11352"
+                endOffset="11396"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="282"
+            column="5"
+            startOffset="11352"
+            endLine="282"
+            endColumn="49"
+            endOffset="11396"/>
+        <map>
+            <condition minGE="16-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 9">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="19587"
+                endOffset="19632"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="458"
+            column="5"
+            startOffset="19587"
+            endLine="458"
+            endColumn="50"
+            endOffset="19632"/>
+        <map>
+            <condition minGE="9-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 9">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+                startOffset="20251"
+                endOffset="20296"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AbsAdbConnectionManager.java"
+            line="473"
+            column="5"
+            startOffset="20251"
+            endLine="473"
+            endColumn="50"
+            endOffset="20296"/>
+        <map>
+            <condition minGE="9-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 16">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/android/AdbMdns.java"
+                startOffset="958"
+                endOffset="1002"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/android/AdbMdns.java"
+            line="32"
+            column="1"
+            startOffset="958"
+            endLine="32"
+            endColumn="45"
+            endOffset="1002"/>
+        <map>
+            <condition minGE="16-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 9">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PairingAuthCtx.java"
+                startOffset="1014"
+                endOffset="1059"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PairingAuthCtx.java"
+            line="31"
+            column="1"
+            startOffset="1014"
+            endLine="31"
+            endColumn="46"
+            endOffset="1059"/>
+        <map>
+            <condition minGE="9-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 9">
+        <fix-replace
+            description="Delete @RequiresApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PairingConnectionCtx.java"
+                startOffset="1143"
+                endOffset="1188"/>
+        </fix-replace>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PairingConnectionCtx.java"
+            line="37"
+            column="1"
+            startOffset="1143"
+            endLine="37"
+            endColumn="46"
+            endOffset="1188"/>
+        <map>
+            <condition minGE="9-∞"/>
+        </map>
+    </incident>
+
+</incidents>

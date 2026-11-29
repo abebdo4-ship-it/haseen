@@ -34,6 +34,10 @@ import com.haseen.guard.web.KeywordMatcher
 import com.haseen.guard.web.PrivateDns
 import com.haseen.guard.web.UrlChecker
 import com.haseen.guard.web.Verdict
+import com.haseen.guard.adb.FortressSetup
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * The always-on guard. Watches which app is in front and what browsers show in their address bar,
@@ -47,6 +51,9 @@ class GuardAccessibilityService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var overlay: BlockOverlay
     private lateinit var gaze: GazeMasks
+    private lateinit var banner: SetupBanner
+    private val scope = MainScope()
+    private var wirelessScanPosted = false
     private lateinit var shield: TamperShield
     private lateinit var browsers: BrowserRegistry
     private lateinit var power: PowerManager
@@ -100,9 +107,15 @@ class GuardAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         isRunning = true
+        instance = this
         TamperNotifier.dismiss(this)
         overlay = BlockOverlay(this)
         gaze = GazeMasks(this)
+        banner = SetupBanner(this)
+        // Fortress setup without a computer: show its banner while it runs, and until its result is read.
+        scope.launch {
+            FortressSetup.status.collect { s -> if (s.phase == FortressSetup.Phase.IDLE) banner.hide() else banner.show(s) }
+        }
         shield = TamperShield(this)
         browsers = BrowserRegistry(this)
         power = getSystemService(PowerManager::class.java)
@@ -115,6 +128,9 @@ class GuardAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         val pkg = event.packageName?.toString() ?: return
+        if (FortressSetup.watching && pkg != packageName &&
+            (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || event.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
+        ) scheduleWirelessScan()
         if (pkg == packageName) {
             if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) foreground = pkg
             return
@@ -140,6 +156,9 @@ class GuardAccessibilityService : AccessibilityService() {
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> lastUiChangeAt = SystemClock.uptimeMillis()
         }
         if (pkg in homes) runCatching { onLauncherEvent(event) }
+        if (pkg in PENALTY_PACKAGES && event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && tamperLocked() &&
+            TamperPenalty.remaining(this) > 0
+        ) return runCatching { enforcePenalty(pkg) }.let { }
         if (pkg in TamperGuard.GUARDED_PACKAGES) runCatching { onGuardedEvent(event, pkg) }
         if (event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED && !isIgnored(pkg)) runCatching { checkSearchField(event, pkg) }
         scheduleWindowCheck()
@@ -149,6 +168,9 @@ class GuardAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         isRunning = false
+        if (instance === this) instance = null
+        scope.cancel()
+        if (::banner.isInitialized) banner.hide()
         handler.removeCallbacksAndMessages(null)
         if (::overlay.isInitialized) overlay.dismiss()
         if (::gaze.isInitialized) gaze.clear()
@@ -482,6 +504,59 @@ class GuardAccessibilityService : AccessibilityService() {
         overlay.show(kind, detail, streakDays()) { performGlobalAction(GLOBAL_ACTION_HOME) }
     }
 
+    // --- Attempts: lock the screen, then lock Settings for longer each time ---
+
+    /**
+     * One attempt to switch Haseen off. The screen is locked at once (so the next fast tap lands on the lock
+     * screen) and Settings stays closed for an escalating time.
+     */
+    private fun onTamperAttempt() {
+        if (!tamperLocked()) return
+        runCatching { getSystemService(android.app.admin.DevicePolicyManager::class.java).lockNow() }
+        val length = TamperPenalty.onAttempt(this)
+        app.store.recordTamper("محاولة إيقاف الحماية: الإعدادات مقفلة ${com.haseen.guard.policy.formatDuration(length)}")
+    }
+
+    /** While a lockout runs, Settings and the package installer are sent Home as soon as they open. */
+    private fun enforcePenalty(pkg: String) {
+        raiseShield(awaitNextScreen = false)
+        performGlobalAction(GLOBAL_ACTION_HOME)
+        handler.postDelayed({ if (shield.isShowing) lowerShield() }, 1_500)
+        app.diagnostics.write(DiagEntry(System.currentTimeMillis(), "TAMPER", BlockKind.SETTINGS.name, pkg, label(pkg),
+            "Settings locked after an attempt", mapOf("remainingMs" to "${TamperPenalty.remaining(this)}")))
+    }
+
+    /**
+     * Called by the device-admin receiver the moment Android asks for a deactivation warning, which is before
+     * the confirmation dialog is drawn. The shield is already up when the dialog appears, so there is no gap to
+     * tap into; Back then dismisses the dialog underneath and Home leaves Settings.
+     */
+    fun onAdminDisableRequested() {
+        if (!tamperLocked()) return
+        raiseShield(awaitNextScreen = true)
+        handler.postDelayed({ performGlobalAction(GLOBAL_ACTION_BACK) }, 250)
+        handler.postDelayed({ performGlobalAction(GLOBAL_ACTION_BACK) }, 800)
+        handler.postDelayed({ performGlobalAction(GLOBAL_ACTION_HOME) }, 1_400)
+        onTamperAttempt()
+    }
+
+    // --- Fortress setup without a computer: read the pairing dialog ---
+
+    /** Reads every window's text (not Haseen's own) for the pairing code and address; at most every 400 ms. */
+    private fun scheduleWirelessScan() {
+        if (wirelessScanPosted) return
+        wirelessScanPosted = true
+        handler.postDelayed({
+            wirelessScanPosted = false
+            runCatching {
+                val texts = windows.mapNotNull { it.root }
+                    .filter { it.packageName?.toString() != packageName }
+                    .map { root -> TamperGuard.collect(root).flatMap { listOfNotNull(it.text, it.description) } }
+                FortressSetup.onScreen(this, texts)
+            }
+        }, 400)
+    }
+
     // --- Launcher: long press on Haseen's icon ---
 
     /**
@@ -497,6 +572,7 @@ class GuardAccessibilityService : AccessibilityService() {
                 launcherArmedUntil = now + LAUNCHER_ARMED_MS
                 raiseShield(awaitNextScreen = true)
                 performGlobalAction(GLOBAL_ACTION_BACK)
+                onTamperAttempt()
                 app.blockLog.add(BlockKind.SETTINGS, label(event.packageName.toString()), "ضغطة مطوّلة على أيقونة حَصين أثناء القفل")
             }
             AccessibilityEvent.TYPE_VIEW_CLICKED, AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
@@ -637,6 +713,7 @@ class GuardAccessibilityService : AccessibilityService() {
         if (!shieldLogged) {
             shieldLogged = true
             app.blockLog.add(BlockKind.SETTINGS, label(pkg), "شاشة إعدادات محمية: ${rule?.arabic ?: "قد توقف الحماية"}", pkg, data)
+            onTamperAttempt()
         }
         // Recent blocks collapses repeats; the diagnostics log gets every distinct screen closed.
         val identity = "$pkg|${data["rule"]}|${data["window"]}|${data["title"]}|${data["grace"]}"
@@ -749,6 +826,16 @@ class GuardAccessibilityService : AccessibilityService() {
         private val CONVERSATION_HINTS = listOf("message", "compose", "chat", "reply", "comment", "caption", "post", "note", "status", "tweet") +
             listOf("رسالة", "رساله", "اكتب", "تعليق", "دردشة", "منشور", "تغريدة", "ملاحظة", "حالة").map { ArabicText.normalize(it) }
         private val SEARCH_WORDS = listOf("search", "بحث", "ابحث", "البحث", "إبحث", "تصفح").map { ArabicText.normalize(it) }
+
+        /** Settings and installers, closed entirely while a lockout after an attempt runs. */
+        private val PENALTY_PACKAGES = TamperGuard.GUARDED_PACKAGES - setOf(
+            "android", "com.android.permissioncontroller", "com.google.android.permissioncontroller",
+        )
+
+        /** The running guard, for the device-admin receiver. */
+        @Volatile
+        var instance: GuardAccessibilityService? = null
+            private set
 
         @Volatile
         var isRunning = false

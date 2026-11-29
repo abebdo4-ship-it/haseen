@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="incidents">
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of `compileSdkVersion` than 35 is available: 36">
+        <fix-replace
+            description="Set compileSdkVersion to 36"
+            oldString="35"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:adb*projectDir}/build.gradle.kts"
+            line="11"
+            column="5"
+            startOffset="505"
+            endLine="11"
+            endColumn="20"
+            endOffset="520"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.annotation:annotation than 1.9.1 is available: 1.11.0">
+        <fix-replace
+            description="Change to 1.11.0"
+            family="Update versions"
+            oldString="1.9.1"
+            replacement="1.11.0"
+            priority="0"/>
+        <location
+            file="${:adb*projectDir}/build.gradle.kts"
+            line="35"
+            column="20"
+            startOffset="992"
+            endLine="35"
+            endColumn="58"
+            endOffset="1030"/>
+    </incident>
+
+    <incident
+        id="CustomX509TrustManager"
+        severity="warning"
+        message="Implementing a custom `X509TrustManager` is error-prone and likely to be insecure. It is likely to disable certificate validation altogether, and is non-trivial to implement correctly without calling Android&apos;s default implementation.">
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/SslUtils.java"
+            line="109"
+            column="20"
+            startOffset="3960"
+            endLine="109"
+            endColumn="36"
+            endOffset="3976"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/AdbConnection.java"
+            line="281"
+            column="33"
+            startOffset="9450"
+            endLine="281"
+            endColumn="89"
+            endOffset="9506"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/android/AndroidUtils.java"
+            line="25"
+            column="13"
+            startOffset="885"
+            endLine="25"
+            endColumn="63"
+            endOffset="935"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/android/AndroidUtils.java"
+            line="29"
+            column="13"
+            startOffset="1076"
+            endLine="29"
+            endColumn="65"
+            endOffset="1128"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/android/AndroidUtils.java"
+            line="44"
+            column="13"
+            startOffset="1577"
+            endLine="44"
+            endColumn="64"
+            endOffset="1628"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is never &lt; 28">
+        <fix-data conditional="false"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PRNGFixes.java"
+            line="60"
+            column="14"
+            startOffset="1764"
+            endLine="60"
+            endColumn="68"
+            endOffset="1818"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PRNGFixes.java"
+            line="61"
+            column="21"
+            startOffset="1840"
+            endLine="61"
+            endColumn="79"
+            endOffset="1898"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PRNGFixes.java"
+            line="93"
+            column="13"
+            startOffset="3243"
+            endLine="93"
+            endColumn="71"
+            endOffset="3301"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/PRNGFixes.java"
+            line="277"
+            column="17"
+            startOffset="10398"
+            endLine="277"
+            endColumn="70"
+            endOffset="10451"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:adb*debug*MAIN*sourceProvider*0*javaDir*0}/io/github/muntashirakon/adb/StringCompat.java"
+            line="16"
+            column="13"
+            startOffset="432"
+            endLine="16"
+            endColumn="69"
+            endOffset="488"/>
+    </incident>
+
+    <incident
+        id="UseTomlInstead"
+        severity="warning"
+        message="Use version catalog instead">
+        <fix-composite
+            description="Replace with new library catalog declaration for androidx-annotation"
+            robot="true">
+            <fix-replace
+                description="Replace with annotation = &quot;1.9.1&quot;..."
+                robot="true"
+                oldString="_lint_insert_begin_"
+                replacement="annotation = &quot;1.9.1&quot;&#xA;"
+                priority="0">
+                <range
+                    file="../gradle/libs.versions.toml"
+                    startOffset="26"
+                    endOffset="26"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with androidx-annotation = { module = &quot;androidx.annotation:annotation&quot;, version.ref = &quot;annotation&quot; }..."
+                robot="true"
+                oldString="_lint_insert_begin_"
+                replacement="androidx-annotation = { module = &quot;androidx.annotation:annotation&quot;, version.ref = &quot;annotation&quot; }&#xA;"
+                priority="0">
+                <range
+                    file="../gradle/libs.versions.toml"
+                    startOffset="226"
+                    endOffset="226"/>
+            </fix-replace>
+            <fix-replace
+                description="Replace with libs.androidx.annotation"
+                robot="true"
+                replacement="libs.androidx.annotation"
+                priority="0">
+                <range
+                    file="${:adb*projectDir}/build.gradle.kts"
+                    startOffset="992"
+                    endOffset="1030"/>
+            </fix-replace>
+        </fix-composite>
+        <location
+            file="${:adb*projectDir}/build.gradle.kts"
+            line="35"
+            column="20"
+            startOffset="992"
+            endLine="35"
+            endColumn="58"
+            endOffset="1030"/>
+    </incident>
+
+</incidents>
