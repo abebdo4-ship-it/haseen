@@ -13,7 +13,8 @@ import com.haseen.guard.text.ArabicText
  * messaging apps. Only an unknown, sideloaded app that hides its screen is blocked.
  */
 object SecureScreenExemptions {
-    val PACKAGES = setOf(
+    /** Banks, wallets, payments, password managers and authenticators: never blocked, scanned or checked. */
+    val MONEY_PACKAGES = setOf(
         // Egypt: banks, InstaPay, wallets, payments
         "com.egyptianbanks.instapay",          // InstaPay
         "com.emeint.android.myservices",       // Ana Vodafone (Vodafone Cash)
@@ -45,6 +46,9 @@ object SecureScreenExemptions {
         "proton.android.authenticator", "com.google.android.apps.authenticator2", "com.azure.authenticator",
         "com.duosecurity.duomobile", "com.beemdevelopment.aegis", "com.authy.authy", "com.twofasapp",
         "com.x8bit.bitwarden.authenticator", "com.bitwarden.authenticator",
+    )
+
+    val PACKAGES = MONEY_PACKAGES + setOf(
         // VPN key screens, secure storage, encrypted mail
         "com.wireguard.android", "com.zaneschepke.wireguardautotunnel",
         "com.samsung.knox.securefolder", "ch.protonmail.android", "ch.protonvpn.android",
@@ -83,6 +87,12 @@ object SecureScreenExemptions {
         val l = label?.let(ArabicText::normalize) ?: return false
         return FINANCE_WORDS.any { it in l } || l.split(' ').any { it in FINANCE_SEGMENTS }
     }
+
+    /**
+     * A bank, wallet, payment or password app, by its package or its name. Haseen stays out of these entirely:
+     * they are never treated as a browser, never scanned and never blocked (unless the person blocked one by hand).
+     */
+    fun isMoneyApp(pkg: String, label: String?) = pkg in MONEY_PACKAGES || looksFinancial(pkg, label)
 
     /**
      * Whether [pkg]'s secure screens are allowed. [installer] is the app that installed it (null when

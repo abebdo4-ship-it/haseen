@@ -33,4 +33,12 @@ class FinanceExemptionsTest {
         assertFalse(exempt("com.video.display.player"))
         assertFalse(exempt("com.replay.games"))
     }
+
+    @Test fun moneyAppsAreRecognisedButSocialAppsAreNot() {
+        assertTrue(SecureScreenExemptions.isMoneyApp("com.egyptianbanks.instapay", "InstaPay"))
+        assertTrue(SecureScreenExemptions.isMoneyApp("eg.unknown.app", "إنستاباي"))
+        assertTrue(SecureScreenExemptions.isMoneyApp("com.example", "CIB Egypt Mobile Banking"))
+        assertFalse(SecureScreenExemptions.isMoneyApp("com.instagram.android", "Instagram"))
+        assertFalse(SecureScreenExemptions.isMoneyApp("com.android.chrome", "Chrome"))
+    }
 }

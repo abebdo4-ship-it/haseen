@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 
-/** Knows which installed apps are web browsers and which ones NoXXX can read the address bar of. */
+/** Knows which installed apps are web browsers and which ones Haseen can read the address bar of. */
 class BrowserRegistry(private val context: Context) {
     @Volatile
     private var installed: Set<String> = emptySet()
@@ -16,9 +16,14 @@ class BrowserRegistry(private val context: Context) {
     fun refresh() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("http://www.example.com"))
             .addCategory(Intent.CATEGORY_BROWSABLE)
+        val pm = context.packageManager
         @Suppress("DEPRECATION")
-        val found = context.packageManager
-            .queryIntentActivities(intent, android.content.pm.PackageManager.MATCH_ALL)
+        val found = pm.queryIntentActivities(intent, android.content.pm.PackageManager.MATCH_ALL)
+            // A bank or wallet that opens its own payment links is not a browser (InstaPay, for one).
+            .filterNot { r ->
+                val label = runCatching { r.activityInfo.applicationInfo.loadLabel(pm).toString() }.getOrNull()
+                SecureScreenExemptions.isMoneyApp(r.activityInfo.packageName, label)
+            }
             .map { it.activityInfo.packageName }
             .toSet()
         installed = found - context.packageName
@@ -33,7 +38,7 @@ class BrowserRegistry(private val context: Context) {
     fun addressBarIds(pkg: String) = ADDRESS_BAR_IDS.map { "$pkg:id/$it" }
 
     companion object {
-        /** Browsers whose address bar NoXXX reads. Others can be blocked outright. */
+        /** Browsers whose address bar Haseen reads. Others can be blocked outright. */
         val SUPPORTED = setOf(
             "com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary",
             "org.mozilla.firefox", "org.mozilla.firefox_beta", "org.mozilla.fenix", "org.mozilla.focus",

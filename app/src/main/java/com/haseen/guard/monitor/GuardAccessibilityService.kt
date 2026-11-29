@@ -160,7 +160,9 @@ class GuardAccessibilityService : AccessibilityService() {
             TamperPenalty.remaining(this) > 0
         ) return runCatching { enforcePenalty(pkg) }.let { }
         if (pkg in TamperGuard.GUARDED_PACKAGES) runCatching { onGuardedEvent(event, pkg) }
-        if (event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED && !isIgnored(pkg)) runCatching { checkSearchField(event, pkg) }
+        if (event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED && !isIgnored(pkg) && !isMoneyApp(pkg)) {
+            runCatching { checkSearchField(event, pkg) }
+        }
         scheduleWindowCheck()
     }
 
@@ -188,6 +190,7 @@ class GuardAccessibilityService : AccessibilityService() {
         if (pkg in p.blockedApps && pkg !in essential && pkg !in p.neverBlockApps) {
             return block(BlockKind.APP, label(pkg), pkg, "في قائمة التطبيقات المحظورة")
         }
+        if (isMoneyApp(pkg)) return
         if (browsers.isBrowser(pkg)) {
             if (p.blockUnsupportedBrowsers && !browsers.isSupported(pkg)) {
                 return block(BlockKind.BROWSER, label(pkg), pkg, "متصفح لا يستطيع حَصين فحصه (حظر المتصفحات غير المدعومة مفعّل)")
@@ -234,7 +237,7 @@ class GuardAccessibilityService : AccessibilityService() {
             if (isLockedScreen(root, pkg)) onLockedScreen(pkg)
             return
         }
-        if (isIgnored(pkg)) return
+        if (isIgnored(pkg) || isMoneyApp(pkg)) return
         val p = policy
 
         if (p.urlFilter && browsers.isSupported(pkg)) {
@@ -333,7 +336,7 @@ class GuardAccessibilityService : AccessibilityService() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val sc = scanner ?: return
         val pkg = foreground ?: return
-        if (overlay.isShowing || !power.isInteractive || pkg in scanExempt || isIgnored(pkg)) return
+        if (overlay.isShowing || !power.isInteractive || pkg in scanExempt || isIgnored(pkg) || isMoneyApp(pkg)) return
         val now = SystemClock.uptimeMillis()
         // Android allows about three screenshots a second; stay under that.
         if (now - lastScanAt < MIN_SCAN_SPACING_MS) return
@@ -472,6 +475,10 @@ class GuardAccessibilityService : AccessibilityService() {
     }
 
     private val labels = HashMap<String, String>()
+    private val moneyApps = HashMap<String, Boolean>()
+
+    /** Banks, wallets and the like: Haseen never blocks, scans or checks them (see [SecureScreenExemptions.isMoneyApp]). */
+    private fun isMoneyApp(pkg: String) = moneyApps.getOrPut(pkg) { SecureScreenExemptions.isMoneyApp(pkg, label(pkg)) }
 
     private fun refreshPackageSets() {
         val imes = runCatching {
@@ -488,6 +495,7 @@ class GuardAccessibilityService : AccessibilityService() {
         systemApps.clear()
         installers.clear()
         labels.clear()
+        moneyApps.clear()
         essential = EssentialApps.protectedSet(this)
     }
 
