@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Copies the images NoXXX Dev saved for image blocks and near misses (files/detections, dev builds only)
+# Copies the images Haseen Dev saved for image blocks and near misses (files/detections, dev builds only)
 # from a USB-connected phone, with index.jsonl to match them to the diagnostics log.
 #   scripts/pull-detections.sh [--clear] [output dir]   (default ./detections-pulled)
-# --clear deletes them on the phone once they're copied. PKG=com.noxxx.guard for a -Pnoxxx.mainId build.
+# --clear deletes them on the phone once they're copied. PKG=com.haseen.guard for a -Phaseen.mainId build.
 set -euo pipefail
-PKG=${PKG:-com.noxxx.guard.debug}
+PKG=${PKG:-com.haseen.guard.debug}
 CLEAR=0
 OUT=./detections-pulled
 for arg in "$@"; do

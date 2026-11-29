@@ -1,0 +1,183 @@
+# Haseen: Arabic, Franco and extra English blocked words and phrases (whole-word matching, see KeywordMatcher).
+# Arabic is normalized before matching, so one spelling covers أ/إ/ا, ة/ه, ى/ي, diacritics and joined و/ب/ال.
+# Words about quitting ("علاج الإدمان", "nofap") are deliberately not here.
+سكس
+سكسي
+سيكس
+سكسية
+سيكسي
+اباحي
+اباحية
+اباحيات
+إباحي
+الاباحية
+بورن
+بورنو
+بورن هب
+بورنهب
+نيك
+النيك
+نياكة
+نياك
+منيوك
+منيوكة
+متناك
+متناكة
+اتناك
+تتناك
+يتناك
+انيك
+ينيك
+تنيك
+نيكني
+نيكها
+نكها
+شرموطة
+شراميط
+شرمطة
+عاهرة
+عاهرات
+داعرة
+دعارة
+قحبة
+قحاب
+مومس
+مومسات
+لبوة
+زب
+زبر
+ازبار
+زبري
+كس
+كسها
+طيز
+طيزها
+بزاز
+بزازها
+عاري
+عارية
+عاريات
+عراة
+متعرية
+عريانة
+عريانه
+نودز
+هنتاي
+سحاق
+سحاقيات
+لواط
+نسوانجي
+افلام جنس
+فيلم جنس
+صور جنس
+مقاطع جنس
+جنس محارم
+جنس جماعي
+جنس فموي
+افلام ساخنة
+فيلم ساخن
+مشاهد ساخنة
+مقاطع ساخنة
+صور ساخنة
+بنات ساخنة
+صور مثيرة
+بنات مثيرة
+فيديو مثير
+مقاطع مثيرة
+صور فاضحة
+فيديو فاضح
+مقاطع فاضحة
+صور عارية
+صور بنات
+بنات حلوة
+بنات جميلات
+بنات عريانة
+بنات ملط
+نهود عارية
+قضيب كبير
+قذف داخلي
+تبادل الزوجات
+اونلي فانز
+بكيني
+لانجري
+ملابس داخلية نسائية
+رقص شرقي
+بدلة رقص
+رقص مثير
+# Franco (Arabic in Latin letters)
+sks
+seks
+neek
+nek
+nik
+nyk
+anik
+metnak
+metnaka
+mtnaka
+manyook
+manyouk
+sharmota
+sharmoota
+sharameet
+a7ba
+2a7ba
+zeb
+zebr
+teez
+bezaz
+bzaz
+labwa
+nswangy
+neswangy
+aflam sex
+sex 3araby
+sex masry
+# English additions (common words the generated list leaves out)
+sex
+sexy
+nude
+naked
+nudity
+xxx
+nsfw
+hentai
+onlyfans
+only fans
+milf
+boobs
+tits
+booty
+bikini
+lingerie
+thong
+twerk
+twerking
+stripper
+striptease
+erotic
+erotica
+escort
+escorts
+camgirl
+camgirls
+playboy
+hot girls
+sexy girls
+brazzers
+chaturbate
+stripchat
+xhamster
+redtube
+youporn
+spankbang
+rule34
+r34
+fap
+gonewild
+lewd
+ecchi
+bdsm
+fetish
+kinky
+sexting

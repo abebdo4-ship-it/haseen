@@ -1,100 +1,58 @@
 #!/usr/bin/env python3
-"""
-Builds app/src/main/assets/scriptures.json: the verses NoXXX shows each day, on block screens and in
-the urge-help screen.
-
-Verse text comes from bcbooks/scriptures-json (https://github.com/bcbooks/scriptures-json), which
-holds the text of the standard works without the Church's copyrighted footnotes, chapter summaries or
-introductions. Download its five JSON files into one folder and pass that folder:
-
-    python3 scripts/build-scriptures.py /path/to/scriptures-json
-
-Each entry gets a link that opens the verse in Gospel Library (or the Church website).
-"""
-import json
-import re
-import sys
-from pathlib import Path
-
-OUT = Path(__file__).resolve().parent.parent / "app" / "src" / "main" / "assets" / "scriptures.json"
-
-# (reference, shown when something is blocked or when struggling). Themes: temptation, strength,
-# repentance, hope, virtue, the Savior's help.
-VERSES = [
-    # Book of Mormon
-    ("1 Nephi 3:7", False), ("2 Nephi 2:27", True), ("2 Nephi 4:34", False), ("2 Nephi 31:20", False),
-    ("2 Nephi 32:9", True), ("Mosiah 3:19", True), ("Mosiah 4:30", True), ("Mosiah 24:14", False),
-    ("Mosiah 26:30", False), ("Alma 5:33", False), ("Alma 7:11-12", False), ("Alma 13:28", True),
-    ("Alma 26:12", True), ("Alma 34:32", False), ("Alma 36:3", True), ("Alma 37:36", False),
-    ("Alma 37:37", False), ("Alma 38:12", True), ("Alma 39:9", True), ("Alma 41:10", True),
-    ("Helaman 5:12", True), ("3 Nephi 18:15", True), ("3 Nephi 18:18", True), ("Ether 12:4", False),
-    ("Ether 12:27", True), ("Moroni 7:41", False), ("Moroni 10:32", True),
-    # Doctrine and Covenants
-    ("D&C 6:36", True), ("D&C 10:5", True), ("D&C 19:23", False), ("D&C 58:42", False),
-    ("D&C 58:43", False), ("D&C 64:33", False), ("D&C 68:6", False), ("D&C 84:88", False),
-    ("D&C 90:24", False), ("D&C 112:10", False), ("D&C 121:7-8", False), ("D&C 121:45", True),
-    ("D&C 123:17", False),
-    # Pearl of Great Price
-    ("Moses 1:20", True), ("Moses 1:39", False), ("Articles of Faith 1:13", True),
-    # Old Testament
-    ("Joshua 1:9", True), ("Job 31:1", True), ("Psalms 46:1", True), ("Psalms 51:10", True),
-    ("Psalms 119:37", True), ("Proverbs 3:5-6", False), ("Isaiah 1:18", False), ("Isaiah 40:31", False),
-    ("Isaiah 41:10", True), ("Lamentations 3:22-23", False),
-    # New Testament
-    ("Matthew 5:8", True), ("Matthew 11:28-30", False), ("Matthew 26:41", True), ("John 14:27", False),
-    ("John 16:33", False), ("Romans 12:2", True), ("1 Corinthians 10:13", True), ("2 Corinthians 5:17", False),
-    ("2 Corinthians 12:9", True), ("Galatians 5:16", True), ("Ephesians 6:11", True), ("Philippians 4:8", True),
-    ("Philippians 4:13", True), ("2 Timothy 2:22", True), ("Hebrews 4:15-16", False), ("James 1:12", True),
-    ("James 4:7", True), ("1 John 1:9", False),
+# Builds app/src/main/assets/scriptures.json: Quran verses (Tanzil Uthmani text via github.com/semarketir/quranjson, MIT)
+# and authenticated hadith. Usage: scripts/build-scriptures.py <dir with surah_N.json files> <output.json>
+# Download a surah: https://raw.githubusercontent.com/semarketir/quranjson/master/source/surah/surah_24.json
+import json, sys, os
+qdir = sys.argv[1]; out = sys.argv[2]
+SURAH = {2:"البقرة",3:"آل عمران",4:"النساء",7:"الأعراف",11:"هود",12:"يوسف",13:"الرعد",15:"الحجر",17:"الإسراء",20:"طه",
+ 23:"المؤمنون",24:"النور",25:"الفرقان",29:"العنكبوت",35:"فاطر",39:"الزمر",40:"غافر",42:"الشورى",50:"ق",53:"النجم",55:"الرحمن",
+ 64:"التغابن",66:"التحريم",70:"المعارج",75:"القيامة",79:"النازعات",87:"الأعلى",89:"الفجر",91:"الشمس",94:"الشرح",96:"العلق"}
+# (surah, first ayah, last ayah, struggle)
+AYAT = [
+ (24,30,30,True),(17,32,32,True),(40,19,19,True),(96,14,14,True),(17,36,36,True),(24,21,21,True),(7,200,201,True),
+ (12,33,33,True),(79,40,41,True),(55,46,46,True),(4,27,28,True),(23,1,1,False),(23,5,7,True),(70,29,31,False),
+ (3,135,135,True),(39,53,53,True),(25,70,70,False),(66,8,8,False),(11,114,114,False),(29,45,45,False),(13,28,28,True),
+ (29,69,69,True),(2,286,286,False),(94,5,6,True),(2,153,153,True),(2,186,186,False),(50,16,16,True),(91,9,10,False),
+ (87,14,14,False),(35,6,6,True),(3,133,133,False),(42,25,25,False),(15,49,49,False),(4,110,110,False),(20,82,82,False),
+ (4,31,31,False),(53,32,32,False),(64,16,16,False),(3,139,139,False),(12,87,87,False),(89,27,30,False),(75,2,2,False),
+ (12,53,53,True),(7,33,33,False),
 ]
-
-FILES = ["old-testament", "new-testament", "book-of-mormon", "doctrine-and-covenants", "pearl-of-great-price"]
-
-
-def index(folder: Path) -> dict[str, tuple[str, str, int, str]]:
-    """Maps "Alma 37:36" to (text, url path, chapter, ...) for every verse."""
-    verses = {}
-    for name in FILES:
-        data = json.loads((folder / f"{name}.json").read_text())
-        volume = data["lds_slug"]
-        if "sections" in data:  # Doctrine and Covenants
-            for s in data["sections"]:
-                for v in s["verses"]:
-                    verses[v["reference"]] = (v["text"], f"{volume}/{s['section']}", v["verse"])
-        else:
-            for b in data["books"]:
-                for c in b["chapters"]:
-                    for v in c["verses"]:
-                        verses[v["reference"]] = (v["text"], f"{volume}/{b['lds_slug']}/{c['chapter']}", v["verse"])
-    return verses
-
-
-def main() -> int:
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    verses = index(Path(sys.argv[1]))
-    out, missing = [], []
-    for ref, for_struggle in VERSES:
-        m = re.fullmatch(r"(.+):(\d+)(?:-(\d+))?", ref)
-        head, first, last = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
-        parts = [verses.get(f"{head}:{n}") for n in range(first, last + 1)]
-        if None in parts:
-            missing.append(ref)
-            continue
-        path = parts[0][1]
-        anchor = f"p{first}" if first == last else f"p{first}-p{last}"
-        out.append({
-            "ref": ref,
-            "text": " ".join(p[0] for p in parts),
-            "url": f"https://www.churchofjesuschrist.org/study/scriptures/{path}?lang=eng&id={anchor}#p{first}",
-            "struggle": for_struggle,
-        })
-    if missing:
-        sys.exit(f"not found: {', '.join(missing)}")
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-    print(f"wrote {len(out)} passages ({sum(e['struggle'] for e in out)} for hard moments) to {OUT.name}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+def ar_digits(n): return str(n).translate(str.maketrans("0123456789","٠١٢٣٤٥٦٧٨٩"))
+passages=[]
+for s,a,b,struggle in AYAT:
+    d=json.load(open(os.path.join(qdir,f"surah_{s}.json")))
+    vs=[d["verse"][f"verse_{i}"].strip() for i in range(a,b+1)]
+    text=" ".join(f"{v} ﴿{ar_digits(i)}﴾" for v,i in zip(vs,range(a,b+1)))
+    ref=f"سورة {SURAH[s]}: {a}" + (f"-{b}" if b!=a else "")
+    passages.append(dict(ref=ref,text=text,url=f"https://quran.com/{s}/{a}" + (f"-{b}" if b!=a else ""),struggle=struggle,kind="quran"))
+HADITH = [
+ ("رواه البخاري","«مَنْ يَضْمَنْ لِي مَا بَيْنَ لَحْيَيْهِ وَمَا بَيْنَ رِجْلَيْهِ أَضْمَنْ لَهُ الْجَنَّةَ»",True),
+ ("متفق عليه","«يَا مَعْشَرَ الشَّبَابِ، مَنِ اسْتَطَاعَ مِنْكُمُ الْبَاءَةَ فَلْيَتَزَوَّجْ، فَإِنَّهُ أَغَضُّ لِلْبَصَرِ وَأَحْصَنُ لِلْفَرْجِ، وَمَنْ لَمْ يَسْتَطِعْ فَعَلَيْهِ بِالصَّوْمِ فَإِنَّهُ لَهُ وِجَاءٌ»",True),
+ ("رواه الترمذي وقال: حديث حسن","«اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ»",True),
+ ("رواه الترمذي وابن ماجه، وحسّنه الألباني","«كُلُّ ابْنِ آدَمَ خَطَّاءٌ، وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ»",False),
+ ("رواه مسلم","«إِنَّ اللَّهَ عَزَّ وَجَلَّ يَبْسُطُ يَدَهُ بِاللَّيْلِ لِيَتُوبَ مُسِيءُ النَّهَارِ، وَيَبْسُطُ يَدَهُ بِالنَّهَارِ لِيَتُوبَ مُسِيءُ اللَّيْلِ، حَتَّى تَطْلُعَ الشَّمْسُ مِنْ مَغْرِبِهَا»",False),
+ ("رواه أبو داود والترمذي، وحسّنه الألباني","«يَا عَلِيُّ، لَا تُتْبِعِ النَّظْرَةَ النَّظْرَةَ، فَإِنَّ لَكَ الْأُولَى وَلَيْسَتْ لَكَ الْآخِرَةُ»",True),
+ ("رواه الترمذي وقال: حسن صحيح","«احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ»",True),
+ ("رواه أحمد، وصححه الألباني","«إِنَّكَ لَنْ تَدَعَ شَيْئًا لِلَّهِ عَزَّ وَجَلَّ إِلَّا بَدَّلَكَ اللَّهُ بِهِ مَا هُوَ خَيْرٌ لَكَ مِنْهُ»",True),
+ ("رواه ابن ماجه، وصححه الألباني","«لَأَعْلَمَنَّ أَقْوَامًا مِنْ أُمَّتِي يَأْتُونَ يَوْمَ الْقِيَامَةِ بِحَسَنَاتٍ أَمْثَالِ جِبَالِ تِهَامَةَ بِيضًا، فَيَجْعَلُهَا اللَّهُ عَزَّ وَجَلَّ هَبَاءً مَنْثُورًا… أَمَا إِنَّهُمْ إِخْوَانُكُمْ وَمِنْ جِلْدَتِكُمْ، وَيَأْخُذُونَ مِنَ اللَّيْلِ كَمَا تَأْخُذُونَ، وَلَكِنَّهُمْ أَقْوَامٌ إِذَا خَلَوْا بِمَحَارِمِ اللَّهِ انْتَهَكُوهَا»",True),
+ ("متفق عليه","«سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّهُ… وَرَجُلٌ طَلَبَتْهُ امْرَأَةٌ ذَاتُ مَنْصِبٍ وَجَمَالٍ فَقَالَ: إِنِّي أَخَافُ اللَّهَ»",True),
+ ("رواه مسلم","«حُفَّتِ الْجَنَّةُ بِالْمَكَارِهِ، وَحُفَّتِ النَّارُ بِالشَّهَوَاتِ»",True),
+ ("رواه أحمد والترمذي، وصححه الألباني","«الْمُجَاهِدُ مَنْ جَاهَدَ نَفْسَهُ فِي طَاعَةِ اللَّهِ»",True),
+ ("رواه ابن ماجه، وحسّنه الألباني","«التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ»",False),
+ ("رواه البخاري","«يَقُولُ اللَّهُ: إِذَا أَرَادَ عَبْدِي أَنْ يَعْمَلَ سَيِّئَةً فَلَا تَكْتُبُوهَا عَلَيْهِ حَتَّى يَعْمَلَهَا، فَإِنْ عَمِلَهَا فَاكْتُبُوهَا بِمِثْلِهَا، وَإِنْ تَرَكَهَا مِنْ أَجْلِي فَاكْتُبُوهَا لَهُ حَسَنَةً»",True),
+ ("رواه البخاري","«وَاللَّهِ إِنِّي لَأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ فِي الْيَوْمِ أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً»",False),
+ ("رواه البخاري","«اللَّهُ أَفْرَحُ بِتَوْبَةِ عَبْدِهِ مِنْ أَحَدِكُمْ سَقَطَ عَلَى بَعِيرِهِ وَقَدْ أَضَلَّهُ فِي أَرْضِ فَلَاةٍ»",False),
+ ("رواه مسلم","«كُتِبَ عَلَى ابْنِ آدَمَ نَصِيبُهُ مِنَ الزِّنَى مُدْرِكٌ ذَلِكَ لَا مَحَالَةَ، فَالْعَيْنَانِ زِنَاهُمَا النَّظَرُ…»",True),
+]
+for src,text,struggle in HADITH:
+    passages.append(dict(ref="حديث شريف — "+src,text=text,url="",struggle=struggle,kind="hadith"))
+# Interleave: verse, hadith, verse... so the daily passage alternates.
+q=[p for p in passages if p["kind"]=="quran"]; h=[p for p in passages if p["kind"]=="hadith"]
+mixed=[]
+while q or h:
+    if q: mixed.append(q.pop(0))
+    if q: mixed.append(q.pop(0))
+    if h: mixed.append(h.pop(0))
+for p in mixed: p.pop("kind")
+json.dump(mixed, open(out,"w"), ensure_ascii=False, indent=1)
+print(len(mixed), "passages")

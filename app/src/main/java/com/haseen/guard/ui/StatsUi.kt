@@ -1,0 +1,134 @@
+package com.haseen.guard.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.haseen.guard.HaseenApp
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
+import kotlin.math.min
+
+
+/** Single-series column chart: one hue, rounded data-ends on a hairline baseline, one value label at a time. */
+@Composable
+internal fun WeekChart(days: List<Pair<LocalDate, Int>>) {
+    val barColor = MaterialTheme.colorScheme.primary
+    val baselineColor = MaterialTheme.colorScheme.outlineVariant
+    val selectedTrack = MaterialTheme.colorScheme.surfaceVariant
+    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurface)
+    val measurer = rememberTextMeasurer()
+    var selected by remember(days.size) { mutableIntStateOf(days.lastIndex) }
+    val locale = Locale.getDefault()
+    val maxValue = days.maxOf { it.second }.coerceAtLeast(1)
+    val summary = days.joinToString { (d, v) -> "${d.dayOfWeek.getDisplayName(TextStyle.FULL, locale)}: $v" }
+
+    Column {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(140.dp)
+                .semantics { contentDescription = "مرات الحجب يوميًا. $summary" }
+                .pointerInput(days) {
+                    detectTapGestures { offset ->
+                        selected = (offset.x / (size.width / days.size)).toInt().coerceIn(0, days.lastIndex)
+                    }
+                },
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                val slot = size.width / days.size
+                val barWidth = min(24.dp.toPx(), slot * 0.6f)
+                val labelRoom = 22.dp.toPx()
+                val plotHeight = size.height - labelRoom
+                val radius = 4.dp.toPx()
+
+                // Soft column behind the selected day so the tap target reads.
+                drawRoundRect(
+                    color = selectedTrack.copy(alpha = 0.5f),
+                    topLeft = Offset(slot * selected + (slot - barWidth) / 2 - 6.dp.toPx(), 0f),
+                    size = androidx.compose.ui.geometry.Size(barWidth + 12.dp.toPx(), size.height),
+                    cornerRadius = CornerRadius(radius * 2),
+                )
+
+                days.forEachIndexed { i, (_, value) ->
+                    if (value == 0) return@forEachIndexed
+                    val h = value / maxValue.toFloat() * plotHeight
+                    val x = slot * i + (slot - barWidth) / 2
+                    val r = min(radius, h)
+                    val path = Path().apply {
+                        addRoundRect(
+                            RoundRect(
+                                rect = Rect(x, size.height - h, x + barWidth, size.height),
+                                topLeft = CornerRadius(r), topRight = CornerRadius(r),
+                                bottomRight = CornerRadius.Zero, bottomLeft = CornerRadius.Zero,
+                            )
+                        )
+                    }
+                    drawPath(path, barColor)
+                }
+
+                drawLine(baselineColor, Offset(0f, size.height), Offset(size.width, size.height), strokeWidth = 1.dp.toPx())
+
+                val value = days[selected].second
+                val text = measurer.measure(value.toString(), labelStyle)
+                val h = value / maxValue.toFloat() * plotHeight
+                val cx = slot * selected + slot / 2
+                drawText(text, topLeft = Offset(cx - text.size.width / 2f, size.height - h - text.size.height - 4.dp.toPx()))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+            days.forEachIndexed { i, (d, _) ->
+                Text(
+                    if (i == days.lastIndex) "اليوم" else d.dayOfWeek.getDisplayName(TextStyle.SHORT, locale),
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (i == selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}

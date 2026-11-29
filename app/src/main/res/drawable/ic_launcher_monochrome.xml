@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Monochrome (themed icon) layer: the same shield outline with a sunrise inside it
-  ("joy cometh in the morning"). Everything sits inside the 66dp adaptive-icon safe zone.
-  Same shapes as ic_launcher_foreground.xml in one colour; keep the two in sync.
+  Haseen launcher icon: a gold shield (a fortress, حصن) holding a crescent and a star. Discreet: nothing
+  says what the app is for. Everything sits inside the 66dp adaptive-icon safe zone.
+  ic_launcher_foreground.xml and ic_launcher_monochrome.xml are the same drawing; keep them in sync.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
@@ -12,27 +12,17 @@
     <!-- Shield outline -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
+        android:strokeColor="#FF000000"
         android:strokeWidth="3.6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M54,30 L74,37 L74,53 C74,66 65,75 54,80 C43,75 34,66 34,53 L34,37 Z" />
-    <!-- Half sun -->
+    <!-- Crescent: a circle of radius 10 at (54,55) minus one of radius 8.5 at (57.5,52.5) -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M47,61 A7,7 0 0,1 61,61 Z" />
-    <!-- Horizon -->
+        android:fillColor="#FF000000"
+        android:pathData="M53.47,45.01 A10,10 0 1,0 63.28,58.74 A8.5,8.5 0 1,1 53.47,45.01 Z" />
+    <!-- Star -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:pathData="M41,61 L67,61" />
-    <!-- Rays -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.6"
-        android:strokeLineCap="round"
-        android:pathData="M54,50.5 L54,47 M60.02,52.4 L62.03,49.53 M47.98,52.4 L45.97,49.53 M63.87,57.41 L67.16,56.21 M44.13,57.41 L40.84,56.21" />
+        android:fillColor="#FF000000"
+        android:pathData="M65,43.5 L66,46.2 L68.8,46.4 L66.6,48.1 L67.4,50.8 L65,49.3 L62.6,50.8 L63.4,48.1 L61.2,46.4 L64,46.2 Z" />
 </vector>

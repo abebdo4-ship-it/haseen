@@ -6,21 +6,21 @@ plugins {
 }
 
 // Release signing reads the key from outside the repository: ~/.gradle/gradle.properties or environment
-// variables (NOXXX_STORE_FILE, NOXXX_STORE_PASSWORD, NOXXX_KEY_ALIAS, NOXXX_KEY_PASSWORD). Without them the
-// release APK is left unsigned, which is what F-Droid expects: it signs with its own key.
+// variables (HASEEN_STORE_FILE, HASEEN_STORE_PASSWORD, HASEEN_KEY_ALIAS, HASEEN_KEY_PASSWORD). Without them the
+// release APK is left unsigned. Updates must be signed with the same key, or Android refuses them.
 fun secret(name: String): String? = providers.gradleProperty(name).orNull ?: providers.environmentVariable(name).orNull
-val releaseStoreFile = secret("NOXXX_STORE_FILE")
+val releaseStoreFile = secret("HASEEN_STORE_FILE")
 
 android {
-    namespace = "com.noxxx.guard"
+    namespace = "com.haseen.guard"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.noxxx.guard"
+        applicationId = "com.haseen.guard"
         minSdk = 28
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.1.1"
+        versionCode = 1
+        versionName = "1.0.0"
 
         ndk {
             // Phones plus 64-bit emulators; drops rarely used 32-bit x86 to keep the APK smaller.
@@ -32,19 +32,18 @@ android {
         if (releaseStoreFile != null) {
             create("release") {
                 storeFile = file(releaseStoreFile)
-                storePassword = secret("NOXXX_STORE_PASSWORD")
-                keyAlias = secret("NOXXX_KEY_ALIAS") ?: "noxxx"
-                keyPassword = secret("NOXXX_KEY_PASSWORD")
+                storePassword = secret("HASEEN_STORE_PASSWORD")
+                keyAlias = secret("HASEEN_KEY_ALIAS") ?: "haseen"
+                keyPassword = secret("HASEEN_KEY_PASSWORD")
             }
         }
     }
 
     buildTypes {
         debug {
-            // Dev builds install next to the protected copy (as "NoXXX Dev"), so testing never means
-            // waiting out your own cool-off to uninstall. Build with -Pnoxxx.mainId to update the
-            // protected copy itself.
-            if (!providers.gradleProperty("noxxx.mainId").isPresent) applicationIdSuffix = ".debug"
+            // Dev builds install next to the protected copy (as "حَصين تجريبي"), so testing never touches
+            // the permanent one. Build with -Phaseen.mainId to update the protected copy itself.
+            if (!providers.gradleProperty("haseen.mainId").isPresent) applicationIdSuffix = ".debug"
         }
         release {
             isMinifyEnabled = true
