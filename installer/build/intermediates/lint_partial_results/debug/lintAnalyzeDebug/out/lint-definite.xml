@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="incidents">
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="35"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:installer*projectDir}/build.gradle.kts"
+            line="29"
+            column="9"
+            startOffset="1092"
+            endLine="29"
+            endColumn="23"
+            endOffset="1106"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of `compileSdkVersion` than 35 is available: 36">
+        <fix-replace
+            description="Set compileSdkVersion to 36"
+            oldString="35"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:installer*projectDir}/build.gradle.kts"
+            line="24"
+            column="5"
+            startOffset="984"
+            endLine="24"
+            endColumn="20"
+            endOffset="999"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="93"
+            column="13"
+            startOffset="3540"
+            endLine="93"
+            endColumn="59"
+            endOffset="3586"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 28">
+        <fix-data conditional="true"/>
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="117"
+            column="29"
+            startOffset="4730"
+            endLine="117"
+            endColumn="75"
+            endOffset="4776"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toUri` instead?">
+        <fix-replace
+            description="Replace with the toUri extension function"
+            family="Replace with the toUri extension function"
+            robot="true"
+            independent="true"
+            oldString="Uri.parse(&quot;package:$packageName&quot;)"
+            replacement="&quot;package:$packageName&quot;.toUri()"
+            reformat="value"
+            imports="androidx.core.net.toUri"
+            priority="0">
+            <range
+                file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+                startOffset="7007"
+                endOffset="7040"/>
+        </fix-replace>
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="159"
+            column="90"
+            startOffset="7007"
+            endLine="159"
+            endColumn="123"
+            endOffset="7040"/>
+    </incident>
+
+    <incident
+        id="UseKtx"
+        severity="warning"
+        message="Use the KTX extension function `String.toUri` instead?">
+        <fix-replace
+            description="Replace with the toUri extension function"
+            family="Replace with the toUri extension function"
+            robot="true"
+            independent="true"
+            oldString="Uri.parse(&quot;package:$pkg&quot;)"
+            replacement="&quot;package:$pkg&quot;.toUri()"
+            reformat="value"
+            imports="androidx.core.net.toUri"
+            priority="0">
+            <range
+                file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+                startOffset="8686"
+                endOffset="8711"/>
+        </fix-replace>
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="195"
+            column="66"
+            startOffset="8686"
+            endLine="195"
+            endColumn="91"
+            endOffset="8711"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="147"
+            column="29"
+            startOffset="6145"
+            endLine="148"
+            endColumn="116"
+            endOffset="6346"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="147"
+            column="29"
+            startOffset="6145"
+            endLine="149"
+            endColumn="102"
+            endOffset="6450"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="165"
+            column="29"
+            startOffset="7244"
+            endLine="166"
+            endColumn="96"
+            endOffset="7426"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="178"
+            column="29"
+            startOffset="7922"
+            endLine="179"
+            endColumn="60"
+            endOffset="8081"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+            line="265"
+            column="20"
+            startOffset="11763"
+            endLine="266"
+            endColumn="83"
+            endOffset="11941"/>
+    </incident>
+
+</incidents>

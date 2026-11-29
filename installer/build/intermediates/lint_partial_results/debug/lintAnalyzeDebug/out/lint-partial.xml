@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.13.2" type="partial_results">
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsRegisteredNonExported">
+                <entry
+                    name="com.haseen.setup.INSTALL_RESULT (used to send a broadcast)"
+                    boolean="true"/>
+            </map>
+            <map id="actionsSent">
+                    <map id="android.intent.action.DELETE (used to start an activity)">
+                        <location id="0"
+                            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+                            line="195"
+                            column="37"
+                            startOffset="8657"
+                            endLine="195"
+                            endColumn="92"
+                            endOffset="8712"/>
+                    </map>
+                    <map id="android.settings.MANAGE_UNKNOWN_APP_SOURCES (used to start an activity)">
+                        <location id="0"
+                            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
+                            line="159"
+                            column="39"
+                            startOffset="6956"
+                            endLine="159"
+                            endColumn="124"
+                            endOffset="7041"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.haseen.setup.SetupActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[icon_bg(U),bg(U),card(U),text(U),muted(U),gold(U),on_gold(U),error(U)],drawable[ic_launcher_foreground(U),ic_launcher_monochrome(U)],mipmap[ic_launcher(U)],string[app_name(U)],style[Theme_HaseenSetup(U)];a^0^8^9,c^1;;;"/>
+    </map>
+
+</incidents>

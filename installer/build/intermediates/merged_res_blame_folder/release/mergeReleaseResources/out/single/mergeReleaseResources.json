@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.haseen.setup.installer-release-4:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "com.haseen.setup.installer-main-5:/mipmap-anydpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.haseen.setup.installer-release-4:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "com.haseen.setup.installer-main-5:/drawable/ic_launcher_monochrome.xml"
+    },
+    {
+        "merged": "com.haseen.setup.installer-release-4:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.haseen.setup.installer-main-5:/drawable/ic_launcher_foreground.xml"
+    }
+]

@@ -23,6 +23,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -109,27 +110,33 @@ fun AccessibilitySetup(status: SetupStatus) {
     if (status.accessibility) return
     val appInfo = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
     if (status.restricted) {
-        // Installed from a file: Android needs one extra "allow" before the switch works. No other app is needed.
-        StatusLine(false, "أندرويد يقيّد حَصين لأنه مثبّت من ملف، وهذا يُحلّ من داخل الهاتف نفسه")
+        // Installed from a file: Android blocks the switch. «مُثبِّت حَصين» (part of Haseen, haseen-installer.apk)
+        // reinstalls it the way app stores do, which Android doesn't restrict. Some phones (ColorOS) also hide the
+        // App info menu that would allow it by hand, so the installer is the main way.
+        StatusLine(false, "أندرويد يقيّد حَصين لأنه مثبّت من ملف، فيمنع تشغيل الحماية")
         Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("١. اضغط الزر، ثم حاول تشغيل حَصين. ستظهر رسالة «إعداد مقيّد / Restricted setting»: اضغط OK.",
+                Text("الحل: «مُثبِّت حَصين»", style = MaterialTheme.typography.titleMedium)
+                Text("ملف haseen-installer.apk هو جزء من حَصين، وليس تطبيقًا آخر. ثبّته وافتحه، وهو يتولى الباقي: " +
+                    "يحذف هذه النسخة، ويعيد تثبيت حَصين بالطريقة الرسمية للمتاجر، فيزول القيد ويعمل مفتاح الحماية مباشرة. " +
+                    "لا يحتاج كمبيوتر ولا يُضعف أي حماية. بعدها احذف المُثبِّت.",
                     style = MaterialTheme.typography.bodyMedium)
-                Button(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
-                    Text("جرّب التشغيل")
+                Text("حمّله من صفحة حَصين على GitHub (زر «تحميل المُثبِّت»).", style = MaterialTheme.typography.bodySmall)
+                HorizontalDivider()
+                Text("أو يدويًا إن ظهرت عندك النقاط الثلاث: حاول تشغيل حَصين حتى تظهر رسالة «Restricted setting»، ثم " +
+                    "معلومات التطبيق ← ⋮ ← «السماح بالإعدادات المقيّدة». بعض الهواتف (مثل أوبو وريلمي ووان بلس) تخفي هذا الخيار.",
+                    style = MaterialTheme.typography.bodySmall)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
+                        Text("جرّب التشغيل")
+                    }
+                    OutlinedButton(onClick = { activity.openSetupScreen(appInfo, TamperGuard.Grace.FULL) }) {
+                        Text("معلومات التطبيق")
+                    }
                 }
-                Text("٢. بعد ظهور الرسالة فقط تظهر النقاط الثلاث: افتح «معلومات التطبيق»، واضغط ⋮ في أعلى الشاشة، " +
-                    "واختر «السماح بالإعدادات المقيّدة» (Allow restricted settings)، وأكّد ببصمتك أو رمز القفل. " +
-                    "إن لم تظهر ⋮، أغلق الإعدادات من التطبيقات الأخيرة وافتحها من الزر مرة أخرى.",
-                    style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = { activity.openSetupScreen(appInfo, TamperGuard.Grace.FULL) }) {
-                    Text("معلومات التطبيق")
-                }
-                Text("٣. ارجع واضغط «جرّب التشغيل» مرة أخرى وشغّل حَصين.", style = MaterialTheme.typography.bodyMedium)
-                Hint("هذا السماح لا يُضعف الحماية بأي شكل: هو فقط يسمح لك بتشغيل خدمة حَصين.")
             }
         }
         return
