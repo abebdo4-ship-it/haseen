@@ -42,6 +42,14 @@ object TamperRules {
         "مسح كل البيانات", "مسح جميع البيانات", "مسح السعة التخزينية", "محو السعة التخزينية", "مسح الذاكرة المؤقتة",
     ).map { ArabicText.normalize(it) }.toSet()
 
+    /**
+     * Text (normalized) that marks a package-installer screen as removing an app. Install and update prompts
+     * for Haseen don't have it and are let through, so signed updates keep working after protection starts.
+     */
+    val UNINSTALL_MARKS: List<String> = listOf(
+        "uninstall", "deactivat", "الغاء التثبيت", "الغاء تثبيت", "ازاله التثبيت", "ازاله تثبيت", "الغاء التنشيط", "الغاء تنشيط",
+    )
+
     /** Titles (normalized) of the list of device-admin apps, where an admin is switched off. */
     val ADMIN_LIST_TITLES = listOf(
         "device admin", "device administrator", "phone administrator",
@@ -64,7 +72,7 @@ object TamperRules {
         TOGGLE("A switch is labelled with Haseen's name", "مفتاح تشغيل/إيقاف حَصين"),
         DNS_FIELD("Private DNS hostname field", "إعداد DNS الخاص"),
         ACTION_BUTTON("Stop / uninstall / clear button on a page about Haseen", "زر إيقاف أو حذف أو مسح بيانات حَصين"),
-        INSTALLER("Uninstall prompt for Haseen", "طلب إلغاء تثبيت حَصين"),
+        INSTALLER("Uninstall prompt for Haseen (install and update prompts are allowed)", "طلب إلغاء تثبيت حَصين"),
         ADMIN_LIST("Device admin apps list showing Haseen", "قائمة تطبيقات مشرف الجهاز"),
     }
 
@@ -149,6 +157,7 @@ object TamperRules {
         private val host = dnsHost?.lowercase()
         private var labelSeen = false
         private var dangerousAction = false
+        private var uninstallText = false
         private val adminList = windowTitle?.let(ArabicText::normalize)?.let { t -> ADMIN_LIST_TITLES.any { it in t } } == true
 
         var reason: Reason? = Reason.TITLE.takeIf { mentions(windowTitle, appLabel) }
@@ -165,9 +174,10 @@ object TamperRules {
             val text = n.text?.let(ArabicText::normalize)?.trim()
             val desc = n.description?.let(ArabicText::normalize)?.trim()
             if (text in DANGEROUS_ACTIONS || desc in DANGEROUS_ACTIONS) dangerousAction = true
+            if (listOfNotNull(text, desc).any { t -> UNINSTALL_MARKS.any { it in t } }) uninstallText = true
             if (reason == null && labelSeen) {
                 when {
-                    pkg in INSTALLER_PACKAGES -> reason = Reason.INSTALLER
+                    pkg in INSTALLER_PACKAGES && (uninstallText || dangerousAction) -> reason = Reason.INSTALLER
                     dangerousAction -> reason = Reason.ACTION_BUTTON
                     adminList -> reason = Reason.ADMIN_LIST
                 }

@@ -71,20 +71,17 @@ object RestrictedSettings {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
         val ops = context.getSystemService(android.app.AppOpsManager::class.java) ?: return false
         return runCatching {
-            ops.unsafeCheckOpNoThrow(OP, android.os.Process.myUid(), context.packageName) == android.app.AppOpsManager.MODE_ERRORED
+            // ERRORED from install; Settings turns it into IGNORED once its "Restricted setting" dialog was shown.
+            ops.unsafeCheckOpNoThrow(OP, android.os.Process.myUid(), context.packageName) in
+                setOf(android.app.AppOpsManager.MODE_ERRORED, android.app.AppOpsManager.MODE_IGNORED)
         }.getOrDefault(false)
     }
 
-    /** Haseen's own page in Accessibility (Android 13+), falling back to the Accessibility list. */
-    fun serviceDetails(context: Context): Intent {
-        val component = android.content.ComponentName(context, GuardAccessibilityService::class.java)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
-                .putExtra(Intent.EXTRA_COMPONENT_NAME, component.flattenToString())
-            if (details.resolveActivity(context.packageManager) != null) return details
-        }
-        return Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-    }
+    /**
+     * The Accessibility list. Not Haseen's own page (android.settings.ACCESSIBILITY_DETAILS_SETTINGS): Android
+     * only lets system apps open that one, so the button silently did nothing.
+     */
+    fun accessibilityList(): Intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 }
 
 @Composable
@@ -130,7 +127,7 @@ fun AccessibilitySetup(status: SetupStatus) {
                     "معلومات التطبيق ← ⋮ ← «السماح بالإعدادات المقيّدة». بعض الهواتف (مثل أوبو وريلمي ووان بلس) تخفي هذا الخيار.",
                     style = MaterialTheme.typography.bodySmall)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
+                    OutlinedButton(onClick = { activity.openSetupScreen(RestrictedSettings.accessibilityList(), TamperGuard.Grace.FULL) }) {
                         Text("جرّب التشغيل")
                     }
                     OutlinedButton(onClick = { activity.openSetupScreen(appInfo, TamperGuard.Grace.FULL) }) {
@@ -148,7 +145,7 @@ fun AccessibilitySetup(status: SetupStatus) {
         Hint("افتح «إمكانية الوصول»، وابحث عن حَصين (غالبًا تحت «التطبيقات المُنزّلة» أو «الخدمات المثبتة»)، وفعّله.")
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
+        Button(onClick = { activity.openSetupScreen(RestrictedSettings.accessibilityList(), TamperGuard.Grace.FULL) }) {
             Text("فتح إمكانية الوصول")
         }
         if (xiaomi) {

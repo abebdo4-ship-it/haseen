@@ -49,7 +49,7 @@
         errorLine2="                             ~~~~~">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/AndroidManifest.xml"
-            line="14"
+            line="16"
             column="30"/>
     </issue>
 
@@ -81,7 +81,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="117"
+            line="133"
             column="29"/>
     </issue>
 
@@ -97,7 +97,7 @@
         errorLine2="                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="159"
+            line="175"
             column="90"/>
     </issue>
 
@@ -113,7 +113,7 @@
         errorLine2="                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="195"
+            line="216"
             column="66"/>
     </issue>
 
@@ -131,7 +131,7 @@
         errorLine2="                            ^">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="147"
+            line="163"
             column="29"/>
     </issue>
 
@@ -149,25 +149,7 @@
         errorLine2="                            ^">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="147"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        severity="Warning"
-        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
-        category="Internationalization"
-        priority="6"
-        summary="TextView Internationalization"
-        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
-        url="https://developer.android.com/guide/topics/resources/localization.html"
-        urls="https://developer.android.com/guide/topics/resources/localization.html"
-        errorLine1="                body.text = &quot;اضغط الزر ثم «تثبيت» في الرسالة التي تظهر. سيُثبَّت حَصين بطريقة المتاجر الرسمية، &quot; +"
-        errorLine2="                            ^">
-        <location
-            file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="165"
+            line="163"
             column="29"/>
     </issue>
 
@@ -185,7 +167,7 @@
         errorLine2="                            ^">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="178"
+            line="199"
             column="29"/>
     </issue>
 
@@ -203,7 +185,7 @@
         errorLine2="                   ^">
         <location
             file="/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt"
-            line="265"
+            line="290"
             column="20"/>
     </issue>
 

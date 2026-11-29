@@ -108,7 +108,10 @@ class MainActivity : ComponentActivity() {
     /** Opens a system setup screen for Haseen without TamperGuard closing it. */
     fun openSetupScreen(intent: Intent, grace: TamperGuard.Grace) {
         TamperGuard.grantGrace(grace)
-        runCatching { startActivity(intent) }
+        runCatching { startActivity(intent) }.onFailure {
+            // Some phones refuse a particular settings page; the main Settings screen always opens.
+            runCatching { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) }
+        }
     }
 }
 

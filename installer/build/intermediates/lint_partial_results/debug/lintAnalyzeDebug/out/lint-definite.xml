@@ -61,12 +61,12 @@
         <fix-data conditional="true"/>
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="117"
+            line="133"
             column="29"
-            startOffset="4730"
-            endLine="117"
+            startOffset="5732"
+            endLine="133"
             endColumn="75"
-            endOffset="4776"/>
+            endOffset="5778"/>
     </incident>
 
     <incident
@@ -85,17 +85,17 @@
             priority="0">
             <range
                 file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-                startOffset="7007"
-                endOffset="7040"/>
+                startOffset="8012"
+                endOffset="8045"/>
         </fix-replace>
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="159"
+            line="175"
             column="90"
-            startOffset="7007"
-            endLine="159"
+            startOffset="8012"
+            endLine="175"
             endColumn="123"
-            endOffset="7040"/>
+            endOffset="8045"/>
     </incident>
 
     <incident
@@ -114,17 +114,17 @@
             priority="0">
             <range
                 file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-                startOffset="8686"
-                endOffset="8711"/>
+                startOffset="9985"
+                endOffset="10010"/>
         </fix-replace>
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="195"
+            line="216"
             column="66"
-            startOffset="8686"
-            endLine="195"
+            startOffset="9985"
+            endLine="216"
             endColumn="91"
-            endOffset="8711"/>
+            endOffset="10010"/>
     </incident>
 
     <incident
@@ -133,12 +133,12 @@
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="147"
+            line="163"
             column="29"
-            startOffset="6145"
-            endLine="148"
+            startOffset="7150"
+            endLine="164"
             endColumn="116"
-            endOffset="6346"/>
+            endOffset="7351"/>
     </incident>
 
     <incident
@@ -147,12 +147,12 @@
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="147"
+            line="163"
             column="29"
-            startOffset="6145"
-            endLine="149"
+            startOffset="7150"
+            endLine="165"
             endColumn="102"
-            endOffset="6450"/>
+            endOffset="7455"/>
     </incident>
 
     <incident
@@ -161,26 +161,12 @@
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="165"
+            line="199"
             column="29"
-            startOffset="7244"
-            endLine="166"
-            endColumn="96"
-            endOffset="7426"/>
-    </incident>
-
-    <incident
-        id="SetTextI18n"
-        severity="warning"
-        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
-        <location
-            file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="178"
-            column="29"
-            startOffset="7922"
-            endLine="179"
+            startOffset="9221"
+            endLine="200"
             endColumn="60"
-            endOffset="8081"/>
+            endOffset="9380"/>
     </incident>
 
     <incident
@@ -189,12 +175,12 @@
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-            line="265"
+            line="290"
             column="20"
-            startOffset="11763"
-            endLine="266"
+            startOffset="13382"
+            endLine="291"
             endColumn="83"
-            endOffset="11941"/>
+            endOffset="13560"/>
     </incident>
 
 </incidents>

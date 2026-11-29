@@ -19,8 +19,8 @@ android {
         applicationId = "com.haseen.guard"
         minSdk = 28
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
 
         ndk {
             // Phones plus 64-bit emulators; drops rarely used 32-bit x86 to keep the APK smaller.

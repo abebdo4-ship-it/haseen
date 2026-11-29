@@ -42,4 +42,16 @@ class ArabicTamperTest {
         val prompt = listOf(t("هل تريد إلغاء تثبيت هذا التطبيق؟"), t("حَصين"), t("موافق"))
         assertEquals(TamperRules.Reason.INSTALLER, TamperRules.reason(prompt, null, label, null, "com.google.android.packageinstaller"))
     }
+
+    @Test fun updatePromptsAreLetThroughSoSignedUpdatesWork() {
+        val installer = "com.google.android.packageinstaller"
+        val update = listOf(t("حَصين"), t("هل تريد تحديث هذا التطبيق؟ لن تُفقد بياناتك الحالية."), t("إلغاء"), t("تحديث"))
+        assertNull(TamperRules.reason(update, null, label, null, installer))
+        val english = listOf(t("حَصين"), t("Do you want to update this app? Your existing data will not be lost."), t("Cancel"), t("Update"))
+        assertNull(TamperRules.reason(english, null, label, null, installer))
+        val uninstall = listOf(t("حَصين"), t("Do you want to uninstall this app?"), t("Cancel"), t("OK"))
+        assertEquals(TamperRules.Reason.INSTALLER, TamperRules.reason(uninstall, null, label, null, installer))
+        val oppo = listOf(t("إلغاء تثبيت «حَصين»؟"), t("إلغاء التثبيت"))
+        assertEquals(TamperRules.Reason.INSTALLER, TamperRules.reason(oppo, null, label, null, "com.oplus.appdetail"))
+    }
 }

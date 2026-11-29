@@ -10,22 +10,22 @@
                     <map id="android.intent.action.DELETE (used to start an activity)">
                         <location id="0"
                             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-                            line="195"
+                            line="216"
                             column="37"
-                            startOffset="8657"
-                            endLine="195"
+                            startOffset="9956"
+                            endLine="216"
                             endColumn="92"
-                            endOffset="8712"/>
+                            endOffset="10011"/>
                     </map>
                     <map id="android.settings.MANAGE_UNKNOWN_APP_SOURCES (used to start an activity)">
                         <location id="0"
                             file="${:installer*debug*MAIN*sourceProvider*0*javaDir*0}/com/haseen/setup/SetupActivity.kt"
-                            line="159"
+                            line="175"
                             column="39"
-                            startOffset="6956"
-                            endLine="159"
+                            startOffset="7961"
+                            endLine="175"
                             endColumn="124"
-                            endOffset="7041"/>
+                            endOffset="8046"/>
                     </map>
             </map>
     </map>

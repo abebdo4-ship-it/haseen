@@ -3,8 +3,8 @@
 # min_api: 28
 # common_typos_disable
 # {"id":"com.android.tools.r8.mapping","version":"2.2"}
-# pg_map_id: 6be3d2a541afe7d8542db21226bec6c7a9161ddf744ea72c1eedc8fa1f77507d
-# pg_map_hash: SHA-256 6be3d2a541afe7d8542db21226bec6c7a9161ddf744ea72c1eedc8fa1f77507d
+# pg_map_id: 9a31afc232e1a894509a4f84237559e3efecd1508b5159136574fae18b2da9d1
+# pg_map_hash: SHA-256 9a31afc232e1a894509a4f84237559e3efecd1508b5159136574fae18b2da9d1
 android.support.v4.app.RemoteActionCompatParcelizer -> android.support.v4.app.RemoteActionCompatParcelizer:
 # {"id":"sourceFile","fileName":"RemoteActionCompatParcelizer.java"}
     1:4:void <init>():8:8 -> <init>
@@ -2492,7 +2492,7 @@ androidx.profileinstaller.ProfileInstallerInitializer$$ExternalSyntheticLambda0 
       # {"id":"com.android.tools.r8.synthesized"}
     2:2:void g.ProfileInstallerInitializer$$ExternalSyntheticLambda0.<init>(androidx.profileinstaller.ProfileInstallerInitializer,android.content.Context):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-    12:21:void com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8$lambda$7(com.haseen.setup.SetupActivity):120:120 -> run
+    12:21:void com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9$lambda$8(com.haseen.setup.SetupActivity):136:136 -> run
       # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
     22:29:void androidx.profileinstaller.ProfileInstaller.writeProfile(android.content.Context):479:479 -> run
     22:29:void androidx.profileinstaller.ProfileInstallerInitializer.lambda$writeInBackground$2(android.content.Context):145 -> run
@@ -3038,7 +3038,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     boolean installing -> h
     java.lang.String error -> i
     com.haseen.setup.SetupActivity$results$1 results -> j
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk/f;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk/g;"}
     java.lang.Long embeddedVersion -> k
     int $r8$clinit -> l
       # {"id":"com.android.tools.r8.synthesized"}
@@ -3046,224 +3046,232 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     1:3:void <init>():38 -> <init>
     4:7:void <init>():39:39 -> <init>
     8:15:void <init>():51:51 -> <init>
-    1:6:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):252:252 -> a
+    1:6:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):277:277 -> a
       # {"id":"com.android.tools.r8.residualsignature","signature":"(FILcom/haseen/setup/SetupActivity;Z)Landroid/widget/Button;"}
-    7:11:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):253:253 -> a
-    12:19:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):254:254 -> a
-    20:28:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):255:255 -> a
-    29:39:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):256:256 -> a
-    40:44:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):257:257 -> a
-    45:55:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):258:258 -> a
-    56:68:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):256:256 -> a
-    69:72:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):260:260 -> a
-    1:5:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):244:244 -> b
-    1:5:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):244 -> b
+    7:11:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):278:278 -> a
+    12:19:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):279:279 -> a
+    20:28:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):280:280 -> a
+    29:39:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):281:281 -> a
+    40:44:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):282:282 -> a
+    45:55:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):283:283 -> a
+    56:68:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):281:281 -> a
+    69:72:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):285:285 -> a
+    1:5:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):269:269 -> b
+    1:5:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):269 -> b
       # {"id":"com.android.tools.r8.residualsignature","signature":"(FILcom/haseen/setup/SetupActivity;Z)Landroid/widget/TextView;"}
-    6:8:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):245:245 -> b
-    9:13:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):246:246 -> b
-    14:19:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):247:247 -> b
-    20:25:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):248:248 -> b
-    26:31:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):249:249 -> b
-    32:35:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):250:250 -> b
-    1:11:java.lang.Long installedVersion():92:92 -> c
-    12:21:java.lang.Long installedVersion():93:93 -> c
-    22:27:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> c
-    22:27:java.lang.Long installedVersion():91 -> c
-    28:33:java.lang.String access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38:38 -> c
-    28:33:boolean kotlin.Result.isFailure-impl(java.lang.Object):38 -> c
-    28:33:java.lang.Long installedVersion():94 -> c
-    34:36:java.lang.Long installedVersion():94:94 -> c
-    1:12:com.haseen.setup.SetupActivity$State state():124:124 -> d
-    1:12:void render():138 -> d
-    13:16:com.haseen.setup.SetupActivity$State state():125:125 -> d
-    13:16:void render():138 -> d
-    17:27:com.haseen.setup.SetupActivity$State state():126:126 -> d
-    17:27:void render():138 -> d
-    28:48:com.haseen.setup.SetupActivity$State state():128:128 -> d
-    28:48:void render():138 -> d
-    49:54:boolean installedByUs():97:97 -> d
-    49:54:com.haseen.setup.SetupActivity$State state():130 -> d
-    49:54:void render():138 -> d
-    55:69:boolean installedByUs():99:99 -> d
-    55:69:com.haseen.setup.SetupActivity$State state():130 -> d
-    55:69:void render():138 -> d
-    70:77:boolean installedByUs():102:102 -> d
-    70:77:com.haseen.setup.SetupActivity$State state():130 -> d
-    70:77:void render():138 -> d
-    78:90:boolean installedByUs():104:104 -> d
-    78:90:com.haseen.setup.SetupActivity$State state():130 -> d
-    78:90:void render():138 -> d
-    91:96:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> d
-    91:96:boolean installedByUs():97 -> d
-    91:96:com.haseen.setup.SetupActivity$State state():130 -> d
-    91:96:void render():138 -> d
-    97:98:boolean installedByUs():105:105 -> d
-    97:98:com.haseen.setup.SetupActivity$State state():130 -> d
-    97:98:void render():138 -> d
-    99:103:java.lang.String access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38:38 -> d
-    99:103:boolean kotlin.Result.isFailure-impl(java.lang.Object):38 -> d
-    99:103:boolean installedByUs():105 -> d
-    99:103:com.haseen.setup.SetupActivity$State state():130 -> d
-    99:103:void render():138 -> d
-    104:117:boolean installedByUs():105:105 -> d
-    104:117:com.haseen.setup.SetupActivity$State state():130 -> d
-    104:117:void render():138 -> d
-    118:130:com.haseen.setup.SetupActivity$State state():133:133 -> d
-    118:130:void render():138 -> d
-    131:139:void render():139:139 -> d
-    140:154:void render():140:140 -> d
-    155:163:void render():141:141 -> d
-    164:187:void render():142:142 -> d
-    188:201:void render():143:143 -> d
-    202:217:void render():144:144 -> d
-    218:226:void render():177:177 -> d
-    227:235:void render():178:178 -> d
-    236:244:void render():180:180 -> d
-    245:257:void render():181:181 -> d
-    258:264:void render():184:184 -> d
-    265:273:void render():185:185 -> d
-    274:292:void render$lambda$18(com.haseen.setup.SetupActivity,android.view.View):186:186 -> d
-    274:292:void render():186 -> d
-    293:296:void render():185:185 -> d
-    297:300:void render():184:184 -> d
-    301:304:void render():181:181 -> d
-    305:308:void render():180:180 -> d
-    309:312:void render():178:178 -> d
-    313:316:void render():177:177 -> d
-    317:318:void render():144:144 -> d
-    319:321:void kotlin.NoWhenBranchMatchedException.<init>():9:9 -> d
-    319:321:void render():144 -> d
-    322:322:void render():144:144 -> d
-    323:331:void render():171:171 -> d
-    332:340:void render():172:172 -> d
-    341:349:void render():173:173 -> d
-    350:362:void render():174:174 -> d
-    363:366:void render():173:173 -> d
-    367:370:void render():172:172 -> d
-    371:374:void render():171:171 -> d
-    375:388:void render():164:164 -> d
-    389:397:void render():165:165 -> d
-    398:411:void render():167:167 -> d
-    412:429:void render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):168:168 -> d
-    412:429:void render():168 -> d
-    430:433:void render():167:167 -> d
-    434:437:void render():165:165 -> d
-    438:441:void render():164:164 -> d
-    442:450:void render():154:154 -> d
-    451:459:void render():155:155 -> d
-    460:468:void render():156:156 -> d
-    469:486:void render():157:157 -> d
-    487:490:void render():156:156 -> d
-    491:494:void render():155:155 -> d
-    495:498:void render():154:154 -> d
-    499:507:void render():146:146 -> d
-    508:516:void render():147:147 -> d
-    517:525:void render():150:150 -> d
-    526:538:void render$lambda$11(com.haseen.setup.SetupActivity,android.view.View):151:151 -> d
-    526:538:void render():151 -> d
-    539:554:void render():189:189 -> d
-    555:558:void render$lambda$11(com.haseen.setup.SetupActivity,android.view.View):151:151 -> d
-    555:558:void render():151 -> d
-    559:562:void render():150:150 -> d
-    563:566:void render():147:147 -> d
-    567:570:void render():146:146 -> d
-    571:574:void render():143:143 -> d
-    575:578:void render():142:142 -> d
-    579:582:void render():141:141 -> d
-    583:588:void render():140:140 -> d
-    1:32:void uninstall(java.lang.String):195:195 -> e
-    33:38:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> e
-    33:38:void uninstall(java.lang.String):195 -> e
-    39:51:java.lang.Throwable kotlin.Result.exceptionOrNull-impl(java.lang.Object):64:64 -> e
-    39:51:void uninstall(java.lang.String):196 -> e
-    52:66:java.lang.String getString0(java.lang.Throwable):235:235 -> e
-    52:66:void uninstall(java.lang.String):196 -> e
-    67:68:void fail(java.lang.String):230:230 -> e
-    67:68:void uninstall(java.lang.String):196 -> e
-    69:70:void fail(java.lang.String):231:231 -> e
-    69:70:void uninstall(java.lang.String):196 -> e
-    71:74:void fail(java.lang.String):232:232 -> e
-    71:74:void uninstall(java.lang.String):196 -> e
+    6:8:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):270:270 -> b
+    9:13:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):271:271 -> b
+    14:19:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):272:272 -> b
+    20:25:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):273:273 -> b
+    26:31:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):274:274 -> b
+    32:35:android.widget.TextView buildUi$text(com.haseen.setup.SetupActivity,float,int,boolean):275:275 -> b
+    1:8:boolean installedByUs():114:114 -> c
+    9:23:boolean installedByUs():115:115 -> c
+    24:31:boolean installedByUs():118:118 -> c
+    32:44:boolean installedByUs():120:120 -> c
+    45:50:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> c
+    45:50:boolean installedByUs():113 -> c
+    51:52:boolean installedByUs():121:121 -> c
+    53:57:java.lang.String access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38:38 -> c
+    53:57:boolean kotlin.Result.isFailure-impl(java.lang.Object):38 -> c
+    53:57:boolean installedByUs():121 -> c
+    58:64:boolean installedByUs():121:121 -> c
+    1:11:java.lang.Long installedVersion():92:92 -> d
+    12:21:java.lang.Long installedVersion():93:93 -> d
+    22:27:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> d
+    22:27:java.lang.Long installedVersion():91 -> d
+    28:33:java.lang.String access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38:38 -> d
+    28:33:boolean kotlin.Result.isFailure-impl(java.lang.Object):38 -> d
+    28:33:java.lang.Long installedVersion():94 -> d
+    34:36:java.lang.Long installedVersion():94:94 -> d
+    1:13:com.haseen.setup.SetupActivity$State state():140:140 -> e
+    1:13:void render():154 -> e
+    14:17:com.haseen.setup.SetupActivity$State state():141:141 -> e
+    14:17:void render():154 -> e
+    18:28:com.haseen.setup.SetupActivity$State state():142:142 -> e
+    18:28:void render():154 -> e
+    29:52:com.haseen.setup.SetupActivity$State state():144:144 -> e
+    29:52:void render():154 -> e
+    53:64:boolean installedFromFile():104:104 -> e
+    53:64:com.haseen.setup.SetupActivity$State state():146 -> e
+    53:64:void render():154 -> e
+    65:70:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> e
+    65:70:boolean installedFromFile():104 -> e
+    65:70:com.haseen.setup.SetupActivity$State state():146 -> e
+    65:70:void render():154 -> e
+    71:76:java.lang.String access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38:38 -> e
+    71:76:boolean kotlin.Result.isFailure-impl(java.lang.Object):38 -> e
+    71:76:boolean installedFromFile():104 -> e
+    71:76:com.haseen.setup.SetupActivity$State state():146 -> e
+    71:76:void render():154 -> e
+    77:83:boolean installedFromFile():104:104 -> e
+    77:83:com.haseen.setup.SetupActivity$State state():146 -> e
+    77:83:void render():154 -> e
+    84:95:boolean installedFromFile():105:105 -> e
+    84:95:com.haseen.setup.SetupActivity$State state():146 -> e
+    84:95:void render():154 -> e
+    96:121:boolean installedFromFile():108:108 -> e
+    96:121:com.haseen.setup.SetupActivity$State state():146 -> e
+    96:121:void render():154 -> e
+    122:134:com.haseen.setup.SetupActivity$State state():149:149 -> e
+    122:134:void render():154 -> e
+    135:143:void render():155:155 -> e
+    144:157:void render():156:156 -> e
+    158:166:void render():157:157 -> e
+    167:190:void render():158:158 -> e
+    191:204:void render():159:159 -> e
+    205:220:void render():160:160 -> e
+    221:229:void render():198:198 -> e
+    230:238:void render():199:199 -> e
+    239:247:void render():201:201 -> e
+    248:260:void render():202:202 -> e
+    261:267:void render():205:205 -> e
+    268:276:void render():206:206 -> e
+    277:295:void render$lambda$19(com.haseen.setup.SetupActivity,android.view.View):207:207 -> e
+    277:295:void render():207 -> e
+    296:299:void render():206:206 -> e
+    300:303:void render():205:205 -> e
+    304:307:void render():202:202 -> e
+    308:311:void render():201:201 -> e
+    312:315:void render():199:199 -> e
+    316:319:void render():198:198 -> e
+    320:321:void render():160:160 -> e
+    322:324:void kotlin.NoWhenBranchMatchedException.<init>():9:9 -> e
+    322:324:void render():160 -> e
+    325:325:void render():160:160 -> e
+    326:334:void render():192:192 -> e
+    335:343:void render():193:193 -> e
+    344:352:void render():194:194 -> e
+    353:365:void render():195:195 -> e
+    366:369:void render():194:194 -> e
+    370:373:void render():193:193 -> e
+    374:377:void render():192:192 -> e
+    378:391:void render():180:180 -> e
+    392:397:void render():181:181 -> e
+    398:400:void render():182:182 -> e
+    401:402:void render():185:185 -> e
+    403:405:void render():181:181 -> e
+    406:419:void render():188:188 -> e
+    420:437:void render$lambda$15(com.haseen.setup.SetupActivity,android.view.View):189:189 -> e
+    420:437:void render():189 -> e
+    438:441:void render():188:188 -> e
+    442:445:void render():181:181 -> e
+    446:449:void render():180:180 -> e
+    450:458:void render():170:170 -> e
+    459:467:void render():171:171 -> e
+    468:476:void render():172:172 -> e
+    477:494:void render():173:173 -> e
+    495:498:void render():172:172 -> e
+    499:502:void render():171:171 -> e
+    503:506:void render():170:170 -> e
+    507:515:void render():162:162 -> e
+    516:524:void render():163:163 -> e
+    525:533:void render():166:166 -> e
+    534:546:void render$lambda$12(com.haseen.setup.SetupActivity,android.view.View):167:167 -> e
+    534:546:void render():167 -> e
+    547:561:void render():210:210 -> e
+    562:565:void render$lambda$12(com.haseen.setup.SetupActivity,android.view.View):167:167 -> e
+    562:565:void render():167 -> e
+    566:569:void render():166:166 -> e
+    570:573:void render():163:163 -> e
+    574:577:void render():162:162 -> e
+    578:581:void render():159:159 -> e
+    582:585:void render():158:158 -> e
+    586:589:void render():157:157 -> e
+    590:595:void render():156:156 -> e
+    1:32:void uninstall(java.lang.String):216:216 -> f
+    33:38:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> f
+    33:38:void uninstall(java.lang.String):216 -> f
+    39:51:java.lang.Throwable kotlin.Result.exceptionOrNull-impl(java.lang.Object):64:64 -> f
+    39:51:void uninstall(java.lang.String):217 -> f
+    52:66:java.lang.String getString0(java.lang.Throwable):260:260 -> f
+    52:66:void uninstall(java.lang.String):217 -> f
+    67:68:void fail(java.lang.String):255:255 -> f
+    67:68:void uninstall(java.lang.String):217 -> f
+    69:70:void fail(java.lang.String):256:256 -> f
+    69:70:void uninstall(java.lang.String):217 -> f
+    71:74:void fail(java.lang.String):257:257 -> f
+    71:74:void uninstall(java.lang.String):217 -> f
     1:3:void onCreate(android.os.Bundle):71:71 -> onCreate
-    4:16:android.view.View buildUi():240:240 -> onCreate
+    4:16:android.view.View buildUi():265:265 -> onCreate
     4:16:void onCreate(android.os.Bundle):72 -> onCreate
-    17:23:android.view.View buildUi():242:242 -> onCreate
+    17:23:android.view.View buildUi():267:267 -> onCreate
     17:23:void onCreate(android.os.Bundle):72 -> onCreate
-    24:42:android.view.View buildUi():263:263 -> onCreate
+    24:42:android.view.View buildUi():288:288 -> onCreate
     24:42:void onCreate(android.os.Bundle):72 -> onCreate
-    43:49:android.view.View buildUi():264:264 -> onCreate
+    43:49:android.view.View buildUi():289:289 -> onCreate
     43:49:void onCreate(android.os.Bundle):72 -> onCreate
-    50:53:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):244:244 -> onCreate
-    50:53:android.view.View buildUi():264 -> onCreate
+    50:53:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):269:269 -> onCreate
+    50:53:android.view.View buildUi():289 -> onCreate
     50:53:void onCreate(android.os.Bundle):72 -> onCreate
-    54:60:android.view.View buildUi():265:265 -> onCreate
+    54:60:android.view.View buildUi():290:290 -> onCreate
     54:60:void onCreate(android.os.Bundle):72 -> onCreate
-    61:68:android.view.View buildUi():268:268 -> onCreate
+    61:68:android.view.View buildUi():293:293 -> onCreate
     61:68:void onCreate(android.os.Bundle):72 -> onCreate
-    69:72:android.view.View buildUi():269:269 -> onCreate
+    69:72:android.view.View buildUi():294:294 -> onCreate
     69:72:void onCreate(android.os.Bundle):72 -> onCreate
-    73:76:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):244:244 -> onCreate
-    73:76:android.view.View buildUi():269 -> onCreate
+    73:76:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):269:269 -> onCreate
+    73:76:android.view.View buildUi():294 -> onCreate
     73:76:void onCreate(android.os.Bundle):72 -> onCreate
-    77:81:android.view.View buildUi():269:269 -> onCreate
+    77:81:android.view.View buildUi():294:294 -> onCreate
     77:81:void onCreate(android.os.Bundle):72 -> onCreate
-    82:87:android.view.View buildUi():270:270 -> onCreate
+    82:87:android.view.View buildUi():295:295 -> onCreate
     82:87:void onCreate(android.os.Bundle):72 -> onCreate
-    88:91:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):244:244 -> onCreate
-    88:91:android.view.View buildUi():270 -> onCreate
+    88:91:android.widget.TextView buildUi$text$default(com.haseen.setup.SetupActivity,float,int,boolean,int,java.lang.Object):269:269 -> onCreate
+    88:91:android.view.View buildUi():295 -> onCreate
     88:91:void onCreate(android.os.Bundle):72 -> onCreate
-    92:93:android.view.View buildUi():270:270 -> onCreate
+    92:93:android.view.View buildUi():295:295 -> onCreate
     92:93:void onCreate(android.os.Bundle):72 -> onCreate
-    94:103:android.view.View buildUi():271:271 -> onCreate
+    94:103:android.view.View buildUi():296:296 -> onCreate
     94:103:void onCreate(android.os.Bundle):72 -> onCreate
-    104:109:android.view.View buildUi():272:272 -> onCreate
+    104:109:android.view.View buildUi():297:297 -> onCreate
     104:109:void onCreate(android.os.Bundle):72 -> onCreate
-    110:115:android.view.View buildUi():273:273 -> onCreate
+    110:115:android.view.View buildUi():298:298 -> onCreate
     110:115:void onCreate(android.os.Bundle):72 -> onCreate
-    116:120:android.view.View buildUi():275:275 -> onCreate
+    116:120:android.view.View buildUi():300:300 -> onCreate
     116:120:void onCreate(android.os.Bundle):72 -> onCreate
-    121:128:android.view.View buildUi():276:276 -> onCreate
+    121:128:android.view.View buildUi():301:301 -> onCreate
     121:128:void onCreate(android.os.Bundle):72 -> onCreate
-    129:131:android.view.View buildUi():277:277 -> onCreate
+    129:131:android.view.View buildUi():302:302 -> onCreate
     129:131:void onCreate(android.os.Bundle):72 -> onCreate
-    132:158:android.view.View buildUi():278:278 -> onCreate
+    132:158:android.view.View buildUi():303:303 -> onCreate
     132:158:void onCreate(android.os.Bundle):72 -> onCreate
-    159:166:android.view.View buildUi():279:279 -> onCreate
+    159:166:android.view.View buildUi():304:304 -> onCreate
     159:166:void onCreate(android.os.Bundle):72 -> onCreate
-    167:187:android.view.View buildUi():280:280 -> onCreate
+    167:187:android.view.View buildUi():305:305 -> onCreate
     167:187:void onCreate(android.os.Bundle):72 -> onCreate
-    188:201:android.view.View buildUi():281:281 -> onCreate
+    188:201:android.view.View buildUi():306:306 -> onCreate
     188:201:void onCreate(android.os.Bundle):72 -> onCreate
-    202:222:android.view.View buildUi():282:282 -> onCreate
+    202:222:android.view.View buildUi():307:307 -> onCreate
     202:222:void onCreate(android.os.Bundle):72 -> onCreate
-    223:241:android.view.View buildUi():283:283 -> onCreate
+    223:241:android.view.View buildUi():308:308 -> onCreate
     223:241:void onCreate(android.os.Bundle):72 -> onCreate
-    242:255:android.view.View buildUi():284:284 -> onCreate
+    242:255:android.view.View buildUi():309:309 -> onCreate
     242:255:void onCreate(android.os.Bundle):72 -> onCreate
-    256:260:android.view.View buildUi():286:286 -> onCreate
+    256:260:android.view.View buildUi():311:311 -> onCreate
     256:260:void onCreate(android.os.Bundle):72 -> onCreate
-    261:263:android.view.View buildUi():287:287 -> onCreate
+    261:263:android.view.View buildUi():312:312 -> onCreate
     261:263:void onCreate(android.os.Bundle):72 -> onCreate
-    264:281:android.view.View buildUi():288:288 -> onCreate
+    264:281:android.view.View buildUi():313:313 -> onCreate
     264:281:void onCreate(android.os.Bundle):72 -> onCreate
-    282:284:android.view.View buildUi():289:289 -> onCreate
+    282:284:android.view.View buildUi():314:314 -> onCreate
     282:284:void onCreate(android.os.Bundle):72 -> onCreate
-    285:287:android.view.View buildUi():290:290 -> onCreate
+    285:287:android.view.View buildUi():315:315 -> onCreate
     285:287:void onCreate(android.os.Bundle):72 -> onCreate
-    288:297:android.view.View buildUi():291:291 -> onCreate
+    288:297:android.view.View buildUi():316:316 -> onCreate
     288:297:void onCreate(android.os.Bundle):72 -> onCreate
-    298:307:android.view.View buildUi():292:292 -> onCreate
+    298:307:android.view.View buildUi():317:317 -> onCreate
     298:307:void onCreate(android.os.Bundle):72 -> onCreate
-    308:312:android.view.View buildUi():294:294 -> onCreate
+    308:312:android.view.View buildUi():319:319 -> onCreate
     308:312:void onCreate(android.os.Bundle):72 -> onCreate
-    313:315:android.view.View buildUi():295:295 -> onCreate
+    313:315:android.view.View buildUi():320:320 -> onCreate
     313:315:void onCreate(android.os.Bundle):72 -> onCreate
-    316:318:android.view.View buildUi():296:296 -> onCreate
+    316:318:android.view.View buildUi():321:321 -> onCreate
     316:318:void onCreate(android.os.Bundle):72 -> onCreate
-    319:321:android.view.View buildUi():297:297 -> onCreate
+    319:321:android.view.View buildUi():322:322 -> onCreate
     319:321:void onCreate(android.os.Bundle):72 -> onCreate
     322:324:void onCreate(android.os.Bundle):72:72 -> onCreate
-    325:335:java.lang.Thread readEmbeddedVersion():111:111 -> onCreate
+    325:335:java.lang.Thread readEmbeddedVersion():127:127 -> onCreate
     325:335:void onCreate(android.os.Bundle):73 -> onCreate
     336:342:void onCreate(android.os.Bundle):74:74 -> onCreate
     343:356:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):830:830 -> onCreate
@@ -3283,30 +3291,28 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     366:381:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     366:381:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     366:381:void onCreate(android.os.Bundle):74 -> onCreate
-    382:385:void render():142:142 -> onCreate
+    382:385:com.haseen.setup.SetupActivity$State state():142:142 -> onCreate
     382:385:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     382:385:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     382:385:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     382:385:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     382:385:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     382:385:void onCreate(android.os.Bundle):74 -> onCreate
-    386:393:void render():143:143 -> onCreate
+    386:393:com.haseen.setup.SetupActivity$State state():143:143 -> onCreate
     386:393:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):143 -> onCreate
     386:393:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     386:393:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     386:393:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     386:393:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     386:393:void onCreate(android.os.Bundle):74 -> onCreate
-    394:400:boolean installedByUs():97:97 -> onCreate
-    394:400:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):97 -> onCreate
+    394:400:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):97:97 -> onCreate
     394:400:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     394:400:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     394:400:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     394:400:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     394:400:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     394:400:void onCreate(android.os.Bundle):74 -> onCreate
-    401:410:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):253:253 -> onCreate
-    401:410:java.lang.String androidx.core.app.AppOpsManagerCompat$Api23Impl.permissionToOp(java.lang.String):253 -> onCreate
+    401:410:java.lang.String androidx.core.app.AppOpsManagerCompat$Api23Impl.permissionToOp(java.lang.String):253:253 -> onCreate
     401:410:java.lang.String androidx.core.app.AppOpsManagerCompat.permissionToOp(java.lang.String):78 -> onCreate
     401:410:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):101 -> onCreate
     401:410:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3315,29 +3321,30 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     401:410:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     401:410:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     401:410:void onCreate(android.os.Bundle):74 -> onCreate
-    411:420:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):107:107 -> onCreate
+    411:420:boolean installedFromFile():107:107 -> onCreate
+    411:420:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):107 -> onCreate
     411:420:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     411:420:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     411:420:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     411:420:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     411:420:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     411:420:void onCreate(android.os.Bundle):74 -> onCreate
-    421:424:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):108:108 -> onCreate
+    421:424:boolean installedFromFile():108:108 -> onCreate
+    421:424:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):108 -> onCreate
     421:424:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     421:424:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     421:424:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     421:424:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     421:424:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     421:424:void onCreate(android.os.Bundle):74 -> onCreate
-    425:429:java.lang.Thread readEmbeddedVersion():111:111 -> onCreate
-    425:429:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):111 -> onCreate
+    425:429:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):111:111 -> onCreate
     425:429:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     425:429:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     425:429:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
     425:429:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     425:429:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     425:429:void onCreate(android.os.Bundle):74 -> onCreate
-    430:433:kotlin.Unit readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114:114 -> onCreate
+    430:433:boolean installedByUs():114:114 -> onCreate
     430:433:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):114 -> onCreate
     430:433:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     430:433:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
@@ -3345,7 +3352,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     430:433:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     430:433:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     430:433:void onCreate(android.os.Bundle):74 -> onCreate
-    434:437:kotlin.Unit readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):115:115 -> onCreate
+    434:437:boolean installedByUs():115:115 -> onCreate
     434:437:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):115 -> onCreate
     434:437:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     434:437:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
@@ -3353,8 +3360,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     434:437:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     434:437:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     434:437:void onCreate(android.os.Bundle):74 -> onCreate
-    438:441:kotlin.Unit readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):116:116 -> onCreate
-    438:441:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):116 -> onCreate
+    438:441:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):116:116 -> onCreate
     438:441:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     438:441:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
     438:441:android.content.Intent androidx.core.content.ContextCompat$Api26Impl.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):1120 -> onCreate
@@ -3369,7 +3375,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     442:451:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     442:451:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     442:451:void onCreate(android.os.Bundle):74 -> onCreate
-    452:457:kotlin.Unit install$lambda$28(com.haseen.setup.SetupActivity):223:223 -> onCreate
+    452:457:void install():223:223 -> onCreate
     452:457:android.app.AppOpsManager androidx.core.app.AppOpsManagerCompat$Api29Impl.getSystemService(android.content.Context):223 -> onCreate
     452:457:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):193 -> onCreate
     452:457:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
@@ -3379,7 +3385,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     452:457:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     452:457:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     452:457:void onCreate(android.os.Bundle):74 -> onCreate
-    458:465:void uninstall(java.lang.String):195:195 -> onCreate
+    458:465:void render():195:195 -> onCreate
     458:465:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):195 -> onCreate
     458:465:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
     458:465:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3388,8 +3394,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     458:465:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     458:465:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     458:465:void onCreate(android.os.Bundle):74 -> onCreate
-    466:472:java.lang.String getString0(java.lang.Throwable):235:235 -> onCreate
-    466:472:int androidx.core.app.AppOpsManagerCompat$Api29Impl.checkOpNoThrow(android.app.AppOpsManager,java.lang.String,int,java.lang.String):235 -> onCreate
+    466:472:int androidx.core.app.AppOpsManagerCompat$Api29Impl.checkOpNoThrow(android.app.AppOpsManager,java.lang.String,int,java.lang.String):235:235 -> onCreate
     466:472:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):196 -> onCreate
     466:472:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
     466:472:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3398,7 +3403,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     466:472:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     466:472:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     466:472:void onCreate(android.os.Bundle):74 -> onCreate
-    473:479:void install():203:203 -> onCreate
+    473:479:void render$lambda$18(com.haseen.setup.SetupActivity,android.view.View):203:203 -> onCreate
     473:479:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):203 -> onCreate
     473:479:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
     473:479:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3407,8 +3412,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     473:479:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     473:479:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     473:479:void onCreate(android.os.Bundle):74 -> onCreate
-    480:485:java.lang.String getString0(java.lang.Throwable):235:235 -> onCreate
-    480:485:int androidx.core.app.AppOpsManagerCompat$Api29Impl.checkOpNoThrow(android.app.AppOpsManager,java.lang.String,int,java.lang.String):235 -> onCreate
+    480:485:int androidx.core.app.AppOpsManagerCompat$Api29Impl.checkOpNoThrow(android.app.AppOpsManager,java.lang.String,int,java.lang.String):235:235 -> onCreate
     480:485:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):204 -> onCreate
     480:485:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
     480:485:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3417,7 +3421,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     480:485:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     480:485:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     480:485:void onCreate(android.os.Bundle):74 -> onCreate
-    486:489:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):257:257 -> onCreate
+    486:489:void fail(java.lang.String):257:257 -> onCreate
     486:489:java.lang.Object androidx.core.app.AppOpsManagerCompat$Api23Impl.getSystemService(android.content.Context,java.lang.Class):257 -> onCreate
     486:489:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170 -> onCreate
     486:489:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):207 -> onCreate
@@ -3428,7 +3432,8 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     486:489:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     486:489:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     486:489:void onCreate(android.os.Bundle):74 -> onCreate
-    490:491:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170:170 -> onCreate
+    490:491:void render():170:170 -> onCreate
+    490:491:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170 -> onCreate
     490:491:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):207 -> onCreate
     490:491:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
     490:491:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3437,7 +3442,8 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     490:491:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     490:491:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     490:491:void onCreate(android.os.Bundle):74 -> onCreate
-    492:496:int androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOpNoThrow(android.app.AppOpsManager,java.lang.String,java.lang.String):266:266 -> onCreate
+    492:496:int buildUi$px(float,int):266:266 -> onCreate
+    492:496:int androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOpNoThrow(android.app.AppOpsManager,java.lang.String,java.lang.String):266 -> onCreate
     492:496:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):171 -> onCreate
     492:496:int androidx.core.app.AppOpsManagerCompat.checkOrNoteProxyOp(android.content.Context,int,java.lang.String,java.lang.String):207 -> onCreate
     492:496:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):121 -> onCreate
@@ -3447,7 +3453,7 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     492:496:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     492:496:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     492:496:void onCreate(android.os.Bundle):74 -> onCreate
-    497:500:android.widget.Button buildUi$button(com.haseen.setup.SetupActivity,int,float,boolean):257:257 -> onCreate
+    497:500:void fail(java.lang.String):257:257 -> onCreate
     497:500:java.lang.Object androidx.core.app.AppOpsManagerCompat$Api23Impl.getSystemService(android.content.Context,java.lang.Class):257 -> onCreate
     497:500:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170 -> onCreate
     497:500:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):123 -> onCreate
@@ -3457,7 +3463,8 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     497:500:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     497:500:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     497:500:void onCreate(android.os.Bundle):74 -> onCreate
-    501:502:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170:170 -> onCreate
+    501:502:void render():170:170 -> onCreate
+    501:502:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):170 -> onCreate
     501:502:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):123 -> onCreate
     501:502:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
     501:502:java.lang.String androidx.core.content.ContextCompat.obtainAndCheckReceiverPermission(android.content.Context):981 -> onCreate
@@ -3465,7 +3472,8 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     501:502:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     501:502:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     501:502:void onCreate(android.os.Bundle):74 -> onCreate
-    503:512:int androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOpNoThrow(android.app.AppOpsManager,java.lang.String,java.lang.String):266:266 -> onCreate
+    503:512:int buildUi$px(float,int):266:266 -> onCreate
+    503:512:int androidx.core.app.AppOpsManagerCompat$Api23Impl.noteProxyOpNoThrow(android.app.AppOpsManager,java.lang.String,java.lang.String):266 -> onCreate
     503:512:int androidx.core.app.AppOpsManagerCompat.noteProxyOpNoThrow(android.content.Context,java.lang.String,java.lang.String):171 -> onCreate
     503:512:int androidx.core.content.PermissionChecker.checkPermission(android.content.Context,java.lang.String,int,int,java.lang.String):123 -> onCreate
     503:512:int androidx.core.content.PermissionChecker.checkSelfPermission(android.content.Context,java.lang.String):142 -> onCreate
@@ -3483,17 +3491,17 @@ com.haseen.setup.SetupActivity -> com.haseen.setup.SetupActivity:
     517:541:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,java.lang.String,android.os.Handler,int):835 -> onCreate
     517:541:android.content.Intent androidx.core.content.ContextCompat.registerReceiver(android.content.Context,android.content.BroadcastReceiver,android.content.IntentFilter,int):781 -> onCreate
     517:541:void onCreate(android.os.Bundle):74 -> onCreate
-    542:547:android.view.View buildUi():284:284 -> onCreate
+    542:547:android.view.View buildUi():309:309 -> onCreate
     542:547:void onCreate(android.os.Bundle):72 -> onCreate
-    548:553:android.view.View buildUi():283:283 -> onCreate
+    548:553:android.view.View buildUi():308:308 -> onCreate
     548:553:void onCreate(android.os.Bundle):72 -> onCreate
-    554:559:android.view.View buildUi():282:282 -> onCreate
+    554:559:android.view.View buildUi():307:307 -> onCreate
     554:559:void onCreate(android.os.Bundle):72 -> onCreate
-    560:565:android.view.View buildUi():281:281 -> onCreate
+    560:565:android.view.View buildUi():306:306 -> onCreate
     560:565:void onCreate(android.os.Bundle):72 -> onCreate
-    566:571:android.view.View buildUi():280:280 -> onCreate
+    566:571:android.view.View buildUi():305:305 -> onCreate
     566:571:void onCreate(android.os.Bundle):72 -> onCreate
-    572:577:android.view.View buildUi():279:279 -> onCreate
+    572:577:android.view.View buildUi():304:304 -> onCreate
     572:577:void onCreate(android.os.Bundle):72 -> onCreate
     1:5:void onDestroy():83:83 -> onDestroy
     6:9:void onDestroy():84:84 -> onDestroy
@@ -3504,88 +3512,98 @@ com.haseen.setup.SetupActivity$$ExternalSyntheticApiModelOutline0 -> k.a:
 # {"id":"com.android.tools.r8.synthesized"}
     1:5:android.content.pm.InstallSourceInfo k.SetupActivity$$ExternalSyntheticApiModelOutline0.m(android.content.pm.PackageManager,java.lang.String):0:0 -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    1:5:java.lang.String k.SetupActivity$$ExternalSyntheticApiModelOutline0.m(android.content.pm.InstallSourceInfo):0:0 -> b
+    1:3:android.content.pm.InstallSourceInfo k.SetupActivity$$ExternalSyntheticApiModelOutline0.m(java.lang.Object):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:java.lang.String k.SetupActivity$$ExternalSyntheticApiModelOutline0.m(android.content.pm.InstallSourceInfo):0:0 -> c
       # {"id":"com.android.tools.r8.synthesized"}
 com.haseen.setup.SetupActivity$$ExternalSyntheticApiModelOutline2 -> k.b:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    1:5:void k.SetupActivity$$ExternalSyntheticApiModelOutline2.m(android.content.pm.PackageInstaller$SessionParams):0:0 -> a
+    1:5:int k.SetupActivity$$ExternalSyntheticApiModelOutline2.m(android.content.pm.InstallSourceInfo):0:0 -> a
       # {"id":"com.android.tools.r8.synthesized"}
-com.haseen.setup.SetupActivity$$ExternalSyntheticLambda11 -> k.c:
+    1:5:void k.SetupActivity$$ExternalSyntheticApiModelOutline2.m(android.content.pm.PackageInstaller$SessionParams):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+com.haseen.setup.SetupActivity$$ExternalSyntheticApiModelOutline5 -> k.c:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$3$4a7f2fd22be267ca7a86dc7f812127b8cff6ed43702b28c17c1f09fdda29206e$1.f$0 -> a
+    1:5:void k.SetupActivity$$ExternalSyntheticApiModelOutline5.m(android.content.pm.PackageInstaller$SessionParams):0:0 -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    java.lang.Throwable com.haseen.setup.SetupActivity$$InternalSyntheticLambda$3$4a7f2fd22be267ca7a86dc7f812127b8cff6ed43702b28c17c1f09fdda29206e$1.f$1 -> b
-      # {"id":"com.android.tools.r8.synthesized"}
-    1:8:void k.SetupActivity$$ExternalSyntheticLambda11.<init>(com.haseen.setup.SetupActivity,java.lang.Throwable):0:0 -> <init>
-      # {"id":"com.android.tools.r8.synthesized"}
-    3:19:java.lang.String com.haseen.setup.SetupActivity.getString0(java.lang.Throwable):235:235 -> run
-    3:19:void com.haseen.setup.SetupActivity.install$lambda$28$lambda$27$lambda$26(com.haseen.setup.SetupActivity,java.lang.Throwable):225 -> run
-      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
-    20:23:void com.haseen.setup.SetupActivity.fail(java.lang.String):230:230 -> run
-    20:23:void com.haseen.setup.SetupActivity.install$lambda$28$lambda$27$lambda$26(com.haseen.setup.SetupActivity,java.lang.Throwable):225 -> run
-    24:25:void com.haseen.setup.SetupActivity.fail(java.lang.String):231:231 -> run
-    24:25:void com.haseen.setup.SetupActivity.install$lambda$28$lambda$27$lambda$26(com.haseen.setup.SetupActivity,java.lang.Throwable):225 -> run
-    26:29:void com.haseen.setup.SetupActivity.fail(java.lang.String):232:232 -> run
-    26:29:void com.haseen.setup.SetupActivity.install$lambda$28$lambda$27$lambda$26(com.haseen.setup.SetupActivity,java.lang.Throwable):225 -> run
-com.haseen.setup.SetupActivity$$ExternalSyntheticLambda3 -> k.d:
+com.haseen.setup.SetupActivity$$ExternalSyntheticLambda10 -> k.d:
 # {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
 # {"id":"com.android.tools.r8.synthesized"}
-    int k.SetupActivity$$ExternalSyntheticLambda3.$r8$classId -> a
+    int k.SetupActivity$$ExternalSyntheticLambda10.$r8$classId -> a
       # {"id":"com.android.tools.r8.synthesized"}
-    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$1$186ceebd708add281f6c854a790c20a048ae98407f2df30ae2b7faed9ab74ebe$0.f$0 -> b
+    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$1$eff13f0401de2e399f35e5dcf145904015058259d0c194e3856bcdca006de394$3.f$0 -> b
       # {"id":"com.android.tools.r8.synthesized"}
-    1:8:void k.SetupActivity$$ExternalSyntheticLambda3.<init>(com.haseen.setup.SetupActivity,int):0:0 -> <init>
+    1:8:void k.SetupActivity$$ExternalSyntheticLambda10.<init>(com.haseen.setup.SetupActivity,int):0:0 -> <init>
       # {"id":"com.android.tools.r8.synthesized"}
-com.haseen.setup.SetupActivity$$ExternalSyntheticLambda4 -> k.e:
-# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
-# {"id":"com.android.tools.r8.synthesized"}
-    int k.SetupActivity$$ExternalSyntheticLambda4.$r8$classId -> a
-      # {"id":"com.android.tools.r8.synthesized"}
-    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$1$eff13f0401de2e399f35e5dcf145904015058259d0c194e3856bcdca006de394$0.f$0 -> b
-      # {"id":"com.android.tools.r8.synthesized"}
-    1:8:void k.SetupActivity$$ExternalSyntheticLambda4.<init>(com.haseen.setup.SetupActivity,int):0:0 -> <init>
-      # {"id":"com.android.tools.r8.synthesized"}
-    10:22:void com.haseen.setup.SetupActivity.render$lambda$18(com.haseen.setup.SetupActivity,android.view.View):186:186 -> onClick
-    10:22:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-      # {"id":"com.android.tools.r8.synthesized"}
-    23:24:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0:0 -> onClick
-    25:41:void com.haseen.setup.SetupActivity.render$lambda$17(com.haseen.setup.SetupActivity,android.view.View):182:182 -> onClick
-    25:41:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    42:44:void com.haseen.setup.SetupActivity.install():200:200 -> onClick
-    42:44:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):168 -> onClick
+    9:11:void com.haseen.setup.SetupActivity.install():221:221 -> onClick
+    9:11:void com.haseen.setup.SetupActivity.render$lambda$15(com.haseen.setup.SetupActivity,android.view.View):189 -> onClick
       # {"id":"com.android.tools.r8.rewriteFrame","conditions":["throws(Ljava/lang/NullPointerException;)"],"actions":["removeInnerFrames(1)"]}
-    42:44:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    45:46:void com.haseen.setup.SetupActivity.install():201:201 -> onClick
-    45:46:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):168 -> onClick
-    45:46:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    47:49:void com.haseen.setup.SetupActivity.install():202:202 -> onClick
-    47:49:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):168 -> onClick
-    47:49:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    50:60:void com.haseen.setup.SetupActivity.install():203:203 -> onClick
-    50:60:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):168 -> onClick
-    50:60:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    61:62:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0:0 -> onClick
-    63:64:void com.haseen.setup.SetupActivity.render$lambda$13(com.haseen.setup.SetupActivity,android.view.View):158:158 -> onClick
-    63:64:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    65:95:void com.haseen.setup.SetupActivity.render$lambda$13(com.haseen.setup.SetupActivity,android.view.View):159:159 -> onClick
-    65:95:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-    96:102:void com.haseen.setup.SetupActivity.render$lambda$11(com.haseen.setup.SetupActivity,android.view.View):151:151 -> onClick
-    96:102:void k.SetupActivity$$ExternalSyntheticLambda4.onClick(android.view.View):0 -> onClick
-com.haseen.setup.SetupActivity$results$1 -> k.f:
+    9:11:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+      # {"id":"com.android.tools.r8.synthesized"}
+    12:13:void com.haseen.setup.SetupActivity.install():222:222 -> onClick
+    12:13:void com.haseen.setup.SetupActivity.render$lambda$15(com.haseen.setup.SetupActivity,android.view.View):189 -> onClick
+    12:13:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    14:16:void com.haseen.setup.SetupActivity.install():223:223 -> onClick
+    14:16:void com.haseen.setup.SetupActivity.render$lambda$15(com.haseen.setup.SetupActivity,android.view.View):189 -> onClick
+    14:16:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    17:28:void com.haseen.setup.SetupActivity.install():224:224 -> onClick
+    17:28:void com.haseen.setup.SetupActivity.render$lambda$15(com.haseen.setup.SetupActivity,android.view.View):189 -> onClick
+    17:28:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    29:30:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0:0 -> onClick
+    31:32:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):174:174 -> onClick
+    31:32:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    33:63:void com.haseen.setup.SetupActivity.render$lambda$14(com.haseen.setup.SetupActivity,android.view.View):175:175 -> onClick
+    33:63:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    64:69:void com.haseen.setup.SetupActivity.render$lambda$12(com.haseen.setup.SetupActivity,android.view.View):167:167 -> onClick
+    64:69:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    70:71:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0:0 -> onClick
+    72:84:void com.haseen.setup.SetupActivity.render$lambda$19(com.haseen.setup.SetupActivity,android.view.View):207:207 -> onClick
+    72:84:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+    85:86:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0:0 -> onClick
+    87:102:void com.haseen.setup.SetupActivity.render$lambda$18(com.haseen.setup.SetupActivity,android.view.View):203:203 -> onClick
+    87:102:void k.SetupActivity$$ExternalSyntheticLambda10.onClick(android.view.View):0 -> onClick
+com.haseen.setup.SetupActivity$$ExternalSyntheticLambda12 -> k.e:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int k.SetupActivity$$ExternalSyntheticLambda12.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$2$afa15cd7a578b6b8f4be2c509799be04747940f90b5f22465883749d0a6108cc$0.f$0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void k.SetupActivity$$ExternalSyntheticLambda12.<init>(com.haseen.setup.SetupActivity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+com.haseen.setup.SetupActivity$$ExternalSyntheticLambda14 -> k.f:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    com.haseen.setup.SetupActivity com.haseen.setup.SetupActivity$$InternalSyntheticLambda$3$09a1e9f1c9b693ed01222b8a8d398f7261534273fe3e01685cd00e24fbf427fc$2.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.Throwable com.haseen.setup.SetupActivity$$InternalSyntheticLambda$3$09a1e9f1c9b693ed01222b8a8d398f7261534273fe3e01685cd00e24fbf427fc$2.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void k.SetupActivity$$ExternalSyntheticLambda14.<init>(com.haseen.setup.SetupActivity,java.lang.Throwable):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:19:java.lang.String com.haseen.setup.SetupActivity.getString0(java.lang.Throwable):260:260 -> run
+    3:19:void com.haseen.setup.SetupActivity.install$lambda$29$lambda$28$lambda$27(com.haseen.setup.SetupActivity,java.lang.Throwable):250 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    20:23:void com.haseen.setup.SetupActivity.fail(java.lang.String):255:255 -> run
+    20:23:void com.haseen.setup.SetupActivity.install$lambda$29$lambda$28$lambda$27(com.haseen.setup.SetupActivity,java.lang.Throwable):250 -> run
+    24:25:void com.haseen.setup.SetupActivity.fail(java.lang.String):256:256 -> run
+    24:25:void com.haseen.setup.SetupActivity.install$lambda$29$lambda$28$lambda$27(com.haseen.setup.SetupActivity,java.lang.Throwable):250 -> run
+    26:29:void com.haseen.setup.SetupActivity.fail(java.lang.String):257:257 -> run
+    26:29:void com.haseen.setup.SetupActivity.install$lambda$29$lambda$28$lambda$27(com.haseen.setup.SetupActivity,java.lang.Throwable):250 -> run
+com.haseen.setup.SetupActivity$results$1 -> k.g:
 # {"id":"sourceFile","fileName":"SetupActivity.kt"}
     com.haseen.setup.SetupActivity this$0 -> a
     3:6:void <init>(com.haseen.setup.SetupActivity):51:51 -> <init>
     11:26:void onReceive(android.content.Context,android.content.Intent):53:53 -> onReceive
     27:38:void onReceive(android.content.Context,android.content.Intent):65:65 -> onReceive
-    39:40:void com.haseen.setup.SetupActivity.fail(java.lang.String):230:230 -> onReceive
+    39:40:void com.haseen.setup.SetupActivity.fail(java.lang.String):255:255 -> onReceive
     39:40:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     39:40:void onReceive(android.content.Context,android.content.Intent):65 -> onReceive
-    41:42:void com.haseen.setup.SetupActivity.fail(java.lang.String):231:231 -> onReceive
+    41:42:void com.haseen.setup.SetupActivity.fail(java.lang.String):256:256 -> onReceive
     41:42:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     41:42:void onReceive(android.content.Context,android.content.Intent):65 -> onReceive
-    43:46:void com.haseen.setup.SetupActivity.fail(java.lang.String):232:232 -> onReceive
+    43:46:void com.haseen.setup.SetupActivity.fail(java.lang.String):257:257 -> onReceive
     43:46:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     43:46:void onReceive(android.content.Context,android.content.Intent):65 -> onReceive
     47:48:void com.haseen.setup.SetupActivity.access$setInstalling$p(com.haseen.setup.SetupActivity,boolean):38:38 -> onReceive
@@ -3609,16 +3627,16 @@ com.haseen.setup.SetupActivity$results$1 -> k.f:
     105:115:java.lang.Throwable kotlin.Result.exceptionOrNull-impl(java.lang.Object):64:64 -> onReceive
     105:115:void onReceive(android.content.Context,android.content.Intent):57 -> onReceive
     116:117:void onReceive(android.content.Context,android.content.Intent):57:57 -> onReceive
-    118:131:java.lang.String com.haseen.setup.SetupActivity.getString0(java.lang.Throwable):235:235 -> onReceive
+    118:131:java.lang.String com.haseen.setup.SetupActivity.getString0(java.lang.Throwable):260:260 -> onReceive
     118:131:java.lang.String com.haseen.setup.SetupActivity.access$getString0(com.haseen.setup.SetupActivity,java.lang.Throwable):38 -> onReceive
     118:131:void onReceive(android.content.Context,android.content.Intent):57 -> onReceive
-    132:133:void com.haseen.setup.SetupActivity.fail(java.lang.String):230:230 -> onReceive
+    132:133:void com.haseen.setup.SetupActivity.fail(java.lang.String):255:255 -> onReceive
     132:133:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     132:133:void onReceive(android.content.Context,android.content.Intent):57 -> onReceive
-    134:135:void com.haseen.setup.SetupActivity.fail(java.lang.String):231:231 -> onReceive
+    134:135:void com.haseen.setup.SetupActivity.fail(java.lang.String):256:256 -> onReceive
     134:135:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     134:135:void onReceive(android.content.Context,android.content.Intent):57 -> onReceive
-    136:139:void com.haseen.setup.SetupActivity.fail(java.lang.String):232:232 -> onReceive
+    136:139:void com.haseen.setup.SetupActivity.fail(java.lang.String):257:257 -> onReceive
     136:139:void com.haseen.setup.SetupActivity.access$fail(com.haseen.setup.SetupActivity,java.lang.String):38 -> onReceive
     136:139:void onReceive(android.content.Context,android.content.Intent):57 -> onReceive
 kotlin.ExceptionsKt__ExceptionsKt -> R8$$REMOVED$$CLASS$$14:
@@ -3650,106 +3668,110 @@ kotlin.collections.ArraysKt___ArraysKt -> R8$$REMOVED$$CLASS$$18:
 kotlin.concurrent.ThreadsKt$thread$thread$1 -> m.a:
 # {"id":"sourceFile","fileName":"Thread.kt"}
     kotlin.jvm.functions.Function0 $block -> a
-      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk/d;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"Lk/e;"}
     3:6:void <init>(kotlin.jvm.functions.Function0):28:28 -> <init>
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lk/d;)V"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lk/e;)V"}
     1:2:void run():30:30 -> run
-    3:6:void run():30:30 -> run
-    7:15:void run():30:30 -> run
-    16:17:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):204:204 -> run
-    16:17:void run():30 -> run
-    18:30:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):205:205 -> run
-    18:30:void run():30 -> run
-    31:36:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):206:206 -> run
-    31:36:void run():30 -> run
-    37:42:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):207:207 -> run
-    37:42:void run():30 -> run
-    43:45:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):208:208 -> run
-    43:45:void run():30 -> run
-    46:58:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):210:210 -> run
-    46:58:void run():30 -> run
-    59:62:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):212:212 -> run
-    59:62:void run():30 -> run
-    63:66:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):213:213 -> run
-    63:66:void run():30 -> run
-    67:74:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):214:214 -> run
-    67:74:void run():30 -> run
-    75:90:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):215:215 -> run
-    75:90:void run():30 -> run
-    91:93:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):216:216 -> run
-    91:93:void run():30 -> run
-    94:96:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):217:217 -> run
-    94:96:void run():30 -> run
-    97:99:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
-    97:99:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):215 -> run
-    97:99:void run():30 -> run
-    100:102:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
-    100:102:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):214 -> run
-    100:102:void run():30 -> run
-    103:131:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):220:220 -> run
-    103:131:void run():30 -> run
-    132:142:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):223:223 -> run
-    132:142:void run():30 -> run
-    143:155:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
-    143:155:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):213 -> run
-    143:155:void run():30 -> run
-    156:173:void kotlin.jvm.internal.Intrinsics.throwJavaNpe():45:45 -> run
-    156:173:void kotlin.jvm.internal.Intrinsics.checkNotNull(java.lang.Object):25 -> run
-    156:173:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):216 -> run
-    156:173:void run():30 -> run
-    174:179:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):215:215 -> run
-    174:179:void run():30 -> run
-    180:185:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):214:214 -> run
-    180:185:void run():30 -> run
-    186:191:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):213:213 -> run
-    186:191:void run():30 -> run
-    192:197:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> run
-    192:197:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):204 -> run
-    192:197:void run():30 -> run
-    198:208:java.lang.Throwable kotlin.Result.exceptionOrNull-impl(java.lang.Object):64:64 -> run
-    198:208:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):225 -> run
-    198:208:void run():30 -> run
-    209:218:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$28(com.haseen.setup.SetupActivity):225:225 -> run
-    209:218:void run():30 -> run
-    219:222:void run():30:30 -> run
-    223:233:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):113:113 -> run
-    223:233:void run():30 -> run
-    234:241:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114:114 -> run
-    234:241:void run():30 -> run
-    242:243:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):307:307 -> run
-    242:243:void run():30 -> run
-    244:250:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114:114 -> run
-    244:250:void run():30 -> run
-    251:253:long kotlin.io.ByteStreamsKt.copyTo$default(java.io.InputStream,java.io.OutputStream,int,int,java.lang.Object):103:103 -> run
-    251:253:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114 -> run
-    251:253:void run():30 -> run
-    254:259:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
-    254:259:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114 -> run
-    254:259:void run():30 -> run
-    260:271:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):115:115 -> run
-    260:271:void run():30 -> run
-    272:276:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):116:116 -> run
-    272:276:void run():30 -> run
-    277:295:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):117:117 -> run
-    277:295:void run():30 -> run
-    296:304:void kotlin.jvm.internal.Intrinsics.throwJavaNpe():45:45 -> run
-    296:304:void kotlin.jvm.internal.Intrinsics.checkNotNull(java.lang.Object):25 -> run
-    296:304:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114 -> run
-    296:304:void run():30 -> run
-    305:316:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):114:114 -> run
-    305:316:void run():30 -> run
-    317:322:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> run
-    317:322:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):112 -> run
+    3:5:void run():30:30 -> run
+    6:15:void run():30:30 -> run
+    16:26:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):129:129 -> run
+    16:26:void run():30 -> run
+    27:34:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130:130 -> run
+    27:34:void run():30 -> run
+    35:36:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):332:332 -> run
+    35:36:void run():30 -> run
+    37:43:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130:130 -> run
+    37:43:void run():30 -> run
+    44:46:long kotlin.io.ByteStreamsKt.copyTo$default(java.io.InputStream,java.io.OutputStream,int,int,java.lang.Object):103:103 -> run
+    44:46:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130 -> run
+    44:46:void run():30 -> run
+    47:52:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
+    47:52:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130 -> run
+    47:52:void run():30 -> run
+    53:64:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):131:131 -> run
+    53:64:void run():30 -> run
+    65:69:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):132:132 -> run
+    65:69:void run():30 -> run
+    70:88:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):133:133 -> run
+    70:88:void run():30 -> run
+    89:97:void kotlin.jvm.internal.Intrinsics.throwJavaNpe():45:45 -> run
+    89:97:void kotlin.jvm.internal.Intrinsics.checkNotNull(java.lang.Object):25 -> run
+    89:97:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130 -> run
+    89:97:void run():30 -> run
+    98:109:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):130:130 -> run
+    98:109:void run():30 -> run
+    110:115:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> run
+    110:115:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):128 -> run
+    110:115:void run():30 -> run
+    116:122:boolean kotlin.Result.isFailure-impl(java.lang.Object):38:38 -> run
+    116:122:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):134 -> run
+    116:122:void run():30 -> run
+    123:124:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):134:134 -> run
+    123:124:void run():30 -> run
+    125:126:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):135:135 -> run
+    125:126:void run():30 -> run
+    127:137:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$9(com.haseen.setup.SetupActivity):136:136 -> run
+    127:137:void run():30 -> run
+    138:141:void run():30:30 -> run
+    142:143:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):225:225 -> run
+    142:143:void run():30 -> run
+    144:156:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):226:226 -> run
+    144:156:void run():30 -> run
+    157:162:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):227:227 -> run
+    157:162:void run():30 -> run
+    163:168:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):228:228 -> run
+    163:168:void run():30 -> run
+    169:171:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):229:229 -> run
+    169:171:void run():30 -> run
+    172:188:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):231:231 -> run
+    172:188:void run():30 -> run
+    189:194:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):233:233 -> run
+    189:194:void run():30 -> run
+    195:197:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):234:234 -> run
+    195:197:void run():30 -> run
+    198:201:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):237:237 -> run
+    198:201:void run():30 -> run
+    202:205:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):238:238 -> run
+    202:205:void run():30 -> run
+    206:213:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):239:239 -> run
+    206:213:void run():30 -> run
+    214:229:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):240:240 -> run
+    214:229:void run():30 -> run
+    230:232:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):241:241 -> run
+    230:232:void run():30 -> run
+    233:235:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):242:242 -> run
+    233:235:void run():30 -> run
+    236:238:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
+    236:238:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):240 -> run
+    236:238:void run():30 -> run
+    239:241:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
+    239:241:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):239 -> run
+    239:241:void run():30 -> run
+    242:268:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):245:245 -> run
+    242:268:void run():30 -> run
+    269:279:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):248:248 -> run
+    269:279:void run():30 -> run
+    280:292:void kotlin.io.CloseableKt.closeFinally(java.io.Closeable,java.lang.Throwable):56:56 -> run
+    280:292:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):238 -> run
+    280:292:void run():30 -> run
+    293:310:void kotlin.jvm.internal.Intrinsics.throwJavaNpe():45:45 -> run
+    293:310:void kotlin.jvm.internal.Intrinsics.checkNotNull(java.lang.Object):25 -> run
+    293:310:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):241 -> run
+    293:310:void run():30 -> run
+    311:316:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):240:240 -> run
+    311:316:void run():30 -> run
+    317:322:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):239:239 -> run
     317:322:void run():30 -> run
-    323:329:boolean kotlin.Result.isFailure-impl(java.lang.Object):38:38 -> run
-    323:329:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):118 -> run
-    323:329:void run():30 -> run
-    330:331:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):118:118 -> run
-    330:331:void run():30 -> run
-    332:333:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):119:119 -> run
-    332:333:void run():30 -> run
-    334:344:kotlin.Unit com.haseen.setup.SetupActivity.readEmbeddedVersion$lambda$8(com.haseen.setup.SetupActivity):120:120 -> run
-    334:344:void run():30 -> run
+    323:328:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):238:238 -> run
+    323:328:void run():30 -> run
+    329:334:java.lang.Object kotlin.ResultKt.createFailure(java.lang.Throwable):122:122 -> run
+    329:334:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):225 -> run
+    329:334:void run():30 -> run
+    335:345:java.lang.Throwable kotlin.Result.exceptionOrNull-impl(java.lang.Object):64:64 -> run
+    335:345:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):250 -> run
+    335:345:void run():30 -> run
+    346:354:kotlin.Unit com.haseen.setup.SetupActivity.install$lambda$29(com.haseen.setup.SetupActivity):250:250 -> run
+    346:354:void run():30 -> run
 kotlin.internal.PlatformImplementations -> R8$$REMOVED$$CLASS$$19:
 # {"id":"sourceFile","fileName":"PlatformImplementations.kt"}
 kotlin.internal.PlatformImplementations$ReflectThrowable -> n.a:
@@ -3848,7 +3870,7 @@ kotlin.jvm.internal.Intrinsics -> r.a:
     40:43:java.lang.Throwable sanitizeStackTrace(java.lang.Throwable):253 -> k
     1:5:java.lang.Thread kotlin.concurrent.ThreadsKt.thread(boolean,boolean,java.lang.ClassLoader,java.lang.String,int,kotlin.jvm.functions.Function0):28:28 -> l
     1:5:java.lang.Thread kotlin.concurrent.ThreadsKt.thread$default(boolean,boolean,java.lang.ClassLoader,java.lang.String,int,kotlin.jvm.functions.Function0,int,java.lang.Object):20 -> l
-      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;Lk/d;)Lm/a;"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Ljava/lang/String;Lk/e;)Lm/a;"}
     6:8:java.lang.Thread kotlin.concurrent.ThreadsKt.thread(boolean,boolean,java.lang.ClassLoader,java.lang.String,int,kotlin.jvm.functions.Function0):38:38 -> l
     6:8:java.lang.Thread kotlin.concurrent.ThreadsKt.thread$default(boolean,boolean,java.lang.ClassLoader,java.lang.String,int,kotlin.jvm.functions.Function0,int,java.lang.Object):20 -> l
     9:12:java.lang.Thread kotlin.concurrent.ThreadsKt.thread(boolean,boolean,java.lang.ClassLoader,java.lang.String,int,kotlin.jvm.functions.Function0):42:42 -> l

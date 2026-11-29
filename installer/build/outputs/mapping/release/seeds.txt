@@ -1,53 +1,53 @@
-android.support.v4.app.RemoteActionCompatParcelizer
 com.haseen.setup.SetupActivity
-androidx.core.app.CoreComponentFactory
-androidx.lifecycle.CompositeGeneratedAdaptersObserver
-androidx.versionedparcelable.ParcelImpl
-androidx.profileinstaller.ProfileInstallReceiver
+androidx.lifecycle.LifecycleCoroutineScopeImpl
+androidx.core.graphics.drawable.IconCompat
 androidx.profileinstaller.ProfileInstallerInitializer
+androidx.versionedparcelable.ParcelImpl
+androidx.core.graphics.drawable.IconCompatParcelizer
 androidx.startup.InitializationProvider
 androidx.annotation.Keep
-androidx.lifecycle.LifecycleCoroutineScopeImpl
-androidx.core.app.RemoteActionCompatParcelizer
-androidx.core.app.RemoteActionCompat
 android.support.v4.graphics.drawable.IconCompatParcelizer
-androidx.lifecycle.DefaultLifecycleObserverAdapter
+androidx.core.app.RemoteActionCompat
+android.support.v4.app.RemoteActionCompatParcelizer
+androidx.core.app.CoreComponentFactory
 androidx.lifecycle.SingleGeneratedAdapterObserver
-androidx.lifecycle.ReflectiveGenericLifecycleObserver
-androidx.core.graphics.drawable.IconCompat
-androidx.core.graphics.drawable.IconCompatParcelizer
 androidx.versionedparcelable.CustomVersionedParcelable
+androidx.lifecycle.CompositeGeneratedAdaptersObserver
+androidx.lifecycle.ReflectiveGenericLifecycleObserver
+androidx.lifecycle.DefaultLifecycleObserverAdapter
+androidx.profileinstaller.ProfileInstallReceiver
+androidx.core.app.RemoteActionCompatParcelizer
 androidx.concurrent.futures.AbstractResolvableFuture: java.lang.Object value
-androidx.concurrent.futures.AbstractResolvableFuture: androidx.concurrent.futures.AbstractResolvableFuture$Listener listeners
 androidx.concurrent.futures.AbstractResolvableFuture$Waiter: java.lang.Thread thread
-androidx.versionedparcelable.ParcelImpl: android.os.Parcelable$Creator CREATOR
 androidx.concurrent.futures.AbstractResolvableFuture: androidx.concurrent.futures.AbstractResolvableFuture$Waiter waiters
 androidx.concurrent.futures.AbstractResolvableFuture$Waiter: androidx.concurrent.futures.AbstractResolvableFuture$Waiter next
-android.support.v4.graphics.drawable.IconCompatParcelizer: void write(androidx.core.graphics.drawable.IconCompat,androidx.versionedparcelable.VersionedParcel)
-android.support.v4.app.RemoteActionCompatParcelizer: RemoteActionCompatParcelizer()
-androidx.profileinstaller.ProfileVerifier$Api33Impl: android.content.pm.PackageInfo getPackageInfo(android.content.pm.PackageManager,android.content.Context)
-androidx.profileinstaller.ProfileInstallerInitializer: ProfileInstallerInitializer()
-android.support.v4.graphics.drawable.IconCompatParcelizer: androidx.core.graphics.drawable.IconCompat read(androidx.versionedparcelable.VersionedParcel)
-com.haseen.setup.SetupActivity: SetupActivity()
-android.support.v4.graphics.drawable.IconCompatParcelizer: IconCompatParcelizer()
-androidx.core.app.RemoteActionCompatParcelizer: androidx.core.app.RemoteActionCompat read(androidx.versionedparcelable.VersionedParcel)
-android.support.v4.app.RemoteActionCompatParcelizer: void write(androidx.core.app.RemoteActionCompat,androidx.versionedparcelable.VersionedParcel)
-androidx.core.graphics.drawable.IconCompatParcelizer: androidx.core.graphics.drawable.IconCompat read(androidx.versionedparcelable.VersionedParcel)
-androidx.tracing.TraceApi29Impl: boolean isEnabled()
-androidx.core.app.RemoteActionCompatParcelizer: void write(androidx.core.app.RemoteActionCompat,androidx.versionedparcelable.VersionedParcel)
-androidx.profileinstaller.ProfileInstallReceiver: ProfileInstallReceiver()
-com.haseen.setup.SetupActivity$State: com.haseen.setup.SetupActivity$State valueOf(java.lang.String)
-androidx.core.graphics.drawable.IconCompatParcelizer: IconCompatParcelizer()
-androidx.versionedparcelable.CustomVersionedParcelable: CustomVersionedParcelable()
-androidx.profileinstaller.ProfileInstallerInitializer$Handler28Impl: android.os.Handler createAsync(android.os.Looper)
-androidx.core.app.CoreComponentFactory: CoreComponentFactory()
-android.support.v4.app.RemoteActionCompatParcelizer: androidx.core.app.RemoteActionCompat read(androidx.versionedparcelable.VersionedParcel)
+androidx.versionedparcelable.ParcelImpl: android.os.Parcelable$Creator CREATOR
+androidx.concurrent.futures.AbstractResolvableFuture: androidx.concurrent.futures.AbstractResolvableFuture$Listener listeners
 androidx.profileinstaller.FileSectionType: androidx.profileinstaller.FileSectionType valueOf(java.lang.String)
+androidx.profileinstaller.ProfileInstallReceiver: ProfileInstallReceiver()
+androidx.core.app.RemoteActionCompatParcelizer: void write(androidx.core.app.RemoteActionCompat,androidx.versionedparcelable.VersionedParcel)
+androidx.core.app.RemoteActionCompatParcelizer: androidx.core.app.RemoteActionCompat read(androidx.versionedparcelable.VersionedParcel)
+androidx.core.graphics.drawable.IconCompatParcelizer: IconCompatParcelizer()
+com.haseen.setup.SetupActivity: SetupActivity()
 androidx.startup.InitializationProvider: InitializationProvider()
+android.support.v4.graphics.drawable.IconCompatParcelizer: IconCompatParcelizer()
 com.haseen.setup.SetupActivity$State: com.haseen.setup.SetupActivity$State[] values()
+androidx.core.app.CoreComponentFactory: CoreComponentFactory()
+androidx.profileinstaller.ProfileInstallerInitializer$Handler28Impl: android.os.Handler createAsync(android.os.Looper)
+androidx.core.graphics.drawable.IconCompatParcelizer: androidx.core.graphics.drawable.IconCompat read(androidx.versionedparcelable.VersionedParcel)
 androidx.core.app.RemoteActionCompatParcelizer: RemoteActionCompatParcelizer()
-androidx.core.app.RemoteActionCompat: RemoteActionCompat()
-androidx.core.graphics.drawable.IconCompatParcelizer: void write(androidx.core.graphics.drawable.IconCompat,androidx.versionedparcelable.VersionedParcel)
+android.support.v4.graphics.drawable.IconCompatParcelizer: androidx.core.graphics.drawable.IconCompat read(androidx.versionedparcelable.VersionedParcel)
+androidx.profileinstaller.ProfileVerifier$Api33Impl: android.content.pm.PackageInfo getPackageInfo(android.content.pm.PackageManager,android.content.Context)
+android.support.v4.graphics.drawable.IconCompatParcelizer: void write(androidx.core.graphics.drawable.IconCompat,androidx.versionedparcelable.VersionedParcel)
 androidx.core.graphics.drawable.IconCompat: IconCompat()
 androidx.profileinstaller.FileSectionType: androidx.profileinstaller.FileSectionType[] values()
+androidx.profileinstaller.ProfileInstallerInitializer: ProfileInstallerInitializer()
+android.support.v4.app.RemoteActionCompatParcelizer: androidx.core.app.RemoteActionCompat read(androidx.versionedparcelable.VersionedParcel)
+androidx.tracing.TraceApi29Impl: boolean isEnabled()
+androidx.core.app.RemoteActionCompat: RemoteActionCompat()
+androidx.core.graphics.drawable.IconCompatParcelizer: void write(androidx.core.graphics.drawable.IconCompat,androidx.versionedparcelable.VersionedParcel)
+android.support.v4.app.RemoteActionCompatParcelizer: void write(androidx.core.app.RemoteActionCompat,androidx.versionedparcelable.VersionedParcel)
+androidx.versionedparcelable.CustomVersionedParcelable: CustomVersionedParcelable()
+com.haseen.setup.SetupActivity$State: com.haseen.setup.SetupActivity$State valueOf(java.lang.String)
 androidx.profileinstaller.ProfileInstallerInitializer$Choreographer16Impl: void postFrameCallback(java.lang.Runnable)
+android.support.v4.app.RemoteActionCompatParcelizer: RemoteActionCompatParcelizer()

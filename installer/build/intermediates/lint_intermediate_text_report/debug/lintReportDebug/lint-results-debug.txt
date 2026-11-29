@@ -32,7 +32,7 @@
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-/home/user/benbone21/noxxx/installer/src/main/AndroidManifest.xml:14: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+/home/user/benbone21/noxxx/installer/src/main/AndroidManifest.xml:16: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
         android:allowBackup="false"
                              ~~~~~
 
@@ -55,7 +55,7 @@
 /home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:93: Warning: Unnecessary; SDK_INT is always >= 28 [ObsoleteSdkInt]
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:117: Warning: Unnecessary; SDK_INT is always >= 28 [ObsoleteSdkInt]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:133: Warning: Unnecessary; SDK_INT is always >= 28 [ObsoleteSdkInt]
             info?.let { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong() }
                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -68,10 +68,10 @@
    where the version qualifier is less than or equal to the minSdkVersion,
    where the contents should be merged into the best folder.
 
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:159: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:175: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
                         startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:195: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:216: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
         runCatching { startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:$pkg"))) }
                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -131,19 +131,16 @@
    </lint>
    ```
 
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:147: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:163: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
                 body.text = "حَصين الموجود على هاتفك مثبّت من ملف، ولهذا يمنع أندرويد تشغيل خدمة الحماية فيه. " +
                             ^
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:147: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:163: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
                 body.text = "حَصين الموجود على هاتفك مثبّت من ملف، ولهذا يمنع أندرويد تشغيل خدمة الحماية فيه. " +
                             ^
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:165: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
-                body.text = "اضغط الزر ثم «تثبيت» في الرسالة التي تظهر. سيُثبَّت حَصين بطريقة المتاجر الرسمية، " +
-                            ^
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:178: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:199: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
                 body.text = "حَصين مثبّت بالطريقة الصحيحة. افتحه وأكمل الإعداد: خطوة «شغّل خدمة الحماية» ستعمل الآن مباشرة. " +
                             ^
-/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:265: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+/home/user/benbone21/noxxx/installer/src/main/java/com/haseen/setup/SetupActivity.kt:290: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
             text = "أندرويد يقيّد أي تطبيق مثبّت من ملف، فيمنع تشغيل خدمة الحماية. هذا المُثبِّت جزء من حَصين، " +
                    ^
 
@@ -160,4 +157,4 @@
 
    https://developer.android.com/guide/topics/resources/localization.html
 
-0 errors, 12 warnings
+0 errors, 11 warnings

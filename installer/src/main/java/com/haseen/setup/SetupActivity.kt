@@ -93,6 +93,22 @@ class SetupActivity : Activity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
     }.getOrNull()
 
+    /**
+     * Whether the installed Haseen was installed from a file, the one case Android 13+ restricts. Read from
+     * Android's own record of the install source; if a phone doesn't share it, anything not installed by this
+     * installer counts as from a file. (Once this installer is removed Android forgets who installed Haseen,
+     * so an unknown installer alone doesn't count.)
+     */
+    private fun installedFromFile(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val info = runCatching { packageManager.getInstallSourceInfo(target) }.getOrNull() ?: return false
+        return when (info.packageSource) {
+            PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE -> true
+            PackageInstaller.PACKAGE_SOURCE_STORE, PackageInstaller.PACKAGE_SOURCE_OTHER -> false
+            else -> info.installingPackageName != null && info.installingPackageName != packageName
+        }
+    }
+
     /** Who installed Haseen: this installer, or something else (a file manager, a browser). */
     private fun installedByUs(): Boolean = runCatching {
         val installer = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -127,7 +143,7 @@ class SetupActivity : Activity() {
         if (installed != null) {
             val newer = embeddedVersion?.let { it > installed } == true
             // A copy installed from a file stays restricted even after updates, so it has to go first.
-            if (restrictionsExist && !installedByUs()) return State.REMOVE_OLD
+            if (restrictionsExist && installedFromFile()) return State.REMOVE_OLD
             if (!newer) return State.DONE
         }
         if (!packageManager.canRequestPackageInstalls()) return State.ALLOW_INSTALLS
@@ -162,8 +178,13 @@ class SetupActivity : Activity() {
             }
             State.READY -> {
                 step.text = if (installed) "تحديث حَصين" else "الخطوة ٣ من ٣: ثبّت حَصين"
-                body.text = "اضغط الزر ثم «تثبيت» في الرسالة التي تظهر. سيُثبَّت حَصين بطريقة المتاجر الرسمية، " +
-                    "فيمكنك تشغيل خدمة الحماية فيه بشكل عادي، بدون أي تطبيق آخر وبدون كمبيوتر."
+                body.text = if (installed) {
+                    "هذا المُثبِّت يحمل نسخة أحدث من حَصين. التحديث يحافظ على كل إعداداتك، ويبقى حَصين غير مقيّد. " +
+                        "حدّث حَصين دائمًا من هنا، وليس من ملف، حتى لا يعيد أندرويد القيد."
+                } else {
+                    "اضغط الزر ثم «تثبيت» في الرسالة التي تظهر. سيُثبَّت حَصين بطريقة المتاجر الرسمية، " +
+                        "فيمكنك تشغيل خدمة الحماية فيه بشكل عادي، بدون أي تطبيق آخر وبدون كمبيوتر."
+                }
                 primary.text = if (installed) "حدّث حَصين" else "ثبّت حَصين"
                 primary.setOnClickListener { install() }
             }
@@ -208,6 +229,10 @@ class SetupActivity : Activity() {
                     setInstallReason(PackageManager.INSTALL_REASON_USER)
                     // The whole point: not LOCAL_FILE / DOWNLOADED_FILE, the only sources Android restricts.
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE)
+                    // Updating a Haseen this installer put there needs no extra prompt (Android 12+).
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && installedByUs()) {
+                        setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+                    }
                 }
                 val id = installer.createSession(params)
                 installer.openSession(id).use { session ->
