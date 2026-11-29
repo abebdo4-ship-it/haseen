@@ -54,6 +54,36 @@ class SetupStatus(context: Context) {
     val admin = GuardAdminReceiver.isActive(context)
     val battery = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
     val imageSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+    /** Android 13+ blocks Accessibility for apps installed from a file until "Allow restricted settings" is tapped. */
+    val restricted = RestrictedSettings.isRestricted(context)
+}
+
+/**
+ * Android 13+ "restricted settings": an app installed from an APK file can't have its Accessibility service
+ * switched on until the person allows it from App info. Android does this to every app installed from a file;
+ * no app can skip it by itself, but it can tell whether it applies and walk the person through it.
+ */
+object RestrictedSettings {
+    private const val OP = "android:access_restricted_settings"
+
+    fun isRestricted(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val ops = context.getSystemService(android.app.AppOpsManager::class.java) ?: return false
+        return runCatching {
+            ops.unsafeCheckOpNoThrow(OP, android.os.Process.myUid(), context.packageName) == android.app.AppOpsManager.MODE_ERRORED
+        }.getOrDefault(false)
+    }
+
+    /** Haseen's own page in Accessibility (Android 13+), falling back to the Accessibility list. */
+    fun serviceDetails(context: Context): Intent {
+        val component = android.content.ComponentName(context, GuardAccessibilityService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val details = Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS")
+                .putExtra(Intent.EXTRA_COMPONENT_NAME, component.flattenToString())
+            if (details.resolveActivity(context.packageManager) != null) return details
+        }
+        return Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+    }
 }
 
 @Composable
@@ -77,6 +107,33 @@ fun AccessibilitySetup(status: SetupStatus) {
         GuardHealth.OFF -> "خدمة الحماية متوقفة"
     })
     if (status.accessibility) return
+    val appInfo = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
+    if (status.restricted) {
+        // Installed from a file: Android needs one extra "allow" before the switch works. No other app is needed.
+        StatusLine(false, "أندرويد يقيّد حَصين لأنه مثبّت من ملف، وهذا يُحلّ من داخل الهاتف نفسه")
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("١. اضغط الزر، ثم حاول تشغيل حَصين. ستظهر رسالة «إعداد مقيّد / Restricted setting»: اضغط OK.",
+                    style = MaterialTheme.typography.bodyMedium)
+                Button(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
+                    Text("جرّب التشغيل")
+                }
+                Text("٢. بعد ظهور الرسالة فقط تظهر النقاط الثلاث: افتح «معلومات التطبيق»، واضغط ⋮ في أعلى الشاشة، " +
+                    "واختر «السماح بالإعدادات المقيّدة» (Allow restricted settings)، وأكّد ببصمتك أو رمز القفل. " +
+                    "إن لم تظهر ⋮، أغلق الإعدادات من التطبيقات الأخيرة وافتحها من الزر مرة أخرى.",
+                    style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = { activity.openSetupScreen(appInfo, TamperGuard.Grace.FULL) }) {
+                    Text("معلومات التطبيق")
+                }
+                Text("٣. ارجع واضغط «جرّب التشغيل» مرة أخرى وشغّل حَصين.", style = MaterialTheme.typography.bodyMedium)
+                Hint("هذا السماح لا يُضعف الحماية بأي شكل: هو فقط يسمح لك بتشغيل خدمة حَصين.")
+            }
+        }
+        return
+    }
     if (status.guard == GuardHealth.STALLED) {
         Hint("أوقفها أندرويد ولم يُعد تشغيلها، وقد تظهر رسالة «هذه الخدمة لا تعمل بشكل صحيح». " +
             "افتح إمكانية الوصول، واضغط حَصين، ثم أوقفها وشغّلها من جديد.")
@@ -84,24 +141,12 @@ fun AccessibilitySetup(status: SetupStatus) {
         Hint("افتح «إمكانية الوصول»، وابحث عن حَصين (غالبًا تحت «التطبيقات المُنزّلة» أو «الخدمات المثبتة»)، وفعّله.")
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { activity.openSetupScreen(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), TamperGuard.Grace.FULL) }) {
+        Button(onClick = { activity.openSetupScreen(RestrictedSettings.serviceDetails(ctx), TamperGuard.Grace.FULL) }) {
             Text("فتح إمكانية الوصول")
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || xiaomi) {
-            OutlinedButton(onClick = {
-                activity.openSetupScreen(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}")),
-                    TamperGuard.Grace.FULL,
-                )
-            }) { Text("معلومات التطبيق") }
+        if (xiaomi) {
+            OutlinedButton(onClick = { activity.openSetupScreen(appInfo, TamperGuard.Grace.FULL) }) { Text("معلومات التطبيق") }
         }
-    }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        TipCard(
-            "المفتاح رمادي ولا يعمل؟",
-            "أندرويد يقيّد التطبيقات المثبتة من خارج المتجر. افتح «معلومات التطبيق»، واضغط ⋮ في الأعلى، " +
-                "واختر «السماح بالإعدادات المقيّدة»، ثم حاول مرة أخرى.",
-        )
     }
     if (xiaomi) {
         TipCard(
