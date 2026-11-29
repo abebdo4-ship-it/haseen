@@ -73,18 +73,36 @@ object Fortress {
         }
         val wanted = BASE_RESTRICTIONS.toMutableList()
         if (p.fortressBlockVpn) wanted += UserManager.DISALLOW_CONFIG_VPN
-        if (p.fortressBlockDebugging) wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
+        if (p.fortressBlockDebugging) {
+            // Banking and wallet apps (InstaPay and others) refuse to open while developer options are on, and
+            // Android hides the developer options switch under this restriction. So developer options are
+            // switched off first; if Haseen can't do that itself, the restriction waits until the person has.
+            if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
+            if (!developerOptionsOn(context)) wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
+        }
         val current = dpm.getUserRestrictions(admin)
         for (r in wanted) if (!current.getBoolean(r)) runCatching { dpm.addUserRestriction(admin, r) }
         // Options that were off at the start stay off.
         if (!p.fortressBlockVpn && current.getBoolean(UserManager.DISALLOW_CONFIG_VPN)) {
             dpm.clearUserRestriction(admin, UserManager.DISALLOW_CONFIG_VPN)
         }
-        if (!p.fortressBlockDebugging && current.getBoolean(UserManager.DISALLOW_DEBUGGING_FEATURES)) {
+        if (UserManager.DISALLOW_DEBUGGING_FEATURES !in wanted && current.getBoolean(UserManager.DISALLOW_DEBUGGING_FEATURES)) {
             dpm.clearUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
         }
         if (p.requirePrivateDns) applyPrivateDns(context, p.privateDnsHost)
     }
+
+    fun developerOptionsOn(context: Context) = runCatching {
+        android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1
+    }.getOrDefault(false)
+
+    /** Switches developer options and USB debugging off, when Haseen holds WRITE_SECURE_SETTINGS. */
+    fun turnOffDeveloperOptions(context: Context): Boolean = runCatching {
+        val cr = context.contentResolver
+        android.provider.Settings.Global.putInt(cr, android.provider.Settings.Global.ADB_ENABLED, 0)
+        android.provider.Settings.Global.putInt(cr, android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0)
+        true
+    }.getOrDefault(false)
 
     /** Lifts every restriction but stays device owner (setup mode only). */
     fun release(context: Context) {

@@ -133,6 +133,13 @@ fun FortressCard(actions: PolicyActions) {
         icon = Icons.Filled.Castle,
     ) {
         StatusLine(active, if (active) "وضع الحصن مفعّل" else "وضع الحصن غير مفعّل")
+        if (Fortress.developerOptionsOn(ctx) && (active || state.committed)) {
+            // Banking apps refuse to open with developer options on; they're only needed during setup.
+            StatusLine(false, "خيارات المطوّر مفعّلة، ولذلك لا تفتح تطبيقات البنوك والمحافظ مثل إنستاباي. أطفئها من الزر بالأسفل.")
+            OutlinedButton(onClick = {
+                (ctx as? MainActivity)?.openSetupScreen(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), TamperGuard.Grace.FULL)
+            }) { Text("فتح خيارات المطوّر لإطفائها") }
+        }
         StatusLine(repair, if (repair) "الإصلاح التلقائي مفعّل (يعيد تشغيل الحماية وDNS بنفسه)" else "الإصلاح التلقائي غير مفعّل")
         if (!active || !repair) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WirelessFortressSetup()

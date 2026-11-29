@@ -148,14 +148,19 @@ object FortressSetup {
         }
         when (verdict) {
             SetupOutput.Verdict.OWNER_SET, SetupOutput.Verdict.ALREADY_OWNER -> {
-                shell(adb, "settings put global adb_wifi_enabled 0")
+                // Developer options off as well: banking apps like InstaPay won't open while they're on. Wireless
+                // debugging last, since switching it off ends this very connection.
+                runCatching {
+                    shell(adb, "settings put global development_settings_enabled 0; settings put global adb_enabled 0; " +
+                        "settings put global adb_wifi_enabled 0")
+                }
                 watching = false
                 val repair = if (SetupOutput.grantFailed(grant)) {
                     "\nلكن الإصلاح التلقائي لم يُفعَّل" + if (SetupOutput.needsPermissionMonitoringOff(grant)) {
                         ": فعّل «تعطيل مراقبة الأذونات» في خيارات المطوّر وأعد المحاولة."
                     } else "."
                 } else ""
-                set(Phase.DONE, "تم بحمد الله: وضع الحصن مفعّل. أُطفئ تصحيح الأخطاء اللاسلكي.$repair", detail = grant.trim())
+                set(Phase.DONE, "تم بحمد الله: وضع الحصن مفعّل. أُطفئت خيارات المطوّر وتصحيح الأخطاء اللاسلكي.$repair", detail = grant.trim())
             }
             SetupOutput.Verdict.ACCOUNTS -> {
                 val accounts = SetupOutput.accounts(shell(adb, "dumpsys account"))
