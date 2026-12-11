@@ -56,7 +56,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.haseen.guard.admin.Fortress
 import com.haseen.guard.HaseenApp
 import com.haseen.guard.data.BlockKind
 import com.haseen.guard.policy.GuardState
@@ -70,7 +69,6 @@ fun guardState(): GuardState = HaseenApp.instance.store.state.collectAsStateWith
 /** Today: the streak ring, today's verse, goals and help. Protection details live on their own tab. */
 fun LazyListScope.todayScreen(refresh: Int, openProtection: () -> Unit) {
     item { AttentionBanner(refresh, openProtection) }
-    item { DeveloperOptionsNote(refresh) }
     item { RingClock() }
     item { TodayScripture() }
     item { GoalsCard() }
@@ -152,29 +150,6 @@ private fun AttentionBanner(refresh: Int, openProtection: () -> Unit) {
             Text(message, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             TextButton(onClick = openProtection) { Text("فتح") }
         }
-    }
-}
-
-/**
- * Banking and wallet apps (InstaPay and others) refuse to open while developer options are on. Haseen
- * never blocks them itself, so this explains why they won't open and how to fix it.
- */
-@Composable
-private fun DeveloperOptionsNote(refresh: Int) {
-    val ctx = LocalContext.current
-    val on = remember(refresh) { Fortress.developerOptionsOn(ctx) }
-    if (!on) return
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-    ) {
-        Text(
-            "خيارات المطوّر مفعّلة في هاتفك، ولذلك ترفض تطبيقات البنوك والمحافظ مثل إنستاباي أن تفتح. " +
-                "حَصين لا يحظرها. بعد انتهاء أي إعداد يحتاج الكمبيوتر، أوقفها من: الإعدادات ← خيارات المطوّر ← المفتاح في أعلى الصفحة.",
-            Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-            style = MaterialTheme.typography.bodyMedium,
-        )
     }
 }
 

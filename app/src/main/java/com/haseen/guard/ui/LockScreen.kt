@@ -155,7 +155,7 @@ fun FortressCard(actions: PolicyActions) {
             ToggleRow("منع تطبيقات VPN", "تطبيقات VPN (تغيير الشبكة أو الدولة) تتخطى الفلتر العائلي. أوقف هذا الخيار فقط إن كان عملك يحتاج VPN.", p.fortressBlockVpn) { on ->
                 actions.change { it.copy(fortressBlockVpn = on) }
             }
-            ToggleRow("منع خيارات المطوّر", "يمنع إيقاف الحماية بتوصيل الهاتف بكمبيوتر، ويجعل تطبيقات البنوك مثل إنستاباي تفتح (ترفض الفتح وخيارات المطوّر مفعّلة).", p.fortressBlockDebugging) { on ->
+            ToggleRow("منع خيارات المطوّر", "يمنع إيقاف الحماية بتوصيل الهاتف بكمبيوتر.", p.fortressBlockDebugging) { on ->
                 actions.change { it.copy(fortressBlockDebugging = on) }
             }
             if (!state.committed) {
