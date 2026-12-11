@@ -42,6 +42,9 @@ object FortressSetup {
 
     @Volatile
     private var busy = false
+
+    /** True while pairing or running the setup commands. */
+    val isBusy get() = busy
     @Volatile
     private var lastCode: String? = null
     /** "IP address & Port" from the Wireless debugging screen, used if network discovery finds nothing. */
@@ -146,6 +149,10 @@ object FortressSetup {
         val verdict = if (Fortress.isActive(context)) SetupOutput.Verdict.OWNER_SET else SetupOutput.verdict(owner).let {
             if (it == SetupOutput.Verdict.OWNER_SET || it == SetupOutput.Verdict.ALREADY_OWNER) SetupOutput.Verdict.FAILED else it
         }
+        // The self-repair grant runs first and doesn't need accounts removed, so it may have worked even when
+        // fortress mode didn't: say so, since it already lets Haseen lock Private DNS and developer options.
+        val repairOn = com.haseen.guard.web.PrivateDns.hasSecureSettings(context)
+        val repairNote = if (repairOn) "تم تفعيل الإصلاح التلقائي: حَصين يقفل DNS ويطفئ خيارات المطوّر بنفسه الآن. " else ""
         when (verdict) {
             SetupOutput.Verdict.OWNER_SET, SetupOutput.Verdict.ALREADY_OWNER -> {
                 // Developer options off as well: banking apps like InstaPay won't open while they're on. Wireless
@@ -165,14 +172,14 @@ object FortressSetup {
             SetupOutput.Verdict.ACCOUNTS -> {
                 val accounts = SetupOutput.accounts(shell(adb, "dumpsys account"))
                 set(Phase.NEEDS_ACCOUNTS_REMOVED,
-                    "أندرويد يرفض وضع الحصن ما دام على الهاتف حسابات. احذف هذه الحسابات مؤقتًا من الإعدادات ← الحسابات " +
+                    (if (repairOn) repairNote + "ولوضع الحصن الكامل: " else "") + "أندرويد يرفض وضع الحصن ما دام على الهاتف حسابات. احذف هذه الحسابات مؤقتًا من الإعدادات ← الحسابات " +
                         "(لا تُحذف بياناتك، وتعيد إضافتها بعد دقيقة)، ثم اضغط «حاول مرة أخرى».",
                     items = accounts.ifEmpty { listOf("كل الحسابات في الإعدادات ← المستخدمون والحسابات") }, detail = owner.trim())
             }
             SetupOutput.Verdict.USERS -> {
                 val users = SetupOutput.users(shell(adb, "pm list users"))
                 set(Phase.NEEDS_USERS_REMOVED,
-                    "يوجد على الهاتف أكثر من مستخدم (غالبًا «استنساخ التطبيقات» أو «المساحة الخاصة» أو «المجلد الآمن»). " +
+                    repairNote + "يوجد على الهاتف أكثر من مستخدم (غالبًا «استنساخ التطبيقات» أو «المساحة الخاصة» أو «المجلد الآمن»). " +
                         "أوقف استنساخ كل التطبيقات واحذف المستخدمين الإضافيين، ثم اضغط «حاول مرة أخرى».",
                     items = users, detail = owner.trim())
             }
@@ -180,7 +187,7 @@ object FortressSetup {
                 val tip = if (SetupOutput.needsPermissionMonitoringOff(owner) || SetupOutput.needsPermissionMonitoringOff(grant)) {
                     "في هواتف أوبو وريلمي ووان بلس: فعّل «تعطيل مراقبة الأذونات» في خيارات المطوّر، ثم «حاول مرة أخرى»."
                 } else "رفض أندرويد الأمر. الرسالة بالأسفل."
-                set(Phase.FAILED, tip, detail = owner.trim())
+                set(Phase.FAILED, repairNote + tip, detail = owner.trim())
             }
         }
     }
