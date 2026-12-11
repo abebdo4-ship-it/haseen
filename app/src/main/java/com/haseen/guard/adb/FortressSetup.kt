@@ -42,6 +42,9 @@ object FortressSetup {
 
     @Volatile
     private var busy = false
+
+    /** True while pairing or running the setup commands. */
+    val isBusy get() = busy
     @Volatile
     private var lastCode: String? = null
     /** "IP address & Port" from the Wireless debugging screen, used if network discovery finds nothing. */

@@ -16,10 +16,10 @@ class DevOptionsGuardTest {
         assertFalse(DevOptionsGuard.shouldTurnOff(locked = false, devOptionsOn = true, inSetupWindow = false))
     }
 
-    @Test fun fortressSetupWindowAllowsThemForFifteenMinutes() {
+    @Test fun fortressSetupWindowAllowsThemForThirtyMinutes() {
         assertFalse(DevOptionsGuard.shouldTurnOff(locked = true, devOptionsOn = true, inSetupWindow = true))
-        assertTrue(DevOptionsGuard.setupWindowOpen(t0 + 14 * min, t0))
-        assertFalse(DevOptionsGuard.setupWindowOpen(t0 + 15 * min, t0))
+        assertTrue(DevOptionsGuard.setupWindowOpen(t0 + 29 * min, t0))
+        assertFalse(DevOptionsGuard.setupWindowOpen(t0 + 30 * min, t0))
         assertFalse(DevOptionsGuard.setupWindowOpen(t0, 0))
     }
 

@@ -15,12 +15,12 @@ import com.haseen.guard.web.PrivateDns
  * come on. Needs the self-repair permission (WRITE_SECURE_SETTINGS); fortress mode blocks them outright.
  *
  * The one exception is fortress setup from the phone itself, which needs wireless debugging: pressing its start
- * button opens a short window, at most once a day, so the button can't be used to keep debugging on.
+ * button opens a 30-minute window (enough to remove accounts and retry), at most once a day, so the button can't be used to keep debugging on.
  */
 object DevOptionsGuard {
     private const val PREFS = "dev_options_guard"
     private const val KEY_SETUP_STARTED = "setup_started_ms"
-    const val SETUP_WINDOW_MS = 15 * 60_000L
+    const val SETUP_WINDOW_MS = 30 * 60_000L
     const val SETUP_EVERY_MS = 24 * 60 * 60_000L
     private const val ADB_WIFI_ENABLED = "adb_wifi_enabled"
 
@@ -65,7 +65,11 @@ object DevOptionsGuard {
         val locked = s.committed && !s.tamperShieldOff
         val now = System.currentTimeMillis()
         val window = setupWindowOpen(now, prefs(context).getLong(KEY_SETUP_STARTED, 0)) && !Fortress.isActive(context)
-        if (!shouldTurnOff(locked, anyOn(context), window)) return
+        // Never in the middle of the setup's own adb commands, which run over wireless debugging.
+        val setupRunning = com.haseen.guard.adb.FortressSetup.isBusy
+        if (!shouldTurnOff(locked, anyOn(context), window || setupRunning)) return
+        // Without the self-repair permission nothing is touched, so the first setup over wireless debugging
+        // (which is what grants it) always works.
         if (!PrivateDns.hasSecureSettings(context)) return
         val cr = context.contentResolver
         runCatching { Settings.Global.putInt(cr, ADB_WIFI_ENABLED, 0) }

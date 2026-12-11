@@ -265,7 +265,7 @@ private fun WirelessFortressSetup() {
                 "به يقفل حَصين DNS ويطفئ خيارات المطوّر بنفسه.")
             if (guardState().committed) {
                 Hint("الحماية شغالة، فحَصين يطفئ خيارات المطوّر بنفسه أول ما تتفعّل. اضغط «ابدأ» بالأسفل أولًا: " +
-                    "يسمح بها ١٥ دقيقة فقط للإعداد، ومرة واحدة في اليوم.")
+                    "يسمح بها ٣٠ دقيقة فقط للإعداد، ومرة واحدة في اليوم.")
             }
             StatusLine(guardOn, if (guardOn) "خدمة الحماية تعمل (مطلوبة لقراءة رمز الإقران)" else "شغّل خدمة الحماية أولًا")
             StatusLine(devOptions, "١. «خيارات المطوّر»: الإعدادات ← حول الهاتف ← الإصدار ← اضغط «رقم الإصدار» ٧ مرات")
@@ -301,7 +301,10 @@ private fun WirelessFortressSetup() {
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (status.phase in RETRYABLE) {
-                    FilledTonalButton(onClick = { FortressSetup.retry(ctx) }) { Text("حاول مرة أخرى") }
+                    FilledTonalButton(onClick = {
+                        if (DevOptionsGuard.openSetupWindow(ctx)) FortressSetup.retry(ctx)
+                        else android.widget.Toast.makeText(ctx, "انتهت مهلة الإعداد لليوم. جرّب بكرة.", android.widget.Toast.LENGTH_LONG).show()
+                    }) { Text("حاول مرة أخرى") }
                 }
             }
         }
