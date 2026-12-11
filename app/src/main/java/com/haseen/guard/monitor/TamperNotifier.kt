@@ -35,6 +35,7 @@ object TamperNotifier {
             .setStyle(NotificationCompat.BigTextStyle()
                 .bigText("توقفت خدمة الحماية. اضغط لفتح حَصين وإعادة تشغيلها."))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setOnlyAlertOnce(true)
             .setOngoing(true)
             .setAutoCancel(false)
             .setContentIntent(pi)
@@ -42,6 +43,34 @@ object TamperNotifier {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         nm.notify(NOTIFICATION_ID, notification)
     }
+
+    /** The self-repair permission was revoked from outside (a computer or Shizuku). */
+    fun showRepairLost(context: Context) {
+        ensureChannel(context)
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pi = PendingIntent.getActivity(context, 1, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
+            .setContentTitle("أحدهم سحب صلاحية حماية من حَصين")
+            .setContentText("حَصين لم يعد يستطيع إصلاح نفسه.")
+            .setStyle(NotificationCompat.BigTextStyle().bigText(
+                "سُحبت صلاحية الإصلاح التلقائي من خارج التطبيق، غالبًا من كمبيوتر أو Shizuku. " +
+                    "بدونها لا يعيد حَصين خدمة الحماية ولا DNS بنفسه. وضع الحصن المنيع يمنع هذا تمامًا."))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .setContentIntent(pi)
+            .build()
+        context.getSystemService(NotificationManager::class.java)?.notify(REPAIR_LOST_ID, notification)
+    }
+
+    fun dismissRepairLost(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.cancel(REPAIR_LOST_ID)
+    }
+
+    private const val REPAIR_LOST_ID = 9002
 
     fun dismiss(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return

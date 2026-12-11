@@ -122,14 +122,13 @@ fun LazyListScope.lockScreen(actions: PolicyActions) {
 fun FortressCard(actions: PolicyActions) {
     val ctx = LocalContext.current
     val state = guardState()
-    val p = state.policy
     val active = Fortress.isActive(ctx)
     val repair = PrivateDns.hasSecureSettings(ctx)
     SectionCard(
         "وضع الحصن المنيع",
         "أقوى حماية ممكنة على أندرويد. بعد تفعيله وبدء الحماية: لا يمكن حذف حَصين ولا فرض إيقافه ولا مسح بياناته، " +
             "ويُقفل إعداد DNS الخاص فلا يمكن تغييره، ويُمنع الوضع الآمن وإعادة الضبط من الإعدادات وإضافة مستخدمين أو " +
-            "وضع الضيف أو المساحة الخاصة، ويمكن منع تطبيقات VPN ووضع المطوّر. ولا يوجد أي زر لإلغائه بعد بدء الحماية.",
+            "وضع الضيف أو المساحة الخاصة، وتُمنع تطبيقات VPN ووضع المطوّر. ولا يوجد أي زر لإلغائه بعد بدء الحماية.",
         icon = Icons.Filled.Castle,
     ) {
         StatusLine(active, if (active) "وضع الحصن مفعّل" else "وضع الحصن غير مفعّل")
@@ -146,18 +145,15 @@ fun FortressCard(actions: PolicyActions) {
             Text(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) "أو من كمبيوتر" else "من كمبيوتر", style = MaterialTheme.typography.titleSmall)
             Hint(
                 "مرة واحدة من كمبيوتر عليه adb، والهاتف موصول بكابل USB و«تصحيح USB» مفعّل: احذف الحسابات مؤقتًا " +
-                    "(أندرويد يرفض التفعيل مع وجود حسابات)، ونفّذ الأمرين، ثم أعد إضافة حساباتك."
+                    "(أندرويد يرفض التفعيل مع وجود حسابات)، ونفّذ الأمرين، ثم أعد إضافة حساباتك. " +
+                    "وأسهل وقت للتفعيل: بعد إعادة ضبط المصنع وقبل إضافة أي حساب."
             )
             if (!active) CommandLine(Fortress.setupCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
             if (!repair) CommandLine(Fortress.grantCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
         }
         if (active) {
-            ToggleRow("منع تطبيقات VPN", "تطبيقات VPN (تغيير الشبكة أو الدولة) تتخطى الفلتر العائلي. أوقف هذا الخيار فقط إن كان عملك يحتاج VPN.", p.fortressBlockVpn) { on ->
-                actions.change { it.copy(fortressBlockVpn = on) }
-            }
-            ToggleRow("منع خيارات المطوّر", "يمنع إيقاف الحماية بتوصيل الهاتف بكمبيوتر.", p.fortressBlockDebugging) { on ->
-                actions.change { it.copy(fortressBlockDebugging = on) }
-            }
+            Hint("بعد بدء الحماية تُمنع دائمًا تطبيقات VPN وخيارات المطوّر (adb وتصحيح الأخطاء اللاسلكي وShizuku). " +
+                "أطفئ خيارات المطوّر بنفسك قبل «ابدأ الحماية» لو لم يطفئها حَصين، حتى لا تبقى مفعّلة وتزعج تطبيقات البنوك.")
             if (!state.committed) {
                 TextButton(onClick = {
                     actions.message(if (Fortress.remove(ctx, state)) "أُلغي وضع الحصن" else "تعذّر الإلغاء")

@@ -25,8 +25,8 @@ import java.util.concurrent.Executors
  *  - Chrome's own "secure DNS" and incognito are switched off through its managed settings, so Chrome can't
  *    go around the family filter.
  *
- * Once protection has started these are permanent: Haseen has no way to lift them. A factory reset from
- * the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
+ * Once protection has started these are permanent: Haseen has no way to lift them, by the person's own choice.
+ * A factory reset from the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
  * block that.
  */
 object Fortress {
@@ -46,6 +46,16 @@ object Fortress {
         // Android 14's app clone profile ("dual apps"): a cloned browser runs as a user the guard can't see into.
         // Hidden constant, so it's spelled out; a phone that doesn't know it just ignores it.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) add("no_add_clone_profile")
+        // Android 9 and 10 have no setUserControlDisabledPackages, so force stop and clear data are blocked for every
+        // app there; from Android 11 that is done for Haseen alone and other apps stay manageable.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) add(UserManager.DISALLOW_APPS_CONTROL)
+        // "Reset Wi-Fi, mobile and Bluetooth" also clears VPN and network settings.
+        add(UserManager.DISALLOW_NETWORK_RESET)
+    }
+
+    /** Runtime permissions Haseen needs; held as granted so they can't be switched off in Settings. */
+    private val PINNED_PERMISSIONS = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(android.Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun dpm(context: Context) = context.getSystemService(DevicePolicyManager::class.java)
@@ -80,22 +90,19 @@ object Fortress {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             dpm.setUserControlDisabledPackages(admin, listOf(context.packageName))
         }
+        // Once locked, VPN apps and debugging (adb, wireless debugging, Shizuku) are always blocked: either one can
+        // take protection apart. Developer options are switched off first where Haseen can, so the switch isn't
+        // left stuck on under the restriction; the restriction is added either way.
         val wanted = BASE_RESTRICTIONS.toMutableList()
-        if (p.fortressBlockVpn) wanted += UserManager.DISALLOW_CONFIG_VPN
-        if (p.fortressBlockDebugging) {
-            // Android hides the developer options switch under this restriction, so developer options are
-            // switched off first; if Haseen can't do that itself, the restriction waits until the person has.
-            if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
-            if (!developerOptionsOn(context)) wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
-        }
+        wanted += UserManager.DISALLOW_CONFIG_VPN
+        if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
+        wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
         val current = dpm.getUserRestrictions(admin)
         for (r in wanted) if (!current.getBoolean(r)) runCatching { dpm.addUserRestriction(admin, r) }
-        // Options that were off at the start stay off.
-        if (!p.fortressBlockVpn && current.getBoolean(UserManager.DISALLOW_CONFIG_VPN)) {
-            dpm.clearUserRestriction(admin, UserManager.DISALLOW_CONFIG_VPN)
-        }
-        if (UserManager.DISALLOW_DEBUGGING_FEATURES !in wanted && current.getBoolean(UserManager.DISALLOW_DEBUGGING_FEATURES)) {
-            dpm.clearUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
+        for (perm in PINNED_PERMISSIONS) runCatching {
+            if (dpm.getPermissionGrantState(admin, context.packageName, perm) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
+                dpm.setPermissionGrantState(admin, context.packageName, perm, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED)
+            }
         }
         if (p.requirePrivateDns) applyPrivateDns(context, p.privateDnsHost)
         if (p.tamperProtection) limitAccessibilityServices(context)
@@ -164,6 +171,9 @@ object Fortress {
             runCatching { dpm.setUserControlDisabledPackages(admin, emptyList()) }
         }
         runCatching { dpm.setPermittedAccessibilityServices(admin, null) }
+        for (perm in PINNED_PERMISSIONS) runCatching {
+            dpm.setPermissionGrantState(admin, context.packageName, perm, DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT)
+        }
         for (pkg in CHROME_PACKAGES) runCatching {
             if (!dpm.getApplicationRestrictions(admin, pkg).isEmpty) dpm.setApplicationRestrictions(admin, pkg, Bundle())
         }

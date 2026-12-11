@@ -102,6 +102,7 @@ class HaseenApp : Application() {
             while (isActive) {
                 store.tick()
                 checkServiceHealth()
+                runCatching { com.haseen.guard.monitor.GuardAlarms.check(this@HaseenApp) }
                 val now = SystemClock.elapsedRealtime()
                 val clock = store.state.value.clock
                 val due = if (clock.needsNetworkTime) 5 * 60_000L else 6 * 60 * 60_000L
