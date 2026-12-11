@@ -62,6 +62,7 @@ object GuardRepair {
 class GuardJob : JobService() {
     override fun onStartJob(params: JobParameters?): Boolean {
         runCatching { GuardRepair.enforceAll(this) }
+        runCatching { GuardAlarms.check(this) }
         return false
     }
 

@@ -55,18 +55,39 @@ object PolicyEngine {
         val unlock = state.unlock
             ?.let { it.copy(elapsedMs = it.elapsedMs + deltaMs) }
             ?.takeUnless { it.isExpired }
+        val exit = state.fortressExit
+            ?.let { it.copy(elapsedMs = it.elapsedMs + deltaMs) }
+            ?.takeUnless { it.isExpired }
         return state.copy(
             unlock = unlock,
+            fortressExit = exit,
             lockdownRemainingMs = (state.lockdownRemainingMs - deltaMs).coerceAtLeast(0),
         )
     }
+
+    /**
+     * Starts the long wait to leave fortress mode. Refused before protection starts (it can be left at once then)
+     * and during lockdown; a no-op if a request already exists.
+     */
+    fun requestFortressExit(state: GuardState): GuardState? {
+        if (!state.committed || state.lockdownRemainingMs > 0) return null
+        if (state.fortressExit != null) return state
+        return state.copy(fortressExit = FortressExitRequest())
+    }
+
+    /** Whether fortress mode may be left right now: during setup, or once an exit request has waited its time. */
+    fun fortressExitAllowed(state: GuardState) =
+        !state.committed || (state.fortressExit?.isReady == true && state.lockdownRemainingMs == 0L)
+
+    /** Cancels a pending exit request. */
+    fun cancelFortressExit(state: GuardState) = state.copy(fortressExit = null)
 
     /** Ends the setup phase. From here on, settings are locked. */
     fun commit(state: GuardState) = state.copy(committed = true, unlock = null)
 
     /** Lockdown can be started or extended at any time, never shortened. It cancels any unlock. */
     fun startLockdown(state: GuardState, durationMs: Long) =
-        state.copy(lockdownRemainingMs = maxOf(state.lockdownRemainingMs, durationMs), unlock = null)
+        state.copy(lockdownRemainingMs = maxOf(state.lockdownRemainingMs, durationMs), unlock = null, fortressExit = null)
 
     /** Records the finished streak as the best if it was longer, then starts a new one. */
     fun resetStreak(state: GuardState, nowWallMs: Long) = state.copy(

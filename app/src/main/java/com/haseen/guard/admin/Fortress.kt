@@ -8,6 +8,7 @@ import android.provider.Settings
 import android.os.UserManager
 import android.util.Log
 import com.haseen.guard.policy.GuardState
+import com.haseen.guard.policy.PolicyEngine
 import com.haseen.guard.policy.PrivateDnsProviders
 import java.util.concurrent.Executors
 
@@ -25,7 +26,9 @@ import java.util.concurrent.Executors
  *  - Chrome's own "secure DNS" and incognito are switched off through its managed settings, so Chrome can't
  *    go around the family filter.
  *
- * Once protection has started these are permanent: Haseen has no way to lift them. A factory reset from
+ * Once protection has started these stay on. The one way out is a request that waits seven days of real time
+ * (see [com.haseen.guard.policy.FortressExitRequest]) and then removes fortress mode; Haseen's other protection
+ * stays on after that, as it was before fortress mode. A factory reset from
  * the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
  * block that.
  */
@@ -46,6 +49,14 @@ object Fortress {
         // Android 14's app clone profile ("dual apps"): a cloned browser runs as a user the guard can't see into.
         // Hidden constant, so it's spelled out; a phone that doesn't know it just ignores it.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) add("no_add_clone_profile")
+        // Android 9 and 10 have no setUserControlDisabledPackages, so force stop and clear data are blocked for every
+        // app there; from Android 11 that is done for Haseen alone and other apps stay manageable.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) add(UserManager.DISALLOW_APPS_CONTROL)
+    }
+
+    /** Runtime permissions Haseen needs; held as granted so they can't be switched off in Settings. */
+    private val PINNED_PERMISSIONS = buildList {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) add(android.Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun dpm(context: Context) = context.getSystemService(DevicePolicyManager::class.java)
@@ -96,6 +107,11 @@ object Fortress {
         }
         if (UserManager.DISALLOW_DEBUGGING_FEATURES !in wanted && current.getBoolean(UserManager.DISALLOW_DEBUGGING_FEATURES)) {
             dpm.clearUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
+        }
+        for (perm in PINNED_PERMISSIONS) runCatching {
+            if (dpm.getPermissionGrantState(admin, context.packageName, perm) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
+                dpm.setPermissionGrantState(admin, context.packageName, perm, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED)
+            }
         }
         if (p.requirePrivateDns) applyPrivateDns(context, p.privateDnsHost)
         if (p.tamperProtection) limitAccessibilityServices(context)
@@ -164,6 +180,9 @@ object Fortress {
             runCatching { dpm.setUserControlDisabledPackages(admin, emptyList()) }
         }
         runCatching { dpm.setPermittedAccessibilityServices(admin, null) }
+        for (perm in PINNED_PERMISSIONS) runCatching {
+            dpm.setPermissionGrantState(admin, context.packageName, perm, DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT)
+        }
         for (pkg in CHROME_PACKAGES) runCatching {
             if (!dpm.getApplicationRestrictions(admin, pkg).isEmpty) dpm.setApplicationRestrictions(admin, pkg, Bundle())
         }
@@ -173,10 +192,13 @@ object Fortress {
         }
     }
 
-    /** Ends fortress mode. Only possible during setup, before protection starts. */
+    /**
+     * Ends fortress mode: at once during setup, and after protection has started only once an exit request has
+     * waited its seven days ([PolicyEngine.fortressExitAllowed]).
+     */
     fun remove(context: Context, state: GuardState): Boolean {
         if (!isActive(context)) return true
-        if (state.committed) return false
+        if (!PolicyEngine.fortressExitAllowed(state)) return false
         release(context)
         @Suppress("DEPRECATION")
         return runCatching { dpm(context).clearDeviceOwnerApp(context.packageName) }.isSuccess && !isActive(context)

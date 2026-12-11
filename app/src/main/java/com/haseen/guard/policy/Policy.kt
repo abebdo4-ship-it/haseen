@@ -193,6 +193,24 @@ data class UnlockRequest(
     }
 }
 
+/**
+ * A request to leave fortress mode (device owner) after protection has started. It waits [WAIT_MS] of verified
+ * real time, then stays ready for [READY_MS]; if it isn't used by then it lapses and has to start over. Long on
+ * purpose: it is the way out if the phone ever needs it, not something a weak moment can use.
+ */
+@Serializable
+data class FortressExitRequest(val elapsedMs: Long = 0) {
+    val remainingWaitMs get() = (WAIT_MS - elapsedMs).coerceAtLeast(0)
+    val isReady get() = elapsedMs in WAIT_MS until WAIT_MS + READY_MS
+    val isExpired get() = elapsedMs >= WAIT_MS + READY_MS
+    val readyRemainingMs get() = (WAIT_MS + READY_MS - elapsedMs).coerceAtLeast(0)
+
+    companion object {
+        const val WAIT_MS = 7 * 24 * 60 * 60_000L
+        const val READY_MS = 24 * 60 * 60_000L
+    }
+}
+
 @Serializable
 data class TamperEvent(val timeMs: Long, val reason: String)
 
@@ -205,6 +223,8 @@ data class GuardState(
     val policy: Policy = Policy(),
     /** Unlock for small false-alarm fixes only (see [Policy.adjustableWeakeningsFrom]). */
     val unlock: UnlockRequest? = null,
+    /** A pending request to leave fortress mode, or null. */
+    val fortressExit: FortressExitRequest? = null,
     val lockdownRemainingMs: Long = 0,
     val pinHash: String? = null,
     val streakStartWallMs: Long = 0,
