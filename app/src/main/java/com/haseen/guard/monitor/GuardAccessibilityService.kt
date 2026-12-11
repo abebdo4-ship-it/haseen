@@ -92,6 +92,10 @@ class GuardAccessibilityService : AccessibilityService() {
     private val appLabel by lazy { getString(R.string.app_name) }
 
     private var tamperCheckPosted = false
+    /** Undoes a Private DNS change or a new VPN the moment Android reports it. */
+    private var dnsWatch: android.net.ConnectivityManager.NetworkCallback? = null
+    /** The locked screen sits in a window that isn't in front (split screen, pop-up window, under a floating bubble). */
+    private var lockedBehind = false
     private var shieldSince = 0L
     /** Raised by a tap on Haseen's name: hold the shield until the screen that tap opens can be judged. */
     private var awaitingNextScreen = false
@@ -124,6 +128,23 @@ class GuardAccessibilityService : AccessibilityService() {
         app.startClock()
         handler.post(scanLoop)
         handler.post(watchdog)
+        dnsWatch = PrivateDns.watch(this) { handler.post { runCatching { onDnsChanged() } } }
+    }
+
+    /** Private DNS, a VPN or the network changed: put the family filter back, and stop the browser in front if it can't be. */
+    private fun onDnsChanged() {
+        val s = app.store.state.value
+        if (!s.committed || !s.policy.requirePrivateDns) return
+        if (privateDnsOk(s.policy)) return
+        val pkg = foreground ?: return
+        if (overlay.isShowing || !browsers.isBrowser(pkg) || isMoneyApp(pkg)) return
+        handler.postDelayed({
+            if (foreground == pkg && !overlay.isShowing && !privateDnsOk(policy)) {
+                val dns = PrivateDns.status(this)
+                block(BlockKind.DNS_OFF, label(pkg), pkg, "تغيّر DNS أو بدأ VPN والمتصفح مفتوح",
+                    mapOf("dnsActive" to "${dns.active}", "dnsHost" to "${dns.host}", "vpn" to "${dns.vpn}"))
+            }
+        }, DNS_RECHECK_MS)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -177,6 +198,8 @@ class GuardAccessibilityService : AccessibilityService() {
         if (::overlay.isInitialized) overlay.dismiss()
         if (::gaze.isInitialized) gaze.clear()
         if (::shield.isInitialized) shield.hide()
+        PrivateDns.unwatch(this, dnsWatch)
+        dnsWatch = null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) scanner?.close()
         super.onDestroy()
     }
@@ -190,6 +213,9 @@ class GuardAccessibilityService : AccessibilityService() {
         if (pkg in p.blockedApps && pkg !in essential && pkg !in p.neverBlockApps) {
             return block(BlockKind.APP, label(pkg), pkg, "في قائمة التطبيقات المحظورة")
         }
+        if (pkg in TamperGuard.TAMPER_TOOLS && tamperLocked()) {
+            return block(BlockKind.APP, label(pkg), pkg, "أداة تستطيع إيقاف حَصين من خارج الإعدادات")
+        }
         if (isMoneyApp(pkg)) return
         if (browsers.isBrowser(pkg)) {
             if (p.blockUnsupportedBrowsers && !browsers.isSupported(pkg)) {
@@ -202,7 +228,7 @@ class GuardAccessibilityService : AccessibilityService() {
                         val dns = PrivateDns.status(this)
                         block(BlockKind.DNS_OFF, label(pkg), pkg, "DNS العائلي لم يكن يعمل عند فتح المتصفح",
                             mapOf("dnsOnline" to "${dns.online}", "dnsActive" to "${dns.active}", "dnsHost" to "${dns.host}",
-                                "expectedHost" to policy.privateDnsHost))
+                                "expectedHost" to policy.privateDnsHost, "vpn" to "${dns.vpn}"))
                     }
                 }, DNS_RECHECK_MS)
             }
@@ -230,13 +256,10 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun checkActiveWindow() {
         if (overlay.isShowing || shield.isShowing) return
+        findLockedScreen()?.let { return onLockedScreen(it) }
         val root = rootInActiveWindow ?: return
         val pkg = root.packageName?.toString() ?: return
-        if (pkg == packageName) return
-        if (pkg in TamperGuard.GUARDED_PACKAGES) {
-            if (isLockedScreen(root, pkg)) onLockedScreen(pkg)
-            return
-        }
+        if (pkg == packageName || pkg in TamperGuard.GUARDED_PACKAGES) return
         if (isIgnored(pkg) || isMoneyApp(pkg)) return
         val p = policy
 
@@ -440,7 +463,7 @@ class GuardAccessibilityService : AccessibilityService() {
         override fun run() {
             runCatching {
                 val s = app.store.state.value
-                if (!s.settingsEditable && s.policy.requirePrivateDns) PrivateDns.enforce(this@GuardAccessibilityService, s.policy.privateDnsHost)
+                if (s.committed && s.policy.requirePrivateDns) PrivateDns.enforce(this@GuardAccessibilityService, s.policy.privateDnsHost)
                 if (++watchdogTicks % 10 == 0) {
                     browsers.refresh()
                     refreshPackageSets()
@@ -609,23 +632,11 @@ class GuardAccessibilityService : AccessibilityService() {
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
                 awaitingNextScreen = false
                 // Check synchronously: show shield immediately on sensitive screen to close the tap gap.
-                val root = frontRoot()
-                val rootPkg = root?.packageName?.toString()
-                if (root != null && rootPkg != null && isLockedScreen(root, rootPkg)) {
-                    onLockedScreen(rootPkg)
-                } else {
-                    checkTamperNow()
-                }
+                findLockedScreen()?.let { onLockedScreen(it) } ?: checkTamperNow()
             }
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> if (event.contentChangeTypes and PANE_CHANGES != 0) {
                 awaitingNextScreen = false
-                val root = frontRoot()
-                val rootPkg = root?.packageName?.toString()
-                if (root != null && rootPkg != null && isLockedScreen(root, rootPkg)) {
-                    onLockedScreen(rootPkg)
-                } else {
-                    checkTamperNow()
-                }
+                findLockedScreen()?.let { onLockedScreen(it) } ?: checkTamperNow()
             }
         }
     }
@@ -680,17 +691,48 @@ class GuardAccessibilityService : AccessibilityService() {
 
     /** The app window in front. Touching the shield can make it the "active" window, so look past it. */
     private fun frontRoot(): AccessibilityNodeInfo? {
-        rootInActiveWindow?.takeIf { it.packageName?.toString() != packageName }?.let { return it }
-        return windows.asSequence()
+        val appWindows = runCatching { windows }.getOrDefault(emptyList())
             .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
-            .mapNotNull { it.root }
-            .firstOrNull { it.packageName?.toString() != packageName }
+        // The active window only counts when it is an app window: a floating bubble or another app's overlay
+        // can be "active" while Settings is open right under it.
+        appWindows.firstOrNull { it.isActive }?.root?.takeIf { it.packageName?.toString() != packageName }?.let { return it }
+        return appWindows.asSequence().mapNotNull { it.root }.firstOrNull { it.packageName?.toString() != packageName }
+            ?: rootInActiveWindow?.takeIf { it.packageName?.toString() != packageName }
+    }
+
+    /**
+     * Every window on screen from Settings, an installer or another guarded package. Split screen, pop-up
+     * (floating) windows and apps that draw over others can leave a screen that stops Haseen open behind
+     * something else, so all of them are judged, not just the one in front.
+     */
+    private fun guardedWindows(): List<AccessibilityWindowInfo> = runCatching { windows }.getOrDefault(emptyList())
+        .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION || it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
+        .filter { w -> w.root?.packageName?.toString()?.let { it in TamperGuard.GUARDED_PACKAGES } == true }
+
+    /** The package of an open screen that can switch Haseen off, in front or not; null if there is none. */
+    private fun findLockedScreen(): String? {
+        if (!tamperLocked()) return null
+        val front = frontRoot()
+        val frontPkg = front?.packageName?.toString()
+        if (front != null && frontPkg != null && isLockedScreen(front, frontPkg)) {
+            lockedBehind = false
+            return frontPkg
+        }
+        for (w in guardedWindows()) {
+            val root = w.root ?: continue
+            if (root == front) continue
+            val pkg = root.packageName?.toString() ?: continue
+            if (isLockedScreen(root, pkg)) {
+                // Back only reaches the focused window; anything else needs Settings reset or Home.
+                lockedBehind = !(w.isActive || w.isFocused)
+                return pkg
+            }
+        }
+        return null
     }
 
     private fun evaluateTamper() {
-        val root = frontRoot()
-        val pkg = root?.packageName?.toString()
-        if (root != null && pkg != null && isLockedScreen(root, pkg)) return onLockedScreen(pkg)
+        findLockedScreen()?.let { return onLockedScreen(it) }
         if (!shield.isShowing) {
             // The shield can fail to show; still start the next block afresh (Back count, logging).
             resetBlockState()
@@ -734,11 +776,12 @@ class GuardAccessibilityService : AccessibilityService() {
         if (now - lastShieldActionAt >= SHIELD_ACTION_SPACING_MS) {
             lastShieldActionAt = now
             when {
-                shieldBacks < MAX_SETTINGS_BACKS -> {
+                shieldBacks < MAX_SETTINGS_BACKS && !lockedBehind -> {
                     shieldBacks++
                     performGlobalAction(GLOBAL_ACTION_BACK)
                 }
                 !shieldReset && pkg == SETTINGS_PACKAGE -> {
+                    // Also the way out when the screen is behind another window: it moves Settings itself off the page.
                     shieldReset = true
                     val reset = Intent(Settings.ACTION_SETTINGS)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

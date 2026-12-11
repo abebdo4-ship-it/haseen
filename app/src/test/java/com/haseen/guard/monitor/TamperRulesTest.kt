@@ -161,4 +161,28 @@ class TamperRulesTest {
         val page = listOf(t("Network & internet"), t("Private DNS"), t("family-filter-dns.cleanbrowsing.org"))
         assertFalse(sensitive(page, host = "family-filter-dns.cleanbrowsing.org"))
     }
+    private fun radio(s: String) = NodeFacts(text = s, description = null, checkable = true)
+    private val familyHost = "family.cloudflare-dns.com"
+
+    @Test fun privateDnsDialogIsBlockedEvenWithoutTheHostnameField() {
+        val dialog = listOf(t("Private DNS"), radio("Off"), radio("Automatic"), radio("Private DNS provider hostname"), t("Save"))
+        assertTrue(sensitive(dialog, host = familyHost))
+        val arabic = listOf(t("نظام أسماء النطاقات الخاص"), radio("إيقاف"), radio("تلقائي"), t("حفظ"))
+        assertTrue(sensitive(arabic, host = familyHost))
+    }
+
+    @Test fun privateDnsPageIsBlockedByTitle() {
+        assertEquals(TamperRules.Reason.DNS_SCREEN,
+            TamperRules.reason(listOf(t("Hostname")), "Private DNS", "NoXXX", familyHost, settings))
+    }
+
+    @Test fun networkPageListingPrivateDnsIsAllowed() {
+        val page = listOf(t("Network & internet"), t("Airplane mode"), radio("Off"), t("Private DNS"), t(familyHost))
+        assertFalse(sensitive(page, title = "Network & internet", host = familyHost))
+    }
+
+    @Test fun privateDnsIsOnlyGuardedWhenRequired() {
+        val dialog = listOf(t("Private DNS"), radio("Off"), radio("Automatic"))
+        assertFalse(sensitive(dialog, title = "Private DNS", host = null))
+    }
 }
