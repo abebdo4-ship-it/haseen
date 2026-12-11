@@ -40,6 +40,21 @@ object TamperGuard {
     )
 
     /**
+     * Apps whose whole purpose is running adb-level commands on the phone (force-stop, disable, change
+     * secure settings), which would switch Haseen off without ever opening Settings. Blocked like a
+     * blocked app while protection is locked.
+     */
+    val TAMPER_TOOLS = setOf(
+        "moe.shizuku.privileged.api",          // Shizuku
+        "io.github.muntashirakon.AppManager",  // App Manager (force-stop / disable through adb or Shizuku)
+        "com.draco.ladb",                      // LADB
+        "in.hridayan.ashell",                  // aShell
+        "com.aistra.hail",                     // Hail (freezes apps)
+        "com.catchingnow.icebox",              // Ice Box (freezes apps)
+        "com.samolego.canta",                  // Canta (uninstalls apps through Shizuku)
+    )
+
+    /**
      * A short pass for a system screen Haseen itself opens during setup. Each kind only relaxes the
      * check it needs, so the pass can't be used to reach other screens.
      */

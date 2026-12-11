@@ -56,6 +56,22 @@ object TamperRules {
         "مشرف الجهاز", "مشرفي الجهاز", "مشرفو الجهاز", "تطبيقات المشرف", "مسؤول الجهاز", "مسؤولي الجهاز",
     ).map { ArabicText.normalize(it) }
 
+    /** Names (normalized) of Android's Private DNS setting, in English and Arabic. */
+    val PRIVATE_DNS_NAMES: List<String> = listOf(
+        "private dns", "dns الخاص", "dns خاص", "نظام اسماء النطاقات الخاص", "نظام أسماء النطاقات الخاص", "نظام اسم النطاق الخاص",
+    ).map { ArabicText.normalize(it) }
+
+    /** The choices (normalized) on the Private DNS page: picking any of them can switch the filter off. */
+    val PRIVATE_DNS_MODES: Set<String> = setOf(
+        "off", "automatic", "private dns provider hostname",
+        "إيقاف", "متوقف", "غير مفعل", "تلقائي", "اسم مضيف مزود dns الخاص", "اسم مضيف مقدم dns الخاص",
+    ).map { ArabicText.normalize(it) }.toSet()
+
+    fun namesPrivateDns(text: CharSequence?): Boolean {
+        val t = text?.let(ArabicText::normalize) ?: return false
+        return PRIVATE_DNS_NAMES.any { it in t }
+    }
+
     val INSTALLER_PACKAGES = setOf(
         "com.android.packageinstaller",
         "com.google.android.packageinstaller",
@@ -71,6 +87,7 @@ object TamperRules {
         TITLE("Screen title names Haseen", "عنوان الشاشة باسم حَصين"),
         TOGGLE("A switch is labelled with Haseen's name", "مفتاح تشغيل/إيقاف حَصين"),
         DNS_FIELD("Private DNS hostname field", "إعداد DNS الخاص"),
+        DNS_SCREEN("Private DNS setting (title or its Off / Automatic choices)", "صفحة DNS الخاص"),
         ACTION_BUTTON("Stop / uninstall / clear button on a page about Haseen", "زر إيقاف أو حذف أو مسح بيانات حَصين"),
         INSTALLER("Uninstall prompt for Haseen (install and update prompts are allowed)", "طلب إلغاء تثبيت حَصين"),
         ADMIN_LIST("Device admin apps list showing Haseen", "قائمة تطبيقات مشرف الجهاز"),
@@ -160,7 +177,12 @@ object TamperRules {
         private var uninstallText = false
         private val adminList = windowTitle?.let(ArabicText::normalize)?.let { t -> ADMIN_LIST_TITLES.any { it in t } } == true
 
+        private var dnsNamed = false
+        /** Distinct Private DNS choices seen; two are needed, so a lone On/Off switch elsewhere never counts. */
+        private val dnsModes = HashSet<String>()
+
         var reason: Reason? = Reason.TITLE.takeIf { mentions(windowTitle, appLabel) }
+            ?: Reason.DNS_SCREEN.takeIf { host != null && namesPrivateDns(windowTitle) }
             private set
         val sensitive get() = reason != null
 
@@ -173,6 +195,13 @@ object TamperRules {
             if (reason == null && host != null && n.editable && n.text?.lowercase()?.contains(host) == true) reason = Reason.DNS_FIELD
             val text = n.text?.let(ArabicText::normalize)?.trim()
             val desc = n.description?.let(ArabicText::normalize)?.trim()
+            if (host != null) {
+                // The Private DNS page or dialog: its name plus its Off / Automatic / hostname choices. Phones
+                // that show the hostname field only after "hostname" is picked are caught here too.
+                if (namesPrivateDns(n.text) || namesPrivateDns(n.description)) dnsNamed = true
+                if (n.checkable) listOfNotNull(text, desc).filter { it in PRIVATE_DNS_MODES }.forEach(dnsModes::add)
+                if (reason == null && dnsNamed && dnsModes.size >= 2) reason = Reason.DNS_SCREEN
+            }
             if (text in DANGEROUS_ACTIONS || desc in DANGEROUS_ACTIONS) dangerousAction = true
             if (listOfNotNull(text, desc).any { t -> UNINSTALL_MARKS.any { it in t } }) uninstallText = true
             if (reason == null && labelSeen) {

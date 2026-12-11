@@ -3,6 +3,8 @@ package com.haseen.guard.admin
 import android.app.admin.DevicePolicyManager
 import android.content.Context
 import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
 import android.os.UserManager
 import android.util.Log
 import com.haseen.guard.policy.GuardState
@@ -17,7 +19,11 @@ import java.util.concurrent.Executors
  *  - the app can't be uninstalled, force-stopped or have its data cleared (Android 11+),
  *  - Private DNS is locked to the family filter: the Private DNS screen is greyed out (Android 10+),
  *  - safe mode, factory reset from Settings, new users and guest mode are blocked,
- *  - optionally VPN apps and USB debugging (adb) are blocked too.
+ *  - optionally VPN apps and USB debugging (adb) are blocked too,
+ *  - no new accessibility service can be switched on (auto-clickers and "assistant" apps that tap through
+ *    Settings faster than the guard can close it),
+ *  - Chrome's own "secure DNS" and incognito are switched off through its managed settings, so Chrome can't
+ *    go around the family filter.
  *
  * Once protection has started these are permanent: Haseen has no way to lift them. A factory reset from
  * the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
@@ -90,6 +96,48 @@ object Fortress {
             dpm.clearUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
         }
         if (p.requirePrivateDns) applyPrivateDns(context, p.privateDnsHost)
+        if (p.tamperProtection) limitAccessibilityServices(context)
+        if (p.requirePrivateDns) lockBrowserDns(context)
+    }
+
+    /**
+     * Only Haseen (and Android's own services, which this never limits) may be switched on as an accessibility
+     * service. Android refuses a list that leaves out a third-party service that is already on, so those are
+     * kept rather than leaving the whole limit off; nothing new can be added either way.
+     */
+    private fun limitAccessibilityServices(context: Context) {
+        val dpm = dpm(context)
+        val admin = GuardAdminReceiver.component(context)
+        val current = runCatching { dpm.getPermittedAccessibilityServices(admin) }.getOrNull()
+        val own = listOf(context.packageName)
+        if (current != null && current.toSet() == own.toSet()) return
+        if (runCatching { dpm.setPermittedAccessibilityServices(admin, own) }.getOrDefault(false)) return
+        val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+            .orEmpty().split(':').mapNotNull { it.substringBefore('/').takeIf(String::isNotBlank) }
+        val wanted = (own + enabled).distinct()
+        if (current?.toSet() != wanted.toSet()) runCatching { dpm.setPermittedAccessibilityServices(admin, wanted) }
+    }
+
+    /** Chrome builds that read Android managed settings (Chrome's own enterprise policy names). */
+    private val CHROME_PACKAGES = listOf("com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary")
+
+    /**
+     * Chrome's "Use secure DNS" sends lookups to a resolver of its choosing over HTTPS, past Private DNS, and its
+     * incognito tabs can't be read by the guard. Both are switched off through Chrome's managed settings.
+     */
+    private fun lockBrowserDns(context: Context) {
+        val dpm = dpm(context)
+        val admin = GuardAdminReceiver.component(context)
+        for (pkg in CHROME_PACKAGES) {
+            runCatching {
+                val now = dpm.getApplicationRestrictions(admin, pkg)
+                if (now.getString("DnsOverHttpsMode") == "off" && now.getInt("IncognitoModeAvailability", -1) == 1) return@runCatching
+                dpm.setApplicationRestrictions(admin, pkg, Bundle().apply {
+                    putString("DnsOverHttpsMode", "off")
+                    putInt("IncognitoModeAvailability", 1)
+                })
+            }
+        }
     }
 
     fun developerOptionsOn(context: Context) = runCatching {
@@ -112,6 +160,10 @@ object Fortress {
         runCatching { dpm.setUninstallBlocked(admin, context.packageName, false) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             runCatching { dpm.setUserControlDisabledPackages(admin, emptyList()) }
+        }
+        runCatching { dpm.setPermittedAccessibilityServices(admin, null) }
+        for (pkg in CHROME_PACKAGES) runCatching {
+            if (!dpm.getApplicationRestrictions(admin, pkg).isEmpty) dpm.setApplicationRestrictions(admin, pkg, Bundle())
         }
         val current = runCatching { dpm.getUserRestrictions(admin) }.getOrNull() ?: return
         for (r in BASE_RESTRICTIONS + UserManager.DISALLOW_CONFIG_VPN + UserManager.DISALLOW_DEBUGGING_FEATURES) {

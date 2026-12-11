@@ -4,6 +4,9 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.LinkProperties
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.provider.Settings
 import com.haseen.guard.admin.Fortress
 import com.haseen.guard.policy.PrivateDnsProviders
@@ -14,15 +17,42 @@ import com.haseen.guard.policy.PrivateDnsProviders
  * count: any other hostname, a normal resolver like dns.google included, is treated as "off".
  */
 object PrivateDns {
-    data class Status(val online: Boolean, val active: Boolean, val host: String?) {
-        val filtering get() = active && PrivateDnsProviders.isApproved(host)
+    /**
+     * [vpn]: a VPN is carrying the traffic. DNS changer apps (and most VPNs) are VPNs that answer DNS
+     * themselves, so the family filter can be skipped even while Private DNS still reads as set. A VPN
+     * therefore counts as "filter off".
+     */
+    data class Status(val online: Boolean, val active: Boolean, val host: String?, val vpn: Boolean = false) {
+        val filtering get() = active && PrivateDnsProviders.isApproved(host) && !vpn
     }
 
     fun status(context: Context): Status {
         val cm = context.getSystemService(ConnectivityManager::class.java)
         val net = cm.activeNetwork ?: return Status(online = false, active = false, host = null)
-        val lp = cm.getLinkProperties(net) ?: return Status(online = true, active = false, host = null)
-        return Status(online = true, active = lp.isPrivateDnsActive, host = lp.privateDnsServerName)
+        val vpn = runCatching { cm.getNetworkCapabilities(net)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
+            .getOrDefault(false)
+        val lp = cm.getLinkProperties(net) ?: return Status(online = true, active = false, host = null, vpn = vpn)
+        return Status(online = true, active = lp.isPrivateDnsActive, host = lp.privateDnsServerName, vpn = vpn)
+    }
+
+    /**
+     * Calls [onChange] whenever the DNS setup can have changed (Private DNS switched, a VPN started, a new
+     * network), so a change is undone in moments instead of at the next periodic check. Returns the callback
+     * to pass to [unwatch].
+     */
+    fun watch(context: Context, onChange: () -> Unit): ConnectivityManager.NetworkCallback? {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return null
+        val cb = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) = onChange()
+            override fun onLinkPropertiesChanged(network: Network, lp: LinkProperties) = onChange()
+            override fun onCapabilitiesChanged(network: Network, caps: NetworkCapabilities) = onChange()
+        }
+        return runCatching { cm.registerDefaultNetworkCallback(cb); cb }.getOrNull()
+    }
+
+    fun unwatch(context: Context, cb: ConnectivityManager.NetworkCallback?) {
+        cb ?: return
+        runCatching { context.getSystemService(ConnectivityManager::class.java)?.unregisterNetworkCallback(cb) }
     }
 
     /** Offline counts as OK: with no network there is nothing to filter. */
