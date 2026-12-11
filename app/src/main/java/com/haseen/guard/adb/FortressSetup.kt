@@ -169,7 +169,7 @@ object FortressSetup {
             SetupOutput.Verdict.ACCOUNTS -> {
                 val accounts = SetupOutput.accounts(shell(adb, "dumpsys account"))
                 set(Phase.NEEDS_ACCOUNTS_REMOVED,
-                    repairNote + "ولوضع الحصن الكامل: أندرويد يرفض وضع الحصن ما دام على الهاتف حسابات. احذف هذه الحسابات مؤقتًا من الإعدادات ← الحسابات " +
+                    (if (repairOn) repairNote + "ولوضع الحصن الكامل: " else "") + "أندرويد يرفض وضع الحصن ما دام على الهاتف حسابات. احذف هذه الحسابات مؤقتًا من الإعدادات ← الحسابات " +
                         "(لا تُحذف بياناتك، وتعيد إضافتها بعد دقيقة)، ثم اضغط «حاول مرة أخرى».",
                     items = accounts.ifEmpty { listOf("كل الحسابات في الإعدادات ← المستخدمون والحسابات") }, detail = owner.trim())
             }
