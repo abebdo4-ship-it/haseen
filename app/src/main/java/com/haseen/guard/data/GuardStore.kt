@@ -88,16 +88,6 @@ class GuardStore(private val context: Context) {
 
     fun relock() = update { PolicyEngine.relock(it) }
 
-    /** Returns false if leaving fortress mode can't be requested right now (setup mode or lockdown). */
-    fun requestFortressExit(): Boolean {
-        tick()
-        var ok = false
-        update { s -> PolicyEngine.requestFortressExit(s)?.also { ok = true } ?: s }
-        return ok
-    }
-
-    fun cancelFortressExit() = update { PolicyEngine.cancelFortressExit(it) }
-
     fun commit() = update { PolicyEngine.commit(it) }
 
     fun finishOnboarding() = update { it.copy(onboardingDone = true) }

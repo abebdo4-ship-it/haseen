@@ -8,7 +8,6 @@ import android.provider.Settings
 import android.os.UserManager
 import android.util.Log
 import com.haseen.guard.policy.GuardState
-import com.haseen.guard.policy.PolicyEngine
 import com.haseen.guard.policy.PrivateDnsProviders
 import java.util.concurrent.Executors
 
@@ -26,10 +25,8 @@ import java.util.concurrent.Executors
  *  - Chrome's own "secure DNS" and incognito are switched off through its managed settings, so Chrome can't
  *    go around the family filter.
  *
- * Once protection has started these stay on. The one way out is a request that waits seven days of real time
- * (see [com.haseen.guard.policy.FortressExitRequest]) and then removes fortress mode; Haseen's other protection
- * stays on after that, as it was before fortress mode. A factory reset from
- * the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
+ * Once protection has started these are permanent: Haseen has no way to lift them, by the person's own choice.
+ * A factory reset from the phone's recovery menu (which wipes everything) always stays possible; Android doesn't let any app
  * block that.
  */
 object Fortress {
@@ -52,6 +49,8 @@ object Fortress {
         // Android 9 and 10 have no setUserControlDisabledPackages, so force stop and clear data are blocked for every
         // app there; from Android 11 that is done for Haseen alone and other apps stay manageable.
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) add(UserManager.DISALLOW_APPS_CONTROL)
+        // "Reset Wi-Fi, mobile and Bluetooth" also clears VPN and network settings.
+        add(UserManager.DISALLOW_NETWORK_RESET)
     }
 
     /** Runtime permissions Haseen needs; held as granted so they can't be switched off in Settings. */
@@ -91,23 +90,15 @@ object Fortress {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             dpm.setUserControlDisabledPackages(admin, listOf(context.packageName))
         }
+        // Once locked, VPN apps and debugging (adb, wireless debugging, Shizuku) are always blocked: either one can
+        // take protection apart. Developer options are switched off first where Haseen can, so the switch isn't
+        // left stuck on under the restriction; the restriction is added either way.
         val wanted = BASE_RESTRICTIONS.toMutableList()
-        if (p.fortressBlockVpn) wanted += UserManager.DISALLOW_CONFIG_VPN
-        if (p.fortressBlockDebugging) {
-            // Android hides the developer options switch under this restriction, so developer options are
-            // switched off first; if Haseen can't do that itself, the restriction waits until the person has.
-            if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
-            if (!developerOptionsOn(context)) wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
-        }
+        wanted += UserManager.DISALLOW_CONFIG_VPN
+        if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
+        wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
         val current = dpm.getUserRestrictions(admin)
         for (r in wanted) if (!current.getBoolean(r)) runCatching { dpm.addUserRestriction(admin, r) }
-        // Options that were off at the start stay off.
-        if (!p.fortressBlockVpn && current.getBoolean(UserManager.DISALLOW_CONFIG_VPN)) {
-            dpm.clearUserRestriction(admin, UserManager.DISALLOW_CONFIG_VPN)
-        }
-        if (UserManager.DISALLOW_DEBUGGING_FEATURES !in wanted && current.getBoolean(UserManager.DISALLOW_DEBUGGING_FEATURES)) {
-            dpm.clearUserRestriction(admin, UserManager.DISALLOW_DEBUGGING_FEATURES)
-        }
         for (perm in PINNED_PERMISSIONS) runCatching {
             if (dpm.getPermissionGrantState(admin, context.packageName, perm) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
                 dpm.setPermissionGrantState(admin, context.packageName, perm, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED)
@@ -192,13 +183,10 @@ object Fortress {
         }
     }
 
-    /**
-     * Ends fortress mode: at once during setup, and after protection has started only once an exit request has
-     * waited its seven days ([PolicyEngine.fortressExitAllowed]).
-     */
+    /** Ends fortress mode. Only possible during setup, before protection starts. */
     fun remove(context: Context, state: GuardState): Boolean {
         if (!isActive(context)) return true
-        if (!PolicyEngine.fortressExitAllowed(state)) return false
+        if (state.committed) return false
         release(context)
         @Suppress("DEPRECATION")
         return runCatching { dpm(context).clearDeviceOwnerApp(context.packageName) }.isSuccess && !isActive(context)

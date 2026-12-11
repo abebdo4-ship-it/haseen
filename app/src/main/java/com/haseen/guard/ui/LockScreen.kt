@@ -122,14 +122,13 @@ fun LazyListScope.lockScreen(actions: PolicyActions) {
 fun FortressCard(actions: PolicyActions) {
     val ctx = LocalContext.current
     val state = guardState()
-    val p = state.policy
     val active = Fortress.isActive(ctx)
     val repair = PrivateDns.hasSecureSettings(ctx)
     SectionCard(
         "وضع الحصن المنيع",
         "أقوى حماية ممكنة على أندرويد. بعد تفعيله وبدء الحماية: لا يمكن حذف حَصين ولا فرض إيقافه ولا مسح بياناته، " +
             "ويُقفل إعداد DNS الخاص فلا يمكن تغييره، ويُمنع الوضع الآمن وإعادة الضبط من الإعدادات وإضافة مستخدمين أو " +
-            "وضع الضيف أو المساحة الخاصة، ويمكن منع تطبيقات VPN ووضع المطوّر. وبعد بدء الحماية لا يُلغى إلا بطلب ينتظر ٧ أيام كاملة.",
+            "وضع الضيف أو المساحة الخاصة، وتُمنع تطبيقات VPN ووضع المطوّر. ولا يوجد أي زر لإلغائه بعد بدء الحماية.",
         icon = Icons.Filled.Castle,
     ) {
         StatusLine(active, if (active) "وضع الحصن مفعّل" else "وضع الحصن غير مفعّل")
@@ -153,78 +152,17 @@ fun FortressCard(actions: PolicyActions) {
             if (!repair) CommandLine(Fortress.grantCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
         }
         if (active) {
-            ToggleRow("منع تطبيقات VPN", "تطبيقات VPN (تغيير الشبكة أو الدولة) تتخطى الفلتر العائلي. أوقف هذا الخيار فقط إن كان عملك يحتاج VPN.", p.fortressBlockVpn) { on ->
-                actions.change { it.copy(fortressBlockVpn = on) }
-            }
-            ToggleRow("منع خيارات المطوّر", "يمنع إيقاف الحماية بتوصيل الهاتف بكمبيوتر.", p.fortressBlockDebugging) { on ->
-                actions.change { it.copy(fortressBlockDebugging = on) }
-            }
+            Hint("بعد بدء الحماية تُمنع دائمًا تطبيقات VPN وخيارات المطوّر (adb وتصحيح الأخطاء اللاسلكي وShizuku). " +
+                "أطفئ خيارات المطوّر بنفسك قبل «ابدأ الحماية» لو لم يطفئها حَصين، حتى لا تبقى مفعّلة وتزعج تطبيقات البنوك.")
             if (!state.committed) {
                 TextButton(onClick = {
                     actions.message(if (Fortress.remove(ctx, state)) "أُلغي وضع الحصن" else "تعذّر الإلغاء")
                 }) { Text("إلغاء وضع الحصن (متاح فقط قبل بدء الحماية)") }
-            } else {
-                FortressExit(actions)
             }
         }
         Hint(
             "تنبيه بصدق: الشيء الوحيد الذي لا يستطيع أي تطبيق منعه هو إعادة ضبط المصنع من قائمة الريكفري (أزرار التشغيل والصوت)، " +
                 "وهي تمسح الهاتف بالكامل. هذا من تصميم أندرويد نفسه."
-        )
-    }
-}
-
-/**
- * The slow way out of fortress mode once protection has started: a request that waits seven days of real time,
- * then stays usable for one day. Haseen's other protection stays on afterwards.
- */
-@Composable
-private fun FortressExit(actions: PolicyActions) {
-    val ctx = LocalContext.current
-    val state = guardState()
-    val store = HaseenApp.instance.store
-    val exit = state.fortressExit
-    var confirm by remember { mutableStateOf(false) }
-    HorizontalDivider()
-    when {
-        exit == null -> {
-            Hint("لو احتجت يومًا إلغاء وضع الحصن (بيع الهاتف أو إصلاحه مثلًا): اطلب الخروج، وينتظر الطلب ٧ أيام كاملة " +
-                "قبل أن يُتاح، ويمكنك إلغاؤه في أي وقت. باقي حماية حَصين تبقى كما هي بعد الخروج.")
-            TextButton(onClick = { confirm = true }) { Text("طلب الخروج من وضع الحصن") }
-        }
-        exit.isReady -> {
-            StatusLine(true, "انتهى الانتظار. الخروج متاح لمدة ${formatDuration(exit.readyRemainingMs)}، ثم يسقط الطلب.")
-            OutlinedButton(onClick = {
-                if (Fortress.remove(ctx, state)) {
-                    store.cancelFortressExit()
-                    actions.message("أُلغي وضع الحصن. باقي الحماية تعمل.")
-                } else {
-                    actions.message("تعذّر الإلغاء")
-                }
-            }) { Text("الخروج من وضع الحصن الآن") }
-            TextButton(onClick = { store.cancelFortressExit() }) { Text("إلغاء الطلب والبقاء في وضع الحصن") }
-        }
-        else -> {
-            StatusLine(false, "طلب الخروج قائم. يُتاح بعد ${formatDuration(exit.remainingWaitMs)}.")
-            TextButton(onClick = { store.cancelFortressExit() }) { Text("إلغاء الطلب") }
-        }
-    }
-    if (confirm) {
-        AlertDialog(
-            onDismissRequest = { confirm = false },
-            icon = { Icon(Icons.Filled.Castle, contentDescription = null) },
-            title = { Text("طلب الخروج من وضع الحصن؟") },
-            text = {
-                Text("سينتظر الطلب ٧ أيام كاملة، ولا يمكن تقصيرها. لو بدأت «إغلاقًا تامًا» يسقط الطلب. " +
-                    "إن كانت لحظة ضعف، فالأفضل ألا تطلبه.")
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    confirm = false
-                    actions.message(if (store.requestFortressExit()) "بدأ الانتظار: ٧ أيام" else "لا يمكن الطلب الآن")
-                }) { Text("اطلب") }
-            },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("تراجع") } },
         )
     }
 }
