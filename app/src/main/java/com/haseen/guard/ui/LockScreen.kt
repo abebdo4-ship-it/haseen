@@ -134,8 +134,8 @@ fun FortressCard(actions: PolicyActions) {
     ) {
         StatusLine(active, if (active) "وضع الحصن مفعّل" else "وضع الحصن غير مفعّل")
         if (Fortress.developerOptionsOn(ctx) && (active || state.committed)) {
-            // Banking apps refuse to open with developer options on; they're only needed during setup.
-            StatusLine(false, "خيارات المطوّر مفعّلة، ولذلك لا تفتح تطبيقات البنوك والمحافظ مثل إنستاباي. أطفئها من الزر بالأسفل.")
+            // Developer options are only needed during setup; left on, a computer can switch protection off over adb.
+            StatusLine(false, "خيارات المطوّر مفعّلة، ويمكن بها إيقاف الحماية من كمبيوتر. أطفئها من الزر بالأسفل.")
             OutlinedButton(onClick = {
                 (ctx as? MainActivity)?.openSetupScreen(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS), TamperGuard.Grace.FULL)
             }) { Text("فتح خيارات المطوّر لإطفائها") }
