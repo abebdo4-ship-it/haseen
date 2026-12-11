@@ -107,7 +107,7 @@ fun LazyListScope.lockScreen(actions: PolicyActions) {
                     "ومحاولة إلغاء حماية الحذف تقفل الشاشة في الحال، فلا ينفع الضغط السريع.",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            ToggleRow("الحماية من الإيقاف والحذف", "دائمة بعد بدء الحماية.", p.tamperProtection) { on ->
+            ToggleRow("الحماية من الإيقاف والحذف", "تُغلق أي شاشة في الإعدادات يمكن أن توقف حَصين أو تحذفه. لا يمكن إيقافها بعد بدء الحماية.", p.tamperProtection) { on ->
                 actions.change { it.copy(tamperProtection = on) }
             }
         }
@@ -152,10 +152,10 @@ fun FortressCard(actions: PolicyActions) {
             if (!repair) CommandLine(Fortress.grantCommand(ctx)) { copy(ctx, it); actions.message("تم نسخ الأمر") }
         }
         if (active) {
-            ToggleRow("منع تطبيقات VPN", "الـVPN يمكنه تجاوز DNS العائلي. أوقفه فقط إن كنت تحتاج VPN للعمل.", p.fortressBlockVpn) { on ->
+            ToggleRow("منع تطبيقات VPN", "تطبيقات VPN (تغيير الشبكة أو الدولة) تتخطى الفلتر العائلي. أوقف هذا الخيار فقط إن كان عملك يحتاج VPN.", p.fortressBlockVpn) { on ->
                 actions.change { it.copy(fortressBlockVpn = on) }
             }
-            ToggleRow("منع وضع المطوّر (adb)", "يمنع إزالة الحماية من كمبيوتر.", p.fortressBlockDebugging) { on ->
+            ToggleRow("منع خيارات المطوّر", "يمنع إيقاف الحماية بتوصيل الهاتف بكمبيوتر.", p.fortressBlockDebugging) { on ->
                 actions.change { it.copy(fortressBlockDebugging = on) }
             }
             if (!state.committed) {

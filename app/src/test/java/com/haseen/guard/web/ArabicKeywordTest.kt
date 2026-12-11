@@ -34,4 +34,21 @@ class ArabicKeywordTest {
         assertNull(allowed.firstMatch("نيكي ميناج"))
         assertEquals("نيك", allowed.firstMatch("ونيك"))
     }
+
+    @Test fun egyptianColloquialAndSuggestiveSearchesAreBlocked() {
+        for (q in listOf("بنات مزز", "مزة عريانة", "فيديو اغراء", "رقص اغراء", "بنت هايجة", "مشاهد جريئة", "قصص ساخنة",
+            "شات ساخن", "فيديو جنسي", "قصص محارم", "رقاصة", "وعريانة", "sharmouta", "kosomak", "teezha",
+            "sex chat", "busty", "thicc", "seductive", "mia khalifa", "ميا خليفة", "hot videos")) {
+            assertNotNull(q, m.firstMatch(q))
+        }
+    }
+
+    @Test fun ordinaryUsesOfThoseWordsAreLeftAlone() {
+        // Words that are only blocked inside a phrase must stay usable on their own.
+        for (q in listOf("قصة مثيرة", "شاي ساخن", "مزة سورية", "البحر هايج", "غض البصر وكسر الشهوة", "مقاومة الاغراء",
+            "أحكام الجماع في رمضان", "محارم ورقية", "الجنسية المصرية", "عصام العريان", "hot coffee", "kos island",
+            "summa cum laude", "bra size chart", "naughty kids", "cleavage in embryology", "haiga painting")) {
+            assertNull(q, m.firstMatch(q))
+        }
+    }
 }

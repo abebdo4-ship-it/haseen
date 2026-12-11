@@ -41,7 +41,7 @@ fun LazyListScope.imagesScreen(actions: PolicyActions) {
             icon = Icons.Filled.ImageSearch,
         ) {
             if (!supported) StatusLine(false, "يحتاج أندرويد 11 أو أحدث")
-            ToggleRow("كشف الصور العارية", null, p.imageScan && supported, enabled = supported) { on ->
+            ToggleRow("كشف الصور العارية", "يفحص ما يظهر على الشاشة داخل الهاتف نفسه، ويغلق الصفحة إذا ظهرت صورة عارية. لا يُرسَل شيء إلى الإنترنت.", p.imageScan && supported, enabled = supported) { on ->
                 actions.change { it.copy(imageScan = on) }
             }
             Text("الحساسية", style = MaterialTheme.typography.titleSmall)

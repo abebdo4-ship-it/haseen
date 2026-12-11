@@ -1,9 +1,11 @@
 package com.haseen.guard.monitor
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.os.Build
 import android.os.Bundle
@@ -35,6 +37,7 @@ import com.haseen.guard.web.PrivateDns
 import com.haseen.guard.web.UrlChecker
 import com.haseen.guard.web.Verdict
 import com.haseen.guard.adb.FortressSetup
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -89,6 +92,20 @@ class GuardAccessibilityService : AccessibilityService() {
     private var lastWindowCheck = 0L
     private var windowCheckPosted = false
     private var watchdogTicks = 0
+    /** Same-picture scans in a row: a still screen is looked at less often. */
+    private var unchangedScans = 0
+    /** Last event from Settings or another guarded app; screens behind others are only searched for a while after. */
+    private var lastGuardedEventAt = 0L
+    private var lastFullTamperSweep = 0L
+
+    /** Screen on: look at once, instead of waiting out the slow screen-off interval. */
+    private val screenOn = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            unchangedScans = 0
+            handler.removeCallbacks(scanLoop)
+            handler.post(scanLoop)
+        }
+    }
     private val appLabel by lazy { getString(R.string.app_name) }
 
     private var tamperCheckPosted = false
@@ -128,6 +145,9 @@ class GuardAccessibilityService : AccessibilityService() {
         app.startClock()
         handler.post(scanLoop)
         handler.post(watchdog)
+        runCatching {
+            ContextCompat.registerReceiver(this, screenOn, IntentFilter(Intent.ACTION_SCREEN_ON), ContextCompat.RECEIVER_NOT_EXPORTED)
+        }
         dnsWatch = PrivateDns.watch(this) { handler.post { runCatching { onDnsChanged() } } }
     }
 
@@ -180,7 +200,10 @@ class GuardAccessibilityService : AccessibilityService() {
         if (pkg in PENALTY_PACKAGES && event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && tamperLocked() &&
             TamperPenalty.remaining(this) > 0
         ) return runCatching { enforcePenalty(pkg) }.let { }
-        if (pkg in TamperGuard.GUARDED_PACKAGES) runCatching { onGuardedEvent(event, pkg) }
+        if (pkg in TamperGuard.GUARDED_PACKAGES) {
+            lastGuardedEventAt = SystemClock.uptimeMillis()
+            runCatching { onGuardedEvent(event, pkg) }
+        }
         if (event.eventType == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED && !isIgnored(pkg) && !isMoneyApp(pkg)) {
             runCatching { checkSearchField(event, pkg) }
         }
@@ -198,6 +221,7 @@ class GuardAccessibilityService : AccessibilityService() {
         if (::overlay.isInitialized) overlay.dismiss()
         if (::gaze.isInitialized) gaze.clear()
         if (::shield.isInitialized) shield.hide()
+        runCatching { unregisterReceiver(screenOn) }
         PrivateDns.unwatch(this, dnsWatch)
         dnsWatch = null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) scanner?.close()
@@ -256,7 +280,13 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun checkActiveWindow() {
         if (overlay.isShowing || shield.isShowing) return
-        findLockedScreen()?.let { return onLockedScreen(it) }
+        // Searching every window for Settings is the costly part of this check, so it runs only soon after
+        // Settings (or another guarded app) was last active, and otherwise once in a while as a sweep.
+        val now = SystemClock.uptimeMillis()
+        if (now - lastGuardedEventAt < GUARDED_RECENT_MS || now - lastFullTamperSweep > TAMPER_SWEEP_MS) {
+            lastFullTamperSweep = now
+            findLockedScreen()?.let { return onLockedScreen(it) }
+        }
         val root = rootInActiveWindow ?: return
         val pkg = root.packageName?.toString() ?: return
         if (pkg == packageName || pkg in TamperGuard.GUARDED_PACKAGES) return
@@ -334,10 +364,16 @@ class GuardAccessibilityService : AccessibilityService() {
     }
 
     private fun nextScanDelay(): Long {
+        // Screen off: nothing to see. The screen-on receiver restarts the loop at once.
+        if (!power.isInteractive) return SCREEN_OFF_INTERVAL_MS
         val idle = SystemClock.uptimeMillis() - lastUiChangeAt > ACTIVE_WINDOW_MS
+        // The same picture several times in a row (reading, a paused page): look less often. A playing
+        // video changes every frame, so it keeps the normal rate.
+        val still = unchangedScans >= STILL_SCANS
         return when {
             !idle -> if (policy.gaze != GazeLevel.OFF) ACTIVE_GAZE_INTERVAL_MS else ACTIVE_INTERVAL_MS
-            power.isPowerSaveMode -> SAVER_IDLE_INTERVAL_MS
+            power.isPowerSaveMode -> if (still) SAVER_STILL_INTERVAL_MS else SAVER_IDLE_INTERVAL_MS
+            still -> STILL_INTERVAL_MS
             else -> IDLE_INTERVAL_MS
         }
     }
@@ -347,6 +383,7 @@ class GuardAccessibilityService : AccessibilityService() {
     /** The picture under the covers moved: drop them and look again once scrolling settles. */
     private fun onScreenMoved(quickScan: Boolean) {
         lastUiChangeAt = SystemClock.uptimeMillis()
+        unchangedScans = 0
         if (::gaze.isInitialized && gaze.isShowing) gaze.clear()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) scanner?.invalidate()
         if (quickScan) {
@@ -381,8 +418,11 @@ class GuardAccessibilityService : AccessibilityService() {
 
     private fun onScanResult(pkg: String, r: ScanResult, wantImage: Boolean, wantPrivate: Boolean, s: Sensitivity) {
         if (pkg != foreground || overlay.isShowing) return
+        unchangedScans = if (r.unchanged) unchangedScans + 1 else 0
         if (wantImage && !r.blank) runCatching { applyGaze(r) }
-        if (r.blank) {
+        // A black picture is only a guess: count it only when the app itself says this is a private tab.
+        val hidden = r.blank && (!r.blankGuessed || showsPrivateMode())
+        if (hidden) {
             blankFrames++
             flaggedFrames = 0
         } else {
@@ -690,6 +730,20 @@ class GuardAccessibilityService : AccessibilityService() {
     private var lockReason: TamperRules.Reason? = null
 
     /** The app window in front. Touching the shield can make it the "active" window, so look past it. */
+    /** Whether the app in front shows a private (incognito) tab marker anywhere on its screen. */
+    private fun showsPrivateMode(): Boolean {
+        val root = frontRoot() ?: return false
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
+        queue.add(root)
+        var visited = 0
+        while (queue.isNotEmpty() && visited++ < PRIVATE_MARK_NODES) {
+            val n = queue.removeFirst()
+            if (PrivateModeMarks.matches(n.text) || PrivateModeMarks.matches(n.contentDescription)) return true
+            for (i in 0 until n.childCount) n.getChild(i)?.let(queue::add)
+        }
+        return false
+    }
+
     private fun frontRoot(): AccessibilityNodeInfo? {
         val appWindows = runCatching { windows }.getOrDefault(emptyList())
             .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
@@ -850,6 +904,14 @@ class GuardAccessibilityService : AccessibilityService() {
         /** While the screen has been still for [ACTIVE_WINDOW_MS] (videos still get checked). */
         private const val IDLE_INTERVAL_MS = 3_000L
         private const val SAVER_IDLE_INTERVAL_MS = 5_000L
+        /** After [STILL_SCANS] same-picture scans in a row. */
+        private const val STILL_SCANS = 3
+        private const val STILL_INTERVAL_MS = 5_000L
+        private const val SAVER_STILL_INTERVAL_MS = 8_000L
+        private const val SCREEN_OFF_INTERVAL_MS = 30_000L
+        private const val GUARDED_RECENT_MS = 15_000L
+        private const val TAMPER_SWEEP_MS = 5_000L
+        private const val PRIVATE_MARK_NODES = 400
         private const val ACTIVE_WINDOW_MS = 2_500L
         /** How long after the last scroll to look again. */
         private const val SETTLE_MS = 280L
