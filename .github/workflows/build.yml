@@ -18,22 +18,48 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      # Optional: with the repository secrets HASEEN_KEYSTORE_BASE64, HASEEN_STORE_PASSWORD, HASEEN_KEY_ALIAS and
-      # HASEEN_KEY_PASSWORD set, release APKs are signed with the owner's key and published below. Without them the
-      # release APK stays unsigned. Secrets never reach pull requests from forks.
+      # Release signing, approved by the owner. Either the four secrets HASEEN_KEYSTORE_BASE64, HASEEN_STORE_PASSWORD,
+      # HASEEN_KEY_ALIAS and HASEEN_KEY_PASSWORD, or just HASEEN_SIGNING_PASSWORD: with that one alone, the first build
+      # on main makes the key and keeps it in the repository as signing/haseen.jks.enc, encrypted with that password.
+      # Without any of them the release APK stays unsigned. Secrets never reach fork PRs.
       - name: Signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.HASEEN_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.HASEEN_SIGNING_PASSWORD }}
         if: ${{ github.event_name == 'push' }}
         run: |
-          [ -n "$KEYSTORE_BASE64" ] || exit 0
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/haseen.jks"
-          echo "HASEEN_STORE_FILE=$RUNNER_TEMP/haseen.jks" >> "$GITHUB_ENV"
+          ks="$RUNNER_TEMP/haseen.jks"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$ks"
+          elif [ -n "$SIGNING_PASSWORD" ]; then
+            if [ ${#SIGNING_PASSWORD} -lt 16 ]; then
+              echo "::error::HASEEN_SIGNING_PASSWORD needs at least 16 characters."; exit 1
+            fi
+            enc=signing/haseen.jks.enc
+            if [ -f "$enc" ]; then
+              openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:SIGNING_PASSWORD -in "$enc" -out "$ks"
+            elif [ "$GITHUB_REF" = refs/heads/main ]; then
+              keytool -genkeypair -keystore "$ks" -storetype PKCS12 -storepass:env SIGNING_PASSWORD \
+                -alias haseen -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=Haseen"
+              mkdir -p signing
+              openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:SIGNING_PASSWORD -in "$ks" -out "$enc"
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add "$enc"
+              git commit -m "Keep Haseen's signing key, encrypted with the owner's password"
+              git push origin HEAD:main
+            else
+              exit 0
+            fi
+          else
+            exit 0
+          fi
+          echo "HASEEN_STORE_FILE=$ks" >> "$GITHUB_ENV"
       - name: Test, lint and build
         env:
-          HASEEN_STORE_PASSWORD: ${{ secrets.HASEEN_STORE_PASSWORD }}
-          HASEEN_KEY_ALIAS: ${{ secrets.HASEEN_KEY_ALIAS }}
-          HASEEN_KEY_PASSWORD: ${{ secrets.HASEEN_KEY_PASSWORD }}
+          HASEEN_STORE_PASSWORD: ${{ secrets.HASEEN_STORE_PASSWORD || secrets.HASEEN_SIGNING_PASSWORD }}
+          HASEEN_KEY_ALIAS: ${{ secrets.HASEEN_KEY_ALIAS || 'haseen' }}
+          HASEEN_KEY_PASSWORD: ${{ secrets.HASEEN_KEY_PASSWORD || secrets.HASEEN_SIGNING_PASSWORD }}
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
       - uses: actions/upload-artifact@v4
         with:

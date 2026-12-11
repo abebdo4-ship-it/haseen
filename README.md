@@ -10,7 +10,7 @@
 
 ## ⬇️ تحميل التطبيق
 
-**[اضغط هنا لتحميل «مُثبِّت حَصين» (haseen-installer.apk)](https://github.com/abebdo4-ship-it/haseen/raw/main/download/haseen-installer.apk)** ← الطريقة الموصى بها لأندرويد 13 فأحدث.
+**[اضغط هنا لتحميل «مُثبِّت حَصين» (haseen-installer.apk)](https://github.com/abebdo4-ship-it/haseen/releases/latest/download/haseen-installer.apk)** ← الطريقة الموصى بها لأندرويد 13 فأحدث.
 
 أندرويد 13 فأحدث يمنع تشغيل خدمة الحماية لأي تطبيق مثبّت **من ملف** (رسالة «Restricted setting»)، وبعض الهواتف (أوبو، ريلمي، وان بلس…) تخفي خيار السماح تمامًا. «مُثبِّت حَصين» جزء من حَصين نفسه، وليس تطبيقًا خارجيًا: يثبّت حَصين بالطريقة الرسمية للمتاجر، فلا يقيّده أندرويد، ثم تحذف المُثبِّت. لا يحتاج كمبيوتر.
 
@@ -21,7 +21,7 @@
 
 **التحديثات دائمًا عن طريق المُثبِّت، وليس من ملف:** تثبيت تحديث من ملف يعيد قيد أندرويد. المُثبِّت يحدّث حَصين مع الحفاظ على إعداداتك، ويعمل حتى بعد بدء الحماية (حَصين يسمح بشاشة التحديث ويمنع شاشة الحذف).
 
-للهواتف الأقدم من أندرويد 13: [haseen.apk مباشرة](https://github.com/abebdo4-ship-it/haseen/raw/main/download/haseen.apk) — الإصدار 1.0.6.
+للهواتف الأقدم من أندرويد 13: [haseen.apk مباشرة](https://github.com/abebdo4-ship-it/haseen/releases/latest/download/haseen.apk) — أحدث إصدار دائمًا.
 
 > المستودع خاص، فالروابط تعمل وأنت مسجّل الدخول بحسابك على GitHub من متصفح الهاتف.
 
@@ -53,7 +53,7 @@
 
 ## التثبيت والإعداد
 
-1. ثبّت حَصين عن طريق [«مُثبِّت حَصين»](https://github.com/abebdo4-ship-it/haseen/raw/main/download/haseen-installer.apk) كما في قسم «تحميل التطبيق» أعلاه.
+1. ثبّت حَصين عن طريق [«مُثبِّت حَصين»](https://github.com/abebdo4-ship-it/haseen/releases/latest/download/haseen-installer.apk) كما في قسم «تحميل التطبيق» أعلاه.
 2. افتح التطبيق واتبع دليل الإعداد: بعض الأسئلة الخاصة، ثم الأهداف ومستوى الحماية، ثم كل إذن خطوة بخطوة:
    - **إمكانية الوصول**: فعّل «حَصين». إن ظهرت رسالة «Restricted setting» فحَصين مثبّت من ملف: أعد تثبيته عن طريق «مُثبِّت حَصين» (حَصين يكتشف ذلك ويخبرك).
    - **DNS الخاص**: الإعدادات ← الشبكة والإنترنت ← DNS الخاص ← `family.cloudflare-dns.com`.
@@ -111,6 +111,8 @@
 ```
 
 المُثبِّت (`installer/build/outputs/apk/release/installer-release.apk`) يضم نسخة الإصدار من التطبيق، فيجب أن يكون مفتاح التوقيع مضبوطًا حتى تكون قابلة للتثبيت.
+
+على GitHub يكفي سر واحد اسمه `HASEEN_SIGNING_PASSWORD` (١٦ حرفًا أو أكثر): أول بناء على main يعمل مفتاح التوقيع ويحفظه مشفّرًا بها في `signing/haseen.jks.enc`، وكل بناء بعدها يوقّع وينشر إصدارًا جديدًا. احفظ كلمة السر عندك، فمن غيرها لا يمكن تحديث التطبيق.
 
 لتوقيع نسخة الإصدار ضع هذه في `~/.gradle/gradle.properties` أو كمتغيرات بيئة: `HASEEN_STORE_FILE` و`HASEEN_STORE_PASSWORD` و`HASEEN_KEY_ALIAS` و`HASEEN_KEY_PASSWORD`.
 
