@@ -83,8 +83,7 @@ object Fortress {
         val wanted = BASE_RESTRICTIONS.toMutableList()
         if (p.fortressBlockVpn) wanted += UserManager.DISALLOW_CONFIG_VPN
         if (p.fortressBlockDebugging) {
-            // Banking and wallet apps (InstaPay and others) refuse to open while developer options are on, and
-            // Android hides the developer options switch under this restriction. So developer options are
+            // Android hides the developer options switch under this restriction, so developer options are
             // switched off first; if Haseen can't do that itself, the restriction waits until the person has.
             if (developerOptionsOn(context)) turnOffDeveloperOptions(context)
             if (!developerOptionsOn(context)) wanted += UserManager.DISALLOW_DEBUGGING_FEATURES
