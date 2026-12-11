@@ -23,7 +23,9 @@ data class NodeFacts(
  *     (App info, its Storage page, device-admin deactivation, Digital Wellbeing's pause),
  *  4. it is the package installer showing the name (the uninstall prompt),
  *  5. an editable field holds the Private DNS hostname (the Private DNS dialog),
- *  6. it is the device-admin apps list and Haseen is on it.
+ *  6. it is the device-admin apps list and Haseen is on it,
+ *  7. it adds or switches to a guest or another user (Haseen doesn't run there),
+ *  8. it is the dual apps / app cloner page (a cloned browser runs outside Haseen's view).
  */
 object TamperRules {
     /** Exact button labels that stop, clear, pause or remove an app, in English and Arabic (normalized). */
@@ -61,11 +63,48 @@ object TamperRules {
         "private dns", "dns الخاص", "dns خاص", "نظام اسماء النطاقات الخاص", "نظام أسماء النطاقات الخاص", "نظام اسم النطاق الخاص",
     ).map { ArabicText.normalize(it) }
 
+    /**
+     * The Private DNS choice that takes a hostname (normalized). AOSP, Samsung and MIUI say "Private DNS
+     * provider hostname"; ColorOS / realme / OnePlus say "Specified DNS".
+     */
+    val PRIVATE_DNS_HOSTNAME_OPTIONS: Set<String> = setOf(
+        "private dns provider hostname", "private dns hostname", "specified dns", "specify dns", "designated dns",
+        "custom dns", "hostname", "provider hostname",
+        "اسم مضيف مزود dns الخاص", "اسم مضيف مقدم dns الخاص", "اسم مضيف موفر dns الخاص", "اسم المضيف",
+        "dns محدد", "dns المحدد", "dns معين", "تحديد dns", "dns مخصص", "dns المخصص",
+    ).map { ArabicText.normalize(it) }.toSet()
+
     /** The choices (normalized) on the Private DNS page: picking any of them can switch the filter off. */
     val PRIVATE_DNS_MODES: Set<String> = setOf(
-        "off", "automatic", "private dns provider hostname",
-        "إيقاف", "متوقف", "غير مفعل", "تلقائي", "اسم مضيف مزود dns الخاص", "اسم مضيف مقدم dns الخاص",
+        "off", "automatic", "auto", "إيقاف", "إيقاف التشغيل", "متوقف", "غير مفعل", "تلقائي", "تلقائيا",
+    ).map { ArabicText.normalize(it) }.toSet() + PRIVATE_DNS_HOSTNAME_OPTIONS
+
+    /**
+     * Exact labels (normalized) of the buttons and rows that add or switch to another user or a guest.
+     * Haseen only runs for the phone's owner, so a guest or new user is a phone without protection,
+     * and Private DNS changed there applies to the whole phone.
+     */
+    val USER_SWITCH_ACTIONS: Set<String> = setOf(
+        "add guest", "add a guest", "switch to guest", "guest mode", "add user", "add new user", "add user or profile",
+        "add users from lock screen", "multiple users", "allow multiple users", "add user or guest",
+        "إضافة ضيف", "اضافة ضيف", "التبديل إلى ضيف", "التبديل الى ضيف", "تبديل إلى ضيف", "وضع الضيف", "حساب ضيف",
+        "إضافة مستخدم", "اضافة مستخدم", "إضافة مستخدم جديد", "إضافة مستخدم أو ملف شخصي", "تعدد المستخدمين",
+        "السماح بتعدد المستخدمين", "مستخدمون متعددون", "عدة مستخدمين",
     ).map { ArabicText.normalize(it) }.toSet()
+
+    /**
+     * Names (normalized) of the features that run a second copy of an app (dual apps / app cloner /
+     * second space). A cloned browser runs as another user, outside Haseen's view.
+     */
+    val CLONE_FEATURE_NAMES: Set<String> = setOf(
+        "app cloner", "clone apps", "cloned apps", "app clone", "dual apps", "dual app", "dual messenger",
+        "parallel apps", "app twin", "twin apps", "second space", "clone phone apps",
+        "استنساخ التطبيقات", "استنساخ التطبيق", "نسخ التطبيقات", "تطبيقات مزدوجة", "التطبيقات المزدوجة",
+        "تطبيق مزدوج", "التطبيقات المتوازية", "المساحة الثانية", "مساحة ثانية", "التطبيقات المستنسخة",
+    ).map { ArabicText.normalize(it) }.toSet()
+
+    /** How many texts, from the top of a screen, count as its header. */
+    private const val HEADER_TEXTS = 3
 
     fun namesPrivateDns(text: CharSequence?): Boolean {
         val t = text?.let(ArabicText::normalize) ?: return false
@@ -88,6 +127,8 @@ object TamperRules {
         TOGGLE("A switch is labelled with Haseen's name", "مفتاح تشغيل/إيقاف حَصين"),
         DNS_FIELD("Private DNS hostname field", "إعداد DNS الخاص"),
         DNS_SCREEN("Private DNS setting (title or its Off / Automatic choices)", "صفحة DNS الخاص"),
+        USERS("Add / switch to a guest or another user", "إضافة ضيف أو مستخدم آخر"),
+        CLONE("Dual apps / app cloner page", "صفحة استنساخ التطبيقات"),
         ACTION_BUTTON("Stop / uninstall / clear button on a page about Haseen", "زر إيقاف أو حذف أو مسح بيانات حَصين"),
         INSTALLER("Uninstall prompt for Haseen (install and update prompts are allowed)", "طلب إلغاء تثبيت حَصين"),
         ADMIN_LIST("Device admin apps list showing Haseen", "قائمة تطبيقات مشرف الجهاز"),
@@ -180,6 +221,13 @@ object TamperRules {
         private var dnsNamed = false
         /** Distinct Private DNS choices seen; two are needed, so a lone On/Off switch elsewhere never counts. */
         private val dnsModes = HashSet<String>()
+        /** Private DNS choices seen as plain text. ColorOS draws its radio buttons without text, beside text rows. */
+        private val dnsLabels = HashSet<String>()
+        private var dnsHostnameOption = false
+
+        private var cloneNamed = windowTitle?.let(ArabicText::normalize)?.trim() in CLONE_FEATURE_NAMES
+        private var checkables = 0
+        private var textsSeen = 0
 
         var reason: Reason? = Reason.TITLE.takeIf { mentions(windowTitle, appLabel) }
             ?: Reason.DNS_SCREEN.takeIf { host != null && namesPrivateDns(windowTitle) }
@@ -199,9 +247,23 @@ object TamperRules {
                 // The Private DNS page or dialog: its name plus its Off / Automatic / hostname choices. Phones
                 // that show the hostname field only after "hostname" is picked are caught here too.
                 if (namesPrivateDns(n.text) || namesPrivateDns(n.description)) dnsNamed = true
-                if (n.checkable) listOfNotNull(text, desc).filter { it in PRIVATE_DNS_MODES }.forEach(dnsModes::add)
-                if (reason == null && dnsNamed && dnsModes.size >= 2) reason = Reason.DNS_SCREEN
+                val modes = listOfNotNull(text, desc).filter { it in PRIVATE_DNS_MODES }
+                if (n.checkable) modes.forEach(dnsModes::add)
+                modes.forEach(dnsLabels::add)
+                if (modes.any { it in PRIVATE_DNS_HOSTNAME_OPTIONS }) dnsHostnameOption = true
+                // Either two choices on checkable rows (AOSP, Samsung), or the hostname choice plus another
+                // choice as text (ColorOS "Off / Auto / Specified DNS"). A settings list summary shows only one.
+                if (reason == null && dnsNamed && (dnsModes.size >= 2 || (dnsHostnameOption && dnsLabels.size >= 2))) {
+                    reason = Reason.DNS_SCREEN
+                }
             }
+            if (reason == null && (text in USER_SWITCH_ACTIONS || desc in USER_SWITCH_ACTIONS)) reason = Reason.USERS
+            // Only as the page's header (one of its first texts): Samsung's "Advanced features" page lists
+            // "Dual Messenger" among its own switches and must stay usable.
+            if (!text.isNullOrEmpty() && textsSeen++ < HEADER_TEXTS && text in CLONE_FEATURE_NAMES) cloneNamed = true
+            if (n.checkable) checkables++
+            // The cloner page: its name as the header plus the per-app switches.
+            if (reason == null && cloneNamed && checkables >= 2) reason = Reason.CLONE
             if (text in DANGEROUS_ACTIONS || desc in DANGEROUS_ACTIONS) dangerousAction = true
             if (listOfNotNull(text, desc).any { t -> UNINSTALL_MARKS.any { it in t } }) uninstallText = true
             if (reason == null && labelSeen) {

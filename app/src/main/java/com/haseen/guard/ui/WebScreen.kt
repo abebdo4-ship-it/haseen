@@ -23,7 +23,7 @@ fun LazyListScope.webScreen(actions: PolicyActions, refresh: Int) {
             "عناوين المتصفحات المدعومة تُقارَن بقائمة من %,d موقعًا إباحيًا، بالإضافة إلى قائمتك.".format(HaseenApp.instance.blocklist.domainCount),
             icon = Icons.Filled.Language,
         ) {
-            ToggleRow("حجب المواقع المدرجة", null, p.urlFilter) { on -> actions.change { it.copy(urlFilter = on) } }
+            ToggleRow("حجب المواقع المدرجة", "أي موقع من القائمة يُغلق فور فتحه.", p.urlFilter) { on -> actions.change { it.copy(urlFilter = on) } }
         }
     }
 
@@ -32,12 +32,12 @@ fun LazyListScope.webScreen(actions: PolicyActions, refresh: Int) {
         val status = rememberSetupStatus(refresh)
         SectionCard(
             "فلتر DNS العائلي",
-            "ميزة «DNS الخاص» في أندرويد ترسل كل طلبات المواقع من كل التطبيقات إلى فلتر عائلي يحجب الإباحية. لا يحتاج VPN.",
+            "«DNS الخاص» إعداد في أندرويد يجعل كل التطبيقات تمر على فلتر عائلي يحجب المواقع الإباحية، حتى خارج المتصفح. لا يحتاج تطبيق VPN.",
             icon = Icons.Filled.Dns,
         ) {
             ToggleRow(
                 "إلزام DNS العائلي",
-                "تتوقف المتصفحات طالما DNS الخاص ليس أحد هذه الفلاتر.",
+                "إذا أُوقف الفلتر أو غُيّر في إعدادات الهاتف، تُغلق المتصفحات حتى يعود.",
                 p.requirePrivateDns,
             ) { on -> actions.change { it.copy(requirePrivateDns = on) } }
             PrivateDnsSetup(status, actions, showProviders = true)

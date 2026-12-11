@@ -185,4 +185,41 @@ class TamperRulesTest {
         val dialog = listOf(t("Private DNS"), radio("Off"), radio("Automatic"))
         assertFalse(sensitive(dialog, title = "Private DNS", host = null))
     }
+
+    @Test fun colorOsPrivateDnsPageIsBlocked() {
+        // ColorOS: the radio buttons carry no text; the choices are plain text rows beside them.
+        val page = listOf(
+            t("Private DNS"), t("Off"), radio(""), t("Auto"),
+            NodeFacts(text = "Use encrypted DNS when available", description = null), radio(""),
+            t("Specified DNS"), radio(""),
+        )
+        assertEquals(TamperRules.Reason.DNS_SCREEN, TamperRules.reason(page, null, "NoXXX", familyHost, settings))
+        val arabic = listOf(t("DNS الخاص"), t("إيقاف"), radio(""), t("تلقائي"), radio(""), t("DNS محدد"), radio(""))
+        assertEquals(TamperRules.Reason.DNS_SCREEN, TamperRules.reason(arabic, null, "NoXXX", familyHost, settings))
+    }
+
+    @Test fun networkSummaryShowingOneDnsChoiceIsAllowed() {
+        val page = listOf(t("Network & internet"), t("Private DNS"), t("Specified DNS"), radio("Wi-Fi"), radio("Mobile network"))
+        assertNull(TamperRules.reason(page, "Network & internet", "NoXXX", familyHost, settings))
+    }
+
+    @Test fun addingAGuestOrUserIsBlocked() {
+        val users = listOf(t("Users"), t("You (Owner)"), t("Add guest"), t("Add user"))
+        assertEquals(TamperRules.Reason.USERS, TamperRules.reason(users, "Users", "NoXXX", null, settings))
+        val arabic = listOf(t("المستخدمون"), t("أنت (المالك)"), t("إضافة ضيف"))
+        assertEquals(TamperRules.Reason.USERS, TamperRules.reason(arabic, null, "NoXXX", null, settings))
+        val other = listOf(t("Accounts"), t("Add account"), t("Guest Wi-Fi"))
+        assertNull(TamperRules.reason(other, "Accounts", "NoXXX", null, settings))
+    }
+
+    @Test fun appClonerPageIsBlockedButPagesLinkingToItAreNot() {
+        val cloner = listOf(t("App cloner"), t("Chrome"), radio(""), t("WhatsApp"), radio(""))
+        assertEquals(TamperRules.Reason.CLONE, TamperRules.reason(cloner, null, "NoXXX", null, settings))
+        assertEquals(TamperRules.Reason.CLONE,
+            TamperRules.reason(listOf(radio("Chrome"), radio("Instagram")), "التطبيقات المزدوجة", "NoXXX", null, settings))
+        val advanced = listOf(t("Advanced features"), t("Labs"), t("Side button"), radio("Motions"), t("Dual Messenger"), radio("Screenshots"))
+        assertNull(TamperRules.reason(advanced, "Advanced features", "NoXXX", null, settings))
+        val apps = listOf(t("Apps"), t("App management"), t("App cloner"), t("Default apps"))
+        assertNull(TamperRules.reason(apps, "Apps", "NoXXX", null, settings))
+    }
 }

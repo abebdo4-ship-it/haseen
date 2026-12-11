@@ -35,6 +35,11 @@ data class ScanResult(
     val windowOnly: Boolean = false,
     /** The screen looked the same as last time, so the previous verdict was reused without running the model. */
     val unchanged: Boolean = false,
+    /**
+     * [blank] is only a guess from an almost all-black picture (no direct secure-window check). A dark app,
+     * a black video frame or a page still loading looks the same, so a guess alone never blocks.
+     */
+    val blankGuessed: Boolean = false,
 ) {
     /** A box from [top] in screen pixels. */
     fun toScreen(b: Box) = android.graphics.RectF(
@@ -156,7 +161,10 @@ class ScreenScanner(private val service: AccessibilityService) {
             val small = shrink(software, w, h)
             try {
                 if (guessBlank && isBlank(small)) {
-                    return ScanResult(flagged = false, blank = true, secureCheck = "Screen was almost all black (pre-Android 14 check)")
+                    return ScanResult(
+                        flagged = false, blank = true, blankGuessed = true,
+                        secureCheck = "Screen was almost all black (no direct secure-window check)",
+                    )
                 }
                 val scale = w.toFloat() / software.width
                 // Same picture as last time (reading, a paused page): reuse the verdict, skip the model. Saves battery.

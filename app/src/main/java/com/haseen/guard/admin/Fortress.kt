@@ -43,6 +43,9 @@ object Fortress {
         add(UserManager.DISALLOW_ADD_MANAGED_PROFILE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) add(UserManager.DISALLOW_ADD_PRIVATE_PROFILE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) add(UserManager.DISALLOW_CONFIG_PRIVATE_DNS)
+        // Android 14's app clone profile ("dual apps"): a cloned browser runs as a user the guard can't see into.
+        // Hidden constant, so it's spelled out; a phone that doesn't know it just ignores it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) add("no_add_clone_profile")
     }
 
     private fun dpm(context: Context) = context.getSystemService(DevicePolicyManager::class.java)

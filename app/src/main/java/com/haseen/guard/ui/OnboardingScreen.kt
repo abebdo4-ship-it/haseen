@@ -293,11 +293,11 @@ private fun ProtectionsPage(actions: PolicyActions, status: SetupStatus) {
                 ToggleRow("حجب المواقع المدرجة", "يفحص شريط العنوان في المتصفحات المدعومة.", p.urlFilter) { on ->
                     actions.change { it.copy(urlFilter = on) }
                 }
-                ToggleRow("حظر البحث الإباحي", "قائمة كلمات عربية وإنجليزية وفرانكو تُقارَن ككلمات كاملة.",
+                ToggleRow("حظر البحث الإباحي", "يمنع البحث بكلمات جنسية بالعربية والعامية والإنجليزية والفرانكو. تُقارَن الكلمات كاملة فلا تُحظر كلمات عادية تشبهها.",
                     p.builtInKeywords) { on -> actions.change { it.copy(builtInKeywords = on) } }
                 ToggleRow("فحص خانات البحث في التطبيقات", "خانات البحث فقط، لا الرسائل ولا كلمات السر.",
                     p.checkSearchBoxes) { on -> actions.change { it.copy(checkSearchBoxes = on) } }
-                ToggleRow("إلزام DNS العائلي", "يوقف المتصفحات إذا توقف الفلتر.",
+                ToggleRow("إلزام DNS العائلي", "يغلق المتصفحات إذا أُوقف الفلتر العائلي في إعدادات الهاتف.",
                     p.requirePrivateDns) { on -> actions.change { it.copy(requirePrivateDns = on) } }
                 ToggleRow(
                     "كشف الصور العارية وغض البصر",
@@ -305,7 +305,7 @@ private fun ProtectionsPage(actions: PolicyActions, status: SetupStatus) {
                     p.imageScan && status.imageSupported,
                     enabled = status.imageSupported,
                 ) { on -> actions.change { it.copy(imageScan = on) } }
-                ToggleRow("حظر التصفح الخفي", "التبويبات الخفية تمنع الفحص.", p.blockPrivateBrowsing) { on ->
+                ToggleRow("حظر التصفح الخفي", "يغلق علامات التبويب الخفية في المتصفحات، لأن حَصين لا يستطيع رؤية ما فيها.", p.blockPrivateBrowsing) { on ->
                     actions.change { it.copy(blockPrivateBrowsing = on) }
                 }
                 ToggleRow("حظر المتصفحات غير المدعومة", "يغلق المتصفحات التي لا يستطيع حَصين مراقبتها.", p.blockUnsupportedBrowsers) { on ->

@@ -90,7 +90,9 @@ abstract class EmbedHaseenApk : DefaultTask() {
 
 val embedHaseenApk = tasks.register<EmbedHaseenApk>("embedHaseenApk") {
     dependsOn(":app:assembleRelease")
-    apk.set(project(":app").layout.buildDirectory.file("outputs/apk/release/app-release.apk"))
+    // Without the signing key (CI) the app's release APK is written as app-release-unsigned.apk.
+    val name = if (releaseStoreFile != null) "app-release.apk" else "app-release-unsigned.apk"
+    apk.set(project(":app").layout.buildDirectory.file("outputs/apk/release/$name"))
 }
 
 androidComponents {
