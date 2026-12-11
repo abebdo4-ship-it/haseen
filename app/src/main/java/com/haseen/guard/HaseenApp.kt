@@ -60,6 +60,7 @@ class HaseenApp : Application() {
         }
         startClock()
         watchAccessibility()
+        com.haseen.guard.monitor.DevOptionsGuard.watch(this)
         GuardRepair.schedule(this)
         // Fortress restrictions follow the lock: on once protection starts, off inside a full unlock.
         appScope.launch {

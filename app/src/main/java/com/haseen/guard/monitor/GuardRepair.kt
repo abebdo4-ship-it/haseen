@@ -42,6 +42,7 @@ object GuardRepair {
         if (!s.committed || s.tamperShieldOff) return
         if (s.policy.requirePrivateDns) PrivateDns.enforce(context, s.policy.privateDnsHost)
         if (s.policy.tamperProtection) ensureAccessibility(context)
+        DevOptionsGuard.enforce(context)
     }
 
     /** A periodic wake-up, so the checks also run if the process was killed. */

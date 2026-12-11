@@ -12,6 +12,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.OutlinedButton
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.haseen.guard.adb.FortressSetup
+import com.haseen.guard.monitor.DevOptionsGuard
 import com.haseen.guard.monitor.GuardAccessibilityService
 import com.haseen.guard.monitor.TamperGuard
 import androidx.compose.foundation.layout.Arrangement
@@ -260,6 +261,10 @@ private fun WirelessFortressSetup() {
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("بدون كمبيوتر (من الهاتف نفسه)", style = MaterialTheme.typography.titleMedium)
+            if (guardState().committed) {
+                Hint("الحماية شغالة، فحَصين يطفئ خيارات المطوّر بنفسه أول ما تتفعّل. اضغط «ابدأ» بالأسفل أولًا: " +
+                    "يسمح بها ١٥ دقيقة فقط للإعداد، ومرة واحدة في اليوم.")
+            }
             StatusLine(guardOn, if (guardOn) "خدمة الحماية تعمل (مطلوبة لقراءة رمز الإقران)" else "شغّل خدمة الحماية أولًا")
             StatusLine(devOptions, "١. «خيارات المطوّر»: الإعدادات ← حول الهاتف ← الإصدار ← اضغط «رقم الإصدار» ٧ مرات")
             if (!devOptions) {
@@ -276,8 +281,12 @@ private fun WirelessFortressSetup() {
                 "«إقران الجهاز باستخدام رمز الإقران». حَصين سيقرأ الرمز وحده ويكمل كل شيء.",
                 style = MaterialTheme.typography.bodyMedium)
             Button(enabled = guardOn && status.phase !in BUSY, onClick = {
-                FortressSetup.start()
-                open(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+                if (DevOptionsGuard.openSetupWindow(ctx)) {
+                    FortressSetup.start()
+                    open(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))
+                } else {
+                    android.widget.Toast.makeText(ctx, "بعد بدء الحماية تقدر تبدأ الإعداد مرة واحدة في اليوم. جرّب بكرة.", android.widget.Toast.LENGTH_LONG).show()
+                }
             }) { Text(if (status.phase == FortressSetup.Phase.IDLE) "ابدأ" else "ابدأ من جديد") }
 
             if (status.phase != FortressSetup.Phase.IDLE) {

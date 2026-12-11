@@ -6,7 +6,7 @@ on:
   pull_request:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -18,10 +18,39 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      # Optional: with the repository secrets HASEEN_KEYSTORE_BASE64, HASEEN_STORE_PASSWORD, HASEEN_KEY_ALIAS and
+      # HASEEN_KEY_PASSWORD set, release APKs are signed with the owner's key and published below. Without them the
+      # release APK stays unsigned. Secrets never reach pull requests from forks.
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.HASEEN_KEYSTORE_BASE64 }}
+        if: ${{ github.event_name == 'push' }}
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || exit 0
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/haseen.jks"
+          echo "HASEEN_STORE_FILE=$RUNNER_TEMP/haseen.jks" >> "$GITHUB_ENV"
       - name: Test, lint and build
-        # The release APK is unsigned here: signing keys never leave the developer's machine.
+        env:
+          HASEEN_STORE_PASSWORD: ${{ secrets.HASEEN_STORE_PASSWORD }}
+          HASEEN_KEY_ALIAS: ${{ secrets.HASEEN_KEY_ALIAS }}
+          HASEEN_KEY_PASSWORD: ${{ secrets.HASEEN_KEY_PASSWORD }}
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+      # Signed builds on main become a release with the app and its installer, named after the version.
+      - name: Publish release
+        if: ${{ env.HASEEN_STORE_FILE != '' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/haseen.apk
+          cp installer/build/outputs/apk/release/installer-release.apk out/haseen-installer.apk
+          if gh release view "v$version" >/dev/null 2>&1; then
+            gh release upload "v$version" out/haseen.apk out/haseen-installer.apk --clobber
+          else
+            gh release create "v$version" out/haseen.apk out/haseen-installer.apk --title "حَصين $version" --notes "ثبّت التحديث عن طريق «مُثبِّت حَصين»."
+          fi
