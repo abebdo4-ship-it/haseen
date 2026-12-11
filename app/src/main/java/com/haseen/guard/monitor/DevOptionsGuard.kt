@@ -77,7 +77,8 @@ object DevOptionsGuard {
         val handler = Handler(Looper.getMainLooper())
         val observer = object : ContentObserver(handler) {
             override fun onChange(selfChange: Boolean) {
-                handler.postDelayed({ runCatching { enforce(context) } }, 300)
+                runCatching { enforce(context) }
+                handler.postDelayed({ runCatching { enforce(context) } }, 200)
             }
         }
         val cr = context.contentResolver

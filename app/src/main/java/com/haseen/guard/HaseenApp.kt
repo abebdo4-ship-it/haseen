@@ -60,6 +60,7 @@ class HaseenApp : Application() {
         }
         startClock()
         watchAccessibility()
+        watchPrivateDns()
         com.haseen.guard.monitor.DevOptionsGuard.watch(this)
         GuardRepair.schedule(this)
         // Fortress restrictions follow the lock: on once protection starts, off inside a full unlock.
@@ -81,17 +82,36 @@ class HaseenApp : Application() {
                 val s = store.state.value
                 if (!s.committed || s.tamperShieldOff || !s.policy.tamperProtection) return
                 if (GuardAccessibilityService.isEnabled(this@HaseenApp)) return
-                handler.postDelayed({
-                    if (GuardRepair.ensureAccessibility(this@HaseenApp)) {
-                        store.recordTamper("محاولة إيقاف خدمة الحماية (تمت إعادتها تلقائيًا)")
-                    }
-                }, 300)
+                // Put back at once, before Android can stop the process; once more shortly after, in case Settings
+                // wrote its own value over ours.
+                if (GuardRepair.ensureAccessibility(this@HaseenApp)) {
+                    store.recordTamper("محاولة إيقاف خدمة الحماية (تمت إعادتها تلقائيًا)")
+                }
+                handler.postDelayed({ GuardRepair.ensureAccessibility(this@HaseenApp) }, 200)
             }
         }
         runCatching {
-            contentResolver.registerContentObserver(
-                Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES), false, observer,
-            )
+            for (key in listOf(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, Settings.Secure.ACCESSIBILITY_ENABLED)) {
+                contentResolver.registerContentObserver(Settings.Secure.getUriFor(key), false, observer)
+            }
+        }
+    }
+
+    /** A change to Private DNS is put back the moment it happens, not at the next minute's check. */
+    private fun watchPrivateDns() {
+        val handler = Handler(Looper.getMainLooper())
+        val observer = object : ContentObserver(handler) {
+            override fun onChange(selfChange: Boolean) {
+                val s = store.state.value
+                if (!s.committed || s.tamperShieldOff || !s.policy.requirePrivateDns) return
+                com.haseen.guard.web.PrivateDns.enforce(this@HaseenApp, s.policy.privateDnsHost)
+                handler.postDelayed({ com.haseen.guard.web.PrivateDns.enforce(this@HaseenApp, s.policy.privateDnsHost) }, 200)
+            }
+        }
+        runCatching {
+            for (key in listOf("private_dns_mode", "private_dns_specifier")) {
+                contentResolver.registerContentObserver(Settings.Global.getUriFor(key), false, observer)
+            }
         }
     }
 
