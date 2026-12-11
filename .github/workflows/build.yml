@@ -4,6 +4,8 @@ on:
   push:
     branches: [master, main, haseen]
   pull_request:
+  # Lets the owner rebuild and republish from the Actions tab without a new commit.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -26,7 +28,7 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.HASEEN_KEYSTORE_BASE64 }}
           SIGNING_PASSWORD: ${{ secrets.HASEEN_SIGNING_PASSWORD }}
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
           ks="$RUNNER_TEMP/haseen.jks"
           if [ -n "$KEYSTORE_BASE64" ]; then
