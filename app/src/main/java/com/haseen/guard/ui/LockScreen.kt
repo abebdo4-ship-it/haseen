@@ -261,6 +261,8 @@ private fun WirelessFortressSetup() {
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("بدون كمبيوتر (من الهاتف نفسه)", style = MaterialTheme.typography.titleMedium)
+            Hint("حتى لو لم تحذف الحسابات، هذه الخطوات تفعّل «الإصلاح التلقائي» من الهاتف بدون كمبيوتر: " +
+                "به يقفل حَصين DNS ويطفئ خيارات المطوّر بنفسه.")
             if (guardState().committed) {
                 Hint("الحماية شغالة، فحَصين يطفئ خيارات المطوّر بنفسه أول ما تتفعّل. اضغط «ابدأ» بالأسفل أولًا: " +
                     "يسمح بها ١٥ دقيقة فقط للإعداد، ومرة واحدة في اليوم.")
